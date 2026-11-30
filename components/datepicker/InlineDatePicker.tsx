@@ -1,12 +1,12 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { formatLocalizedDate } from "@/utils/date";
-import { getDaysInMonth, isSameDay, startOfDay } from "date-fns";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Platform, Pressable, View } from "react-native";
 import { useTheme } from "styled-components/native";
 import { Text } from "@/components/text/Text";
 import { TextInput } from "../inputs/TextInput";
+import { isCalendarDayPick } from "./calendarDayPick";
 
 // Date field for use inside a bottom drawer. The regular DatePicker opens its own drawer,
 // which can't stack on top of another one. This shows the calendar inline below the field
@@ -76,39 +76,14 @@ export function InlineDatePicker({
             themeVariant="light"
             onValueChange={(_event, selectedDate) => {
               onChange(selectedDate);
-              // Picking a year or month in the calendar's wheel also changes the value but
-              // keeps the day of month: stay open so the day can still be chosen. A tapped
-              // day closes: a different day of month (also after browsing with the month
-              // arrows, which don't change the value), or any day in the same month and year.
-              const monthOrYearChanged =
-                selectedDate.getFullYear() !== date.getFullYear() ||
-                selectedDate.getMonth() !== date.getMonth();
-              // The wheel can't keep a day the new month doesn't have (31 Mar → Feb) or that
-              // lies outside the allowed range: iOS moves it to the month's last day or to the
-              // limit. Such a change is still the wheel, not a tapped day.
-              // The day the wheel would keep (the month may be shorter); it only clamps to a
-              // limit when that day lies beyond it, so a tapped day equal to the limit after
-              // browsing with the arrows still counts as a tap
-              const keptDay = startOfDay(
-                new Date(
-                  selectedDate.getFullYear(),
-                  selectedDate.getMonth(),
-                  Math.min(date.getDate(), getDaysInMonth(selectedDate)),
-                ),
-              );
-              const clampedByWheel =
-                monthOrYearChanged &&
-                ((selectedDate.getDate() < date.getDate() &&
-                  selectedDate.getDate() === getDaysInMonth(selectedDate)) ||
-                  (maximumDate !== undefined &&
-                    isSameDay(selectedDate, maximumDate) &&
-                    keptDay > startOfDay(maximumDate)) ||
-                  (minimumDate !== undefined &&
-                    isSameDay(selectedDate, minimumDate) &&
-                    keptDay < startOfDay(minimumDate)));
-              const pickedDay =
-                !monthOrYearChanged ||
-                (selectedDate.getDate() !== date.getDate() && !clampedByWheel);
+              // A year or month picked in the wheel keeps the calendar open, so the day
+              // can still be chosen; a tapped day closes it
+              const pickedDay = isCalendarDayPick({
+                previousDate: date,
+                selectedDate,
+                minimumDate,
+                maximumDate,
+              });
               if (pickedDay) {
                 setPickedYearOrMonth(false);
                 changeOpen(false);

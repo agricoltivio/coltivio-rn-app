@@ -7,6 +7,7 @@ import { Text } from "@/components/text/Text";
 import { useTheme } from "styled-components/native";
 import { Ionicons } from "@expo/vector-icons";
 import { Button } from "@/components/buttons/Button";
+import { isCalendarDayPick } from "./calendarDayPick";
 
 type CompactDatePickerProps = {
   date: Date;
@@ -67,6 +68,11 @@ export function CompactDatePicker({
   // fully deallocated (iOS pools/reuses UIDatePicker and leaks state like
   // the year/month picker mode otherwise).
   const [pickerMounted, setPickerMounted] = useState(false);
+  // A year or month was picked in the iOS calendar's wheel and no day since, so the wheel is
+  // probably still showing. "Fertig" then goes back to the days (by remounting the calendar)
+  // instead of closing, like InlineDatePicker.
+  const [pickedYearOrMonth, setPickedYearOrMonth] = useState(false);
+  const [calendarKey, setCalendarKey] = useState(0);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -172,6 +178,7 @@ export function CompactDatePicker({
           }
 
           setPopoverStyle(style);
+          setPickedYearOrMonth(false);
           setVisible(true);
         },
       );
@@ -276,6 +283,7 @@ export function CompactDatePicker({
               {pickerMounted && (
                 <>
                   <DateTimePicker
+                    key={calendarKey}
                     value={date}
                     mode="date"
                     display="inline"
@@ -284,14 +292,36 @@ export function CompactDatePicker({
                     themeVariant="light"
                     accentColor={theme.colors.primary}
                     onValueChange={(_event, selectedDate) => {
+                      // A year or month picked in the wheel keeps the popover open, so the
+                      // day can still be chosen; a tapped day closes it
+                      const pickedDay = isCalendarDayPick({
+                        previousDate: date,
+                        selectedDate,
+                        minimumDate,
+                        maximumDate,
+                      });
                       // Defer so the native UIDatePicker finishes its delegate
                       // callback before React re-renders
-                      safeTimeout(() => onDateChange(selectedDate), 0);
+                      safeTimeout(() => {
+                        onDateChange(selectedDate);
+                        if (pickedDay) dismiss();
+                        else setPickedYearOrMonth(true);
+                      }, 0);
                     }}
                   />
+                  {/* Tapping the already selected day sends no change, so it can't close
+                      the popover: this closes it with the current date. After picking a
+                      year or month it first goes back to the days. */}
                   <Button
-                    title={t("buttons.confirm")}
-                    onPress={dismiss}
+                    title={t("buttons.done")}
+                    onPress={() => {
+                      if (pickedYearOrMonth) {
+                        setPickedYearOrMonth(false);
+                        setCalendarKey((key) => key + 1);
+                      } else {
+                        dismiss();
+                      }
+                    }}
                     style={{ margin: theme.spacing.s }}
                     type="primary"
                     fontSize={16}
