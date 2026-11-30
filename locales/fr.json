@@ -298,7 +298,8 @@
       "field_calendar": "Calendrier cultural",
       "animal_husbandry": "Élevage",
       "wiki": "Wiki",
-      "tasks": "Tâches"
+      "tasks": "Tâches",
+      "journal": "Journal"
     },
     "upcoming_tasks_settings": {
       "title": "Personnaliser les tâches à venir",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Afficher toutes les entrées",
     "edit_farm": "Modifier la ferme",
     "users": "Utilisateurs",
     "invite_user": "Inviter un utilisateur",
@@ -1458,7 +1458,8 @@
       "configure_heading": "Configurer les actions"
     },
     "sowing": "Ajouter un semis",
-    "new_task": "Ajouter une tâche"
+    "new_task": "Ajouter une tâche",
+    "precipitation": "Saisir les précipitations"
   },
   "tasks": {
     "tasks": "Tâches",
@@ -1790,5 +1791,54 @@
     "last_mated": "Dernière saillie : {{date}}",
     "n_heats": "{{count}} entrée",
     "n_heats_plural": "{{count}} entrées"
+  },
+  "journal": {
+    "title": "Journal",
+    "tab_entries": "Entrées",
+    "tab_precipitation": "Précipitations",
+    "types": {
+      "farm": "Ferme",
+      "plot": "Parcelles",
+      "animal": "Animaux"
+    },
+    "origin_farm": "Ferme",
+    "image_count_one": "{{count}} image",
+    "image_count_other": "{{count}} images",
+    "no_entries": "Aucune entrée",
+    "no_access": "Tu n'as accès à aucun journal.",
+    "new_entry": "Nouvelle entrée",
+    "new_entry_farm": "Journal de la ferme",
+    "new_entry_plot": "Journal de parcelle",
+    "new_entry_animal": "Journal d'animal",
+    "new_entry_precipitation": "Précipitations",
+    "choose_plot": "Choisir une parcelle",
+    "choose_animal": "Choisir un animal",
+    "export_title": "Exporter le journal",
+    "export_include_images": "Inclure les images",
+    "export_include_images_info": "Sans images, le PDF est plus petit et créé plus vite.",
+    "precipitation": {
+      "title": "Précipitations",
+      "amount": "Quantité (mm)",
+      "note": "Note",
+      "date": "Date",
+      "chart_title": "Précipitations par mois",
+      "total": "Total",
+      "rain_days": "Jours avec précipitations",
+      "max_day": "Jour le plus humide",
+      "source_manual": "Saisi à la main",
+      "source_meteoswiss": "MétéoSuisse",
+      "station_card_none": "Reprendre automatiquement les valeurs de la station MétéoSuisse la plus proche",
+      "station_card": "Station {{name}} ({{distance}} km), source : MétéoSuisse",
+      "station_title": "MétéoSuisse",
+      "station_import": "Reprendre les valeurs de MétéoSuisse",
+      "station_info": "Les précipitations journalières d'une station sont reprises chaque jour, aussi rétroactivement pour cette année et l'année dernière. Les jours saisis à la main ne sont jamais écrasés.",
+      "station_nearest": "Stations à proximité",
+      "station_details": "{{distance}} km · {{altitude}} m · {{canton}}",
+      "station_location_missing": "La ferme a besoin d'un emplacement pour trouver les stations à proximité.",
+      "station_set_location": "Définir l'emplacement",
+      "station_source": "Source : MétéoSuisse",
+      "no_values": "Pas encore de valeurs",
+      "delete_confirm": "Supprimer la valeur de ce jour ?"
+    }
   }
 }

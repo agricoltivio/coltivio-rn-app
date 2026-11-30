@@ -298,7 +298,8 @@
       "field_calendar": "Field calendar",
       "animal_husbandry": "Animal husbandry",
       "wiki": "Wiki",
-      "tasks": "Tasks"
+      "tasks": "Tasks",
+      "journal": "Journal"
     },
     "upcoming_tasks_settings": {
       "title": "Customize upcoming tasks",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Show all entries",
     "edit_farm": "Edit farm",
     "users": "Users",
     "invite_user": "Invite user",
@@ -1458,7 +1458,8 @@
       "configure_heading": "Configure actions"
     },
     "sowing": "Add sowing",
-    "new_task": "Add task"
+    "new_task": "Add task",
+    "precipitation": "Record precipitation"
   },
   "tasks": {
     "tasks": "Tasks",
@@ -1790,5 +1791,54 @@
     "last_mated": "Last mated: {{date}}",
     "n_heats": "{{count}} entry",
     "n_heats_plural": "{{count}} entries"
+  },
+  "journal": {
+    "title": "Journal",
+    "tab_entries": "Entries",
+    "tab_precipitation": "Precipitation",
+    "types": {
+      "farm": "Farm",
+      "plot": "Plots",
+      "animal": "Animals"
+    },
+    "origin_farm": "Farm",
+    "image_count_one": "{{count}} image",
+    "image_count_other": "{{count}} images",
+    "no_entries": "No entries",
+    "no_access": "You don't have access to any journal.",
+    "new_entry": "New entry",
+    "new_entry_farm": "Farm journal",
+    "new_entry_plot": "Plot journal",
+    "new_entry_animal": "Animal journal",
+    "new_entry_precipitation": "Precipitation",
+    "choose_plot": "Choose plot",
+    "choose_animal": "Choose animal",
+    "export_title": "Export journal",
+    "export_include_images": "Include images",
+    "export_include_images_info": "Without images the PDF is smaller and created faster.",
+    "precipitation": {
+      "title": "Precipitation",
+      "amount": "Amount (mm)",
+      "note": "Note",
+      "date": "Date",
+      "chart_title": "Precipitation per month",
+      "total": "Total",
+      "rain_days": "Days with precipitation",
+      "max_day": "Wettest day",
+      "source_manual": "Entered by hand",
+      "source_meteoswiss": "MeteoSwiss",
+      "station_card_none": "Take values automatically from the nearest MeteoSwiss station",
+      "station_card": "Station {{name}} ({{distance}} km), source: MeteoSwiss",
+      "station_title": "MeteoSwiss",
+      "station_import": "Take values from MeteoSwiss",
+      "station_info": "A station's daily precipitation is taken over every day, also back to the start of last year. Days entered by hand are never overwritten.",
+      "station_nearest": "Stations nearby",
+      "station_details": "{{distance}} km · {{altitude}} m a.s.l. · {{canton}}",
+      "station_location_missing": "The farm needs a location for the stations nearby.",
+      "station_set_location": "Set location",
+      "station_source": "Source: MeteoSwiss",
+      "no_values": "No values yet",
+      "delete_confirm": "Delete the value of this day?"
+    }
   }
 }

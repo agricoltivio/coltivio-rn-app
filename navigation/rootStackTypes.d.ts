@@ -10,6 +10,7 @@ import { CropFamiliesStackParamList } from "@/features/crop-families/navigation/
 import { CropsStackParamList } from "@/features/crops/navigation/crops-routes";
 import { ErrorStackParamList } from "@/features/errors/navigation/error-routes";
 import { FarmStackParamList } from "@/features/farms/navigation/farm-routes";
+import { JournalStackParamList } from "@/features/journal/navigation/journal-routes";
 import { FertilizerApplicationsStackParamList } from "@/features/fertilizer-application/navigation/fertilizer-application-routes";
 import { FertilizerStackParamList } from "@/features/fertilizers/navigation/fertilizer-routes";
 import { FieldCalendarStackParamList } from "@/features/field-calendar/navigation/field-calendar.routes";
@@ -29,6 +30,7 @@ export type RootStackParamList = AuthStackParamList &
   UserStackParamList &
   HomeStackParamList &
   FarmStackParamList &
+  JournalStackParamList &
   PlotsStackParamList &
   CropsStackParamList &
   CropFamiliesStackParamList &

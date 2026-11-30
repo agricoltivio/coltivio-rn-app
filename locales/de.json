@@ -298,7 +298,8 @@
       "field_calendar": "Feldkalender",
       "animal_husbandry": "Tierhaltung",
       "wiki": "Wiki",
-      "tasks": "Aufgaben"
+      "tasks": "Aufgaben",
+      "journal": "Journal"
     },
     "upcoming_tasks_settings": {
       "title": "Anstehende Aufgaben anpassen",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Alle Einträge anzeigen",
     "edit_farm": "Hof bearbeiten",
     "users": "Nutzer",
     "invite_user": "Benutzer einladen",
@@ -1411,7 +1411,8 @@
       "settings_hint": "Du kannst die Aktionen jederzeit in den Einstellungen anpassen oder ganz deaktivieren.",
       "configure_heading": "Aktionen konfigurieren"
     },
-    "sowing": "Saat hinzufügen"
+    "sowing": "Saat hinzufügen",
+    "precipitation": "Niederschlag erfassen"
   },
   "settings": {
     "settings": "Einstellungen",
@@ -1790,5 +1791,54 @@
     "last_mated": "Zuletzt gedeckt: {{date}}",
     "n_heats": "{{count}} Eintrag",
     "n_heats_plural": "{{count}} Einträge"
+  },
+  "journal": {
+    "title": "Journal",
+    "tab_entries": "Einträge",
+    "tab_precipitation": "Niederschlag",
+    "types": {
+      "farm": "Hof",
+      "plot": "Schläge",
+      "animal": "Tiere"
+    },
+    "origin_farm": "Hof",
+    "image_count_one": "{{count}} Bild",
+    "image_count_other": "{{count}} Bilder",
+    "no_entries": "Keine Einträge",
+    "no_access": "Du hast keinen Zugriff auf Journale.",
+    "new_entry": "Neuer Eintrag",
+    "new_entry_farm": "Hofjournal",
+    "new_entry_plot": "Schlagjournal",
+    "new_entry_animal": "Tierjournal",
+    "new_entry_precipitation": "Niederschlag",
+    "choose_plot": "Schlag wählen",
+    "choose_animal": "Tier wählen",
+    "export_title": "Journal exportieren",
+    "export_include_images": "Bilder einfügen",
+    "export_include_images_info": "Ohne Bilder ist das PDF kleiner und schneller erstellt.",
+    "precipitation": {
+      "title": "Niederschlag",
+      "amount": "Menge (mm)",
+      "note": "Notiz",
+      "date": "Datum",
+      "chart_title": "Niederschlag pro Monat",
+      "total": "Total",
+      "rain_days": "Tage mit Niederschlag",
+      "max_day": "Nassester Tag",
+      "source_manual": "Von Hand erfasst",
+      "source_meteoswiss": "MeteoSchweiz",
+      "station_card_none": "Werte automatisch von der nächsten MeteoSchweiz-Station übernehmen",
+      "station_card": "Station {{name}} ({{distance}} km), Quelle: MeteoSchweiz",
+      "station_title": "MeteoSchweiz",
+      "station_import": "Werte von MeteoSchweiz übernehmen",
+      "station_info": "Die täglichen Niederschlagsmengen einer Station werden jeden Tag übernommen, auch rückwirkend für dieses und letztes Jahr. Von Hand erfasste Tage werden nie überschrieben.",
+      "station_nearest": "Stationen in der Nähe",
+      "station_details": "{{distance}} km · {{altitude}} m ü. M. · {{canton}}",
+      "station_location_missing": "Für die Stationen in der Nähe braucht der Hof einen Standort.",
+      "station_set_location": "Standort festlegen",
+      "station_source": "Quelle: MeteoSchweiz",
+      "no_values": "Noch keine Werte",
+      "delete_confirm": "Wert dieses Tages löschen?"
+    }
   }
 }
