@@ -25,6 +25,7 @@ export function useCreatePlotJournalEntryMutation() {
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: ({
       plotId,
       body,

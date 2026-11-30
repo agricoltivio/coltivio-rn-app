@@ -27,6 +27,7 @@ export function useCreateFarmJournalEntryMutation() {
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (body: components["schemas"]["PostV1FarmJournalRequestBody"]) =>
       api.farmJournal.createJournalEntry(body),
     onSuccess: () => {

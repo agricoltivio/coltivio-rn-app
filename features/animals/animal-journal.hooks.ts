@@ -25,6 +25,7 @@ export function useCreateJournalEntryMutation() {
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: ({
       animalId,
       body,

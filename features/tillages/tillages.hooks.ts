@@ -61,6 +61,7 @@ export function useCreateTillagesMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   const createTillageMutation = useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (batchInput: TillagesBatchCreateInput) => {
       return api.tillages.createTillages(batchInput);
     },
