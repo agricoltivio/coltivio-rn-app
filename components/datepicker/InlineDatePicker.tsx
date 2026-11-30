@@ -3,6 +3,7 @@ import { formatLocalizedDate } from "@/utils/date";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Platform, Pressable, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "styled-components/native";
 import { Text } from "@/components/text/Text";
 import { TextInput } from "../inputs/TextInput";
@@ -19,15 +20,22 @@ export function InlineDatePicker({
   maximumDate,
   error,
   onOpenChange,
+  optional,
+  onClear,
 }: {
   label: string;
-  date: Date;
+  // null: no date yet (an optional field), the field stays empty
+  date: Date | null;
   onChange: (date: Date) => void;
   minimumDate?: Date;
   maximumDate?: Date;
   error?: string;
   // The calendar was opened or closed, e.g. to hide other fields while it's open
   onOpenChange?: (open: boolean) => void;
+  // Adds a muted "(optional)" after the label
+  optional?: boolean;
+  // Shows a clear button while there is a date
+  onClear?: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -41,6 +49,15 @@ export function InlineDatePicker({
   // instead of closing.
   const [pickedYearOrMonth, setPickedYearOrMonth] = useState(false);
   const [calendarKey, setCalendarKey] = useState(0);
+  // Without a date the calendar starts on today, kept within the allowed range
+  const today = new Date();
+  const calendarDate =
+    date ??
+    (minimumDate && today < minimumDate
+      ? minimumDate
+      : maximumDate && today > maximumDate
+        ? maximumDate
+        : today);
 
   return (
     <View>
@@ -57,17 +74,36 @@ export function InlineDatePicker({
           <View pointerEvents="none">
             <TextInput
               label={label}
-              value={formatLocalizedDate(date, i18n.language, "long")}
+              value={
+                date ? formatLocalizedDate(date, i18n.language, "long") : ""
+              }
               error={error}
+              optional={optional}
             />
           </View>
+        </Pressable>
+      )}
+      {onClear && date && !(open && Platform.OS === "ios") && (
+        <Pressable
+          onPress={() => {
+            changeOpen(false);
+            onClear();
+          }}
+          hitSlop={8}
+          style={{ position: "absolute", top: 25, right: 10, zIndex: 10 }}
+        >
+          <Ionicons
+            name="close-circle-outline"
+            size={30}
+            color={theme.colors.gray2}
+          />
         </Pressable>
       )}
       {open && Platform.OS === "ios" && (
         <View>
           <DateTimePicker
             key={calendarKey}
-            value={date}
+            value={calendarDate}
             mode="date"
             display="inline"
             minimumDate={minimumDate}
@@ -79,7 +115,7 @@ export function InlineDatePicker({
               // A year or month picked in the wheel keeps the calendar open, so the day
               // can still be chosen; a tapped day closes it
               const pickedDay = isCalendarDayPick({
-                previousDate: date,
+                previousDate: calendarDate,
                 selectedDate,
                 minimumDate,
                 maximumDate,
@@ -126,7 +162,7 @@ export function InlineDatePicker({
       )}
       {open && Platform.OS === "android" && (
         <DateTimePicker
-          value={date}
+          value={calendarDate}
           mode="date"
           display="calendar"
           minimumDate={minimumDate}

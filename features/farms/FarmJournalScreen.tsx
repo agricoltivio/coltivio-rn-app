@@ -1,4 +1,4 @@
-import { DateRangeFilterModal } from "@/components/filters/DateRangeFilterModal";
+import { DateRangeFilterDrawer } from "@/components/filters/DateRangeFilterDrawer";
 import { ContentView } from "@/components/containers/ContentView";
 import { TextInput } from "@/components/inputs/TextInput";
 import { ListItem } from "@/components/list/ListItem";
@@ -138,7 +138,8 @@ export function FarmJournalScreen({ navigation }: FarmJournalScreenProps) {
         />
       </View>
 
-      <DateRangeFilterModal
+      <DateRangeFilterDrawer
+        title={t("forms.labels.date")}
         visible={showDateModal}
         onClose={() => setShowDateModal(false)}
         onApply={handleDateRangeApply}

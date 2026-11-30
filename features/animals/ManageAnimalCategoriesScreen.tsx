@@ -1,7 +1,8 @@
 import { Button } from "@/components/buttons/Button";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
-import { CompactDatePicker } from "@/components/datepicker/CompactDatePicker";
+import { InlineDatePicker } from "@/components/datepicker/InlineDatePicker";
+import { FormDrawer } from "@/components/bottom-drawer/FormDrawer";
 import { Select } from "@/components/select/Select";
 import { ScrollView } from "@/components/views/ScrollView";
 import { H2, Subtitle } from "@/theme/Typography";
@@ -9,9 +10,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { useState, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { usePermissions } from "@/features/user/users.hooks";
-import { Modal, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Text } from "@/components/text/Text";
-import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useTheme } from "styled-components/native";
 import { formatLocalizedDate, toLocalDateString } from "@/utils/date";
 import {
@@ -70,8 +70,12 @@ export function ManageAnimalCategoriesScreen({
   // Modal form state
   const [modalCategory, setModalCategory] = useState("A1");
   const [modalStartDate, setModalStartDate] = useState(new Date());
+  // null: the category applies without an end
   const [modalEndDate, setModalEndDate] = useState<Date | null>(null);
-  const [modalHasEndDate, setModalHasEndDate] = useState(false);
+  // While a calendar is open the other fields and the buttons are hidden
+  const [openCalendar, setOpenCalendar] = useState<"start" | "end" | null>(
+    null,
+  );
 
   // Initialize entries from animal data
   useEffect(() => {
@@ -117,7 +121,7 @@ export function ManageAnimalCategoriesScreen({
     setModalCategory("A1");
     setModalStartDate(new Date());
     setModalEndDate(null);
-    setModalHasEndDate(false);
+    setOpenCalendar(null);
     setModalVisible(true);
   }
 
@@ -126,23 +130,15 @@ export function ManageAnimalCategoriesScreen({
     setEditingIndex(index);
     setModalCategory(entry.category);
     setModalStartDate(new Date(entry.startDate));
-    if (entry.endDate) {
-      setModalEndDate(new Date(entry.endDate));
-      setModalHasEndDate(true);
-    } else {
-      setModalEndDate(null);
-      setModalHasEndDate(false);
-    }
+    setModalEndDate(entry.endDate ? new Date(entry.endDate) : null);
+    setOpenCalendar(null);
     setModalVisible(true);
   }
 
   function handleModalConfirm() {
     const newEntry: CategoryEntry = {
       startDate: toLocalDateString(modalStartDate),
-      endDate:
-        modalHasEndDate && modalEndDate
-          ? toLocalDateString(modalEndDate)
-          : null,
+      endDate: modalEndDate ? toLocalDateString(modalEndDate) : null,
       category: modalCategory,
     };
     if (editingIndex !== null) {
@@ -302,150 +298,59 @@ export function ManageAnimalCategoriesScreen({
         )}
       </ScrollView>
 
-      {/* Edit/Add Modal */}
-      <Modal visible={modalVisible} transparent animationType="fade">
-        {modalVisible && (
-          <Pressable
-            style={{
-              flex: 1,
-              backgroundColor: "rgba(0,0,0,0.5)",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: theme.spacing.m,
-            }}
-            onPress={() => setModalVisible(false)}
-          >
-            <KeyboardAvoidingView
-              behavior="padding"
-              style={{ width: "100%", maxWidth: 360 }}
-            >
-              <Pressable
-                style={{
-                  backgroundColor: theme.colors.white,
-                  borderRadius: 16,
-                  padding: theme.spacing.l,
-                  width: "100%",
-                  overflow: "visible",
-                }}
-                onPress={(e) => e.stopPropagation()}
-              >
-                <Text
-                  style={{
-                    fontSize: 18,
-                    fontWeight: "700",
-                    color: theme.colors.text,
-                    marginBottom: theme.spacing.m,
-                  }}
-                >
-                  {editingIndex !== null
-                    ? t("animals.custom_animal_category")
-                    : t("animals.add_category_entry")}
-                </Text>
-
-                {/* Category select */}
-                <View style={{ marginBottom: theme.spacing.m }}>
-                  <Select
-                    label={t("animals.category")}
-                    value={modalCategory}
-                    data={CATEGORY_OPTIONS}
-                    onChange={setModalCategory}
-                  />
-                </View>
-
-                {/* Start date */}
-                <Text
-                  style={{
-                    fontSize: 14,
-                    fontWeight: "600",
-                    color: theme.colors.gray1,
-                    marginBottom: theme.spacing.xs,
-                  }}
-                >
-                  {t("animals.start_date")}
-                </Text>
-                <View style={{ marginBottom: theme.spacing.m }}>
-                  <CompactDatePicker
-                    date={modalStartDate}
-                    onDateChange={setModalStartDate}
-                  />
-                </View>
-
-                {/* End date (optional) */}
-                <Text
-                  style={{
-                    fontSize: 14,
-                    fontWeight: "600",
-                    color: theme.colors.gray1,
-                    marginBottom: theme.spacing.xs,
-                  }}
-                >
-                  {t("animals.end_date_optional")}
-                </Text>
-                <View style={{ marginBottom: theme.spacing.l }}>
-                  <CompactDatePicker
-                    date={modalEndDate ?? new Date()}
-                    onDateChange={(d) => {
-                      setModalEndDate(d);
-                      setModalHasEndDate(true);
-                    }}
-                    minimumDate={modalStartDate}
-                    placeholder={t("animals.end_date")}
-                    hasValue={modalHasEndDate}
-                    onClear={() => {
-                      setModalHasEndDate(false);
-                      setModalEndDate(null);
-                    }}
-                  />
-                </View>
-
-                {/* Actions */}
-                <View style={{ flexDirection: "row", gap: theme.spacing.s }}>
-                  <Pressable
-                    onPress={() => setModalVisible(false)}
-                    style={{
-                      flex: 1,
-                      paddingVertical: 12,
-                      backgroundColor: theme.colors.gray5,
-                      borderRadius: 10,
-                      alignItems: "center",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 15,
-                        fontWeight: "600",
-                        color: theme.colors.gray1,
-                      }}
-                    >
-                      {t("buttons.cancel")}
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    onPress={handleModalConfirm}
-                    style={{
-                      flex: 1,
-                      paddingVertical: 12,
-                      backgroundColor: theme.colors.primary,
-                      borderRadius: 10,
-                      alignItems: "center",
-                    }}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 15,
-                        fontWeight: "600",
-                        color: theme.colors.white,
-                      }}
-                    >
-                      {t("buttons.confirm")}
-                    </Text>
-                  </Pressable>
-                </View>
-              </Pressable>
-            </KeyboardAvoidingView>
-          </Pressable>
+      {/* Add / edit an entry */}
+      <FormDrawer
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        title={
+          editingIndex !== null
+            ? t("animals.custom_animal_category")
+            : t("animals.add_category_entry")
+        }
+      >
+        {openCalendar === null && (
+          <Select
+            label={t("animals.category")}
+            value={modalCategory}
+            data={CATEGORY_OPTIONS}
+            onChange={setModalCategory}
+          />
         )}
-      </Modal>
+        {openCalendar !== "end" && (
+          <InlineDatePicker
+            label={t("animals.start_date")}
+            date={modalStartDate}
+            onChange={setModalStartDate}
+            onOpenChange={(open) => setOpenCalendar(open ? "start" : null)}
+          />
+        )}
+        {openCalendar !== "start" && (
+          <InlineDatePicker
+            label={t("animals.end_date")}
+            date={modalEndDate}
+            onChange={setModalEndDate}
+            onClear={() => setModalEndDate(null)}
+            minimumDate={modalStartDate}
+            optional
+            onOpenChange={(open) => setOpenCalendar(open ? "end" : null)}
+          />
+        )}
+        {openCalendar === null && (
+          <View style={{ flexDirection: "row", gap: theme.spacing.s }}>
+            <Button
+              title={t("buttons.cancel")}
+              type="accent"
+              style={{ flex: 1 }}
+              onPress={() => setModalVisible(false)}
+            />
+            <Button
+              title={t("buttons.confirm")}
+              style={{ flex: 1 }}
+              onPress={handleModalConfirm}
+            />
+          </View>
+        )}
+      </FormDrawer>
     </ContentView>
   );
 }
