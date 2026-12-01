@@ -4028,7 +4028,8 @@ export interface components {
         | "too_many_pending_images"
         | "invalid_reference"
         | "farm_location_missing"
-        | "unknown_weather_station";
+        | "unknown_weather_station"
+        | "imported_value";
     };
     GetV1PrecipitationPositiveResponse: {
       data: {

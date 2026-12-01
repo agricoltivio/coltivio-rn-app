@@ -62,8 +62,9 @@ export function PrecipitationStationScreen({
               />
             )}
           </View>
-        ) : stationsError ? (
-          // e.g. offline: without the stations nothing can be chosen
+        ) : stationsError && !importOn ? (
+          // e.g. offline: without the stations nothing can be chosen. With the import on, the switch stays
+          // below so it can still be turned off
           <Text style={{ marginTop: theme.spacing.l }}>
             {t("errors.unexpected_retry")}
           </Text>
@@ -81,7 +82,10 @@ export function PrecipitationStationScreen({
             />
             {setStationMutation.isPending && <ActivityIndicator />}
 
-            {importOn && (
+            {importOn && stationsError && (
+              <Text>{t("errors.unexpected_retry")}</Text>
+            )}
+            {importOn && !stationsError && (
               <>
                 <H3>{t("journal.precipitation.station_nearest")}</H3>
                 <View style={{ borderRadius: 10, overflow: "hidden" }}>

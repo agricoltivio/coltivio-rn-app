@@ -24,6 +24,7 @@ import {
   useDeletePrecipitationMutation,
   usePrecipitationQuery,
   useSetPrecipitationMutation,
+  useWeatherStationQuery,
 } from "./precipitation.hooks";
 
 // the API's limit for one day
@@ -88,6 +89,14 @@ export function PrecipitationFormScreen({
   };
   const setMutation = useSetPrecipitationMutation(leave);
   const deleteMutation = useDeletePrecipitationMutation(leave);
+  // A value entered by hand can always be deleted. An imported one only when it isn't from the current
+  // import station (import off or another station): the next import would bring it back.
+  const { station } = useWeatherStationQuery(editedDate !== undefined);
+  const canDelete =
+    existing?.source === "manual" ||
+    (existing?.source === "meteoswiss" &&
+      station !== undefined &&
+      existing.stationAbbr !== (station?.abbr ?? null));
   const isSaving = setMutation.isPending || deleteMutation.isPending;
 
   function onSubmit({ date, amount, note }: FormValues) {
@@ -113,8 +122,9 @@ export function PrecipitationFormScreen({
         <BottomActionContainer
           style={{ flexDirection: "row", gap: theme.spacing.s }}
         >
-          {/* imported values aren't deleted (the import would bring them back); entering a value replaces them */}
-          {editedDate && existing?.source === "manual" && (
+          {/* values of the current station aren't deleted (the import would bring them back); entering a value
+              replaces them */}
+          {editedDate && canDelete && (
             <Button
               title={t("buttons.delete")}
               type="danger"
