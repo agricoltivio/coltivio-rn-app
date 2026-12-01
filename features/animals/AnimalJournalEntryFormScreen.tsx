@@ -276,7 +276,7 @@ export function AnimalJournalEntryFormScreen({
             ? t("animals.edit_journal_entry")
             : t("animals.add_journal_entry")}
         </H2>
-        {animal?.name && <H3>{animal?.name}</H3>}
+        {animal?.name ? <H3>{animal.name}</H3> : null}
 
         <View style={{ marginTop: theme.spacing.m, gap: theme.spacing.m }}>
           <RHTextInput

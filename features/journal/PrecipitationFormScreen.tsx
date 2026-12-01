@@ -26,6 +26,9 @@ import {
   useSetPrecipitationMutation,
 } from "./precipitation.hooks";
 
+// the API's limit for one day
+const MAX_AMOUNT_MM = 1000;
+
 type FormValues = {
   date: Date;
   // mm, as typed
@@ -100,7 +103,8 @@ export function PrecipitationFormScreen({
         <BottomActionContainer
           style={{ flexDirection: "row", gap: theme.spacing.s }}
         >
-          {editedDate && (
+          {/* imported values aren't deleted (the import would bring them back); entering a value replaces them */}
+          {editedDate && existing?.source === "manual" && (
             <Button
               title={t("buttons.delete")}
               type="danger"
@@ -162,8 +166,12 @@ export function PrecipitationFormScreen({
                 message: t("forms.validation.required"),
               },
               validate: (value) =>
-                (Number.isFinite(Number(value)) && Number(value) >= 0) ||
-                t("forms.validation.required"),
+                (Number.isFinite(Number(value)) &&
+                  Number(value) >= 0 &&
+                  Number(value) <= MAX_AMOUNT_MM) ||
+                t("journal.precipitation.amount_invalid", {
+                  max: MAX_AMOUNT_MM,
+                }),
             }}
             error={errors.amount?.message}
           />

@@ -18,7 +18,7 @@ import {
   toLocalDateString,
 } from "@/utils/date";
 import { Ionicons } from "@expo/vector-icons";
-import { memo, ReactNode, useEffect, useMemo, useState } from "react";
+import { memo, ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Pressable, SectionList, View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -69,12 +69,14 @@ export function PrecipitationOverview({
     [monthlyTotals],
   );
   const [selectedYears, setSelectedYears] = useState<number[]>([]);
-  // Once the data is there, start with the latest years
+  // Once the data is there, start with the latest years (only once: all years may be deselected)
+  const hasInitialYears = useRef(false);
   useEffect(() => {
-    if (selectedYears.length === 0 && availableYears.length > 0) {
+    if (!hasInitialYears.current && availableYears.length > 0) {
+      hasInitialYears.current = true;
       setSelectedYears(availableYears.slice(-INITIAL_YEAR_COUNT));
     }
-  }, [availableYears, selectedYears.length]);
+  }, [availableYears]);
 
   const [pageView, setPageView] = useState<"chart" | "stats">("chart");
   const [chartMode, setChartMode] = useState<ChartMode>("monthly");

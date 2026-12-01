@@ -1,3 +1,4 @@
+import { useDebounce } from "@uidotdev/usehooks";
 import { CombinedJournalEntry, JournalEntryType } from "@/api/journal.api";
 import { CategoryFilter } from "@/components/charts/CategoryFilter";
 import { TextInput } from "@/components/inputs/TextInput";
@@ -7,15 +8,7 @@ import { H3, Headline } from "@/theme/Typography";
 import { Text } from "@/components/text/Text";
 import { formatLocalizedDate, parseDateOnly } from "@/utils/date";
 import { Ionicons } from "@expo/vector-icons";
-import { useFocusEffect } from "@react-navigation/native";
-import {
-  memo,
-  ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { memo, ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, SectionList, View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -40,15 +33,7 @@ export function JournalEntriesList({
   const theme = useTheme();
   const [selectedTypes, setSelectedTypes] = useState<JournalEntryType[]>([]);
   const [searchText, setSearchText] = useState("");
-  const [search, setSearch] = useState("");
-
-  useEffect(() => {
-    const timer = setTimeout(
-      () => setSearch(searchText.trim()),
-      SEARCH_DELAY_MS,
-    );
-    return () => clearTimeout(timer);
-  }, [searchText]);
+  const search = useDebounce(searchText.trim(), SEARCH_DELAY_MS);
 
   const filter: JournalFilter = useMemo(
     () => ({
@@ -65,15 +50,7 @@ export function JournalEntriesList({
     hasNextPage,
     isFetchingNextPage,
     fetchNextPage,
-    refetch,
   } = useJournalEntriesQuery(filter);
-
-  // Entries are added and changed on the screens of each journal: reload when coming back
-  useFocusEffect(
-    useCallback(() => {
-      refetch();
-    }, [refetch]),
-  );
 
   const typeLabels: Record<JournalEntryType, string> = {
     farm: t("journal.types.farm"),

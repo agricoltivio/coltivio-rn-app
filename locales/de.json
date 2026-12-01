@@ -1838,10 +1838,13 @@
       "station_set_location": "Standort festlegen",
       "station_source": "Quelle: MeteoSchweiz",
       "no_values": "Noch keine Werte",
-      "delete_confirm": "Wert dieses Tages löschen?"
+      "delete_confirm": "Wert dieses Tages löschen?",
+      "amount_invalid": "Gib eine Menge zwischen 0 und {{max}} mm ein."
     },
     "export_include_precipitation": "Niederschlag einfügen (Diagramm und Tabelle)",
     "go_to_plot": "Zum Schlag",
-    "go_to_animal": "Zum Tier"
+    "go_to_animal": "Zum Tier",
+    "export_period_reversed": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "export_period_too_long": "Der Zeitraum darf höchstens {{years}} Jahre umfassen."
   }
 }

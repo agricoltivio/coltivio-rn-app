@@ -17,6 +17,8 @@ import { usePermissions } from "@/features/user/users.hooks";
 import { useDownloadJournalReportMutation } from "./journal.hooks";
 import { JournalExportScreenProps } from "./navigation/journal-routes";
 
+const MAX_EXPORT_YEARS = 5;
+
 type FormValues = {
   fromDate: Date;
   toDate: Date;
@@ -105,6 +107,21 @@ export function JournalExportScreen({ navigation }: JournalExportScreenProps) {
               required: {
                 value: true,
                 message: t("forms.validation.required"),
+              },
+              // the API accepts at most 5 years, in the right order
+              validate: (toDate, { fromDate }) => {
+                if (toDate < fromDate)
+                  return t("journal.export_period_reversed");
+                const maxToDate = new Date(fromDate);
+                maxToDate.setFullYear(
+                  maxToDate.getFullYear() + MAX_EXPORT_YEARS,
+                );
+                return (
+                  toDate < maxToDate ||
+                  t("journal.export_period_too_long", {
+                    years: MAX_EXPORT_YEARS,
+                  })
+                );
               },
             }}
             error={errors.toDate?.message}

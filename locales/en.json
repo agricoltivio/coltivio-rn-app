@@ -1838,10 +1838,13 @@
       "station_set_location": "Set location",
       "station_source": "Source: MeteoSwiss",
       "no_values": "No values yet",
-      "delete_confirm": "Delete the value of this day?"
+      "delete_confirm": "Delete the value of this day?",
+      "amount_invalid": "Enter an amount between 0 and {{max}} mm."
     },
     "export_include_precipitation": "Include precipitation (chart and table)",
     "go_to_plot": "Go to plot",
-    "go_to_animal": "Go to animal"
+    "go_to_animal": "Go to animal",
+    "export_period_reversed": "The end date can't be before the start date.",
+    "export_period_too_long": "The period can span at most {{years}} years."
   }
 }

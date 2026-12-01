@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 import { useTheme } from "styled-components/native";
+import { useUserQuery } from "@/features/user/users.hooks";
 import { PrecipitationStationScreenProps } from "./navigation/journal-routes";
 import {
   useNearestWeatherStationsQuery,
@@ -31,6 +32,7 @@ export function PrecipitationStationScreen({
     error: stationsError,
   } = useNearestWeatherStationsQuery();
   const setStationMutation = useSetWeatherStationMutation();
+  const isOwner = useUserQuery().user?.farmRole === "owner";
   const locationMissing =
     stationsError instanceof ApiError &&
     stationsError.code === "farm_location_missing";
@@ -52,10 +54,13 @@ export function PrecipitationStationScreen({
         ) : locationMissing ? (
           <View style={{ marginTop: theme.spacing.l, gap: theme.spacing.m }}>
             <Text>{t("journal.precipitation.station_location_missing")}</Text>
-            <Button
-              title={t("journal.precipitation.station_set_location")}
-              onPress={() => navigation.navigate("EditFarm")}
-            />
+            {/* the farm can only be changed by its owners */}
+            {isOwner && (
+              <Button
+                title={t("journal.precipitation.station_set_location")}
+                onPress={() => navigation.navigate("EditFarm")}
+              />
+            )}
           </View>
         ) : (
           <View style={{ marginTop: theme.spacing.l, gap: theme.spacing.m }}>

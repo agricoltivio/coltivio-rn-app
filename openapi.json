@@ -11721,7 +11721,7 @@
             "required": true,
             "description": "GET /v1/animals/herds/earliestChangeDates Parameter",
             "schema": {
-              "$ref": "#/components/schemas/GetV1JournalParameterPlotIds"
+              "$ref": "#/components/schemas/GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds"
             }
           }
         ],
@@ -11758,7 +11758,7 @@
             "required": true,
             "description": "HEAD /v1/animals/herds/earliestChangeDates Parameter",
             "schema": {
-              "$ref": "#/components/schemas/GetV1JournalParameterPlotIds"
+              "$ref": "#/components/schemas/GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds"
             }
           }
         ],
@@ -19073,7 +19073,11 @@
       },
       "GetV1JournalParameterSearch": { "type": "string" },
       "GetV1JournalParameterPlotIds": {
-        "items": { "type": "string" },
+        "items": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
         "format": "array (preprocessed)"
       },
       "GetV1JournalParameterLimit": {
@@ -37728,6 +37732,10 @@
           }
         },
         "required": ["name", "animalIds"]
+      },
+      "GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds": {
+        "items": { "type": "string" },
+        "format": "array (preprocessed)"
       },
       "GetV1AnimalsHerdsEarliestChangeDatesPositiveResponse": {
         "type": "object",

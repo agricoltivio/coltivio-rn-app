@@ -32,47 +32,38 @@ export function NewJournalEntryScreen({
 
   const canWriteFieldCalendar = canWrite("field_calendar");
   const canWriteAnimals = canWrite("animals");
-  const { plots } = useFarmPlotsQuery();
+  const { plots } = useFarmPlotsQuery(false, canWriteFieldCalendar);
   const { animals } = useAnimalsQuery(true, undefined, canWriteAnimals);
 
-  const options: EntryOption[] = [
-    ...(isOwner
-      ? [
-          {
-            key: "farm" as const,
-            label: t("journal.new_entry_farm"),
-            icon: "home-outline" as const,
-          },
-        ]
-      : []),
-    ...(canWriteFieldCalendar
-      ? [
-          {
-            key: "plot" as const,
-            label: t("journal.new_entry_plot"),
-            icon: "leaf-outline" as const,
-          },
-        ]
-      : []),
-    ...(canWriteAnimals
-      ? [
-          {
-            key: "animal" as const,
-            label: t("journal.new_entry_animal"),
-            icon: "paw-outline" as const,
-          },
-        ]
-      : []),
-    ...(canWriteFieldCalendar
-      ? [
-          {
-            key: "precipitation" as const,
-            label: t("journal.new_entry_precipitation"),
-            icon: "rainy-outline" as const,
-          },
-        ]
-      : []),
-  ];
+  const options: EntryOption[] = [];
+  if (isOwner) {
+    options.push({
+      key: "farm",
+      label: t("journal.new_entry_farm"),
+      icon: "home-outline",
+    });
+  }
+  if (canWriteFieldCalendar) {
+    options.push({
+      key: "plot",
+      label: t("journal.new_entry_plot"),
+      icon: "leaf-outline",
+    });
+  }
+  if (canWriteAnimals) {
+    options.push({
+      key: "animal",
+      label: t("journal.new_entry_animal"),
+      icon: "paw-outline",
+    });
+  }
+  if (canWriteFieldCalendar) {
+    options.push({
+      key: "precipitation",
+      label: t("journal.new_entry_precipitation"),
+      icon: "rainy-outline",
+    });
+  }
 
   // The form replaces this screen, so going back returns to the journal
   function choose(option: EntryOption["key"]) {

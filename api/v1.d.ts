@@ -11880,6 +11880,8 @@ export interface components {
        */
       effectiveDate?: string | null;
     };
+    /** Format: array (preprocessed) */
+    GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds: unknown;
     GetV1AnimalsHerdsEarliestChangeDatesPositiveResponse: {
       data: {
         result: {
@@ -28158,7 +28160,7 @@ export interface operations {
     parameters: {
       query: {
         /** @description GET /v1/animals/herds/earliestChangeDates Parameter */
-        animalIds: components["schemas"]["GetV1JournalParameterPlotIds"];
+        animalIds: components["schemas"]["GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds"];
       };
       header?: never;
       path?: never;
@@ -28190,7 +28192,7 @@ export interface operations {
     parameters: {
       query: {
         /** @description HEAD /v1/animals/herds/earliestChangeDates Parameter */
-        animalIds: components["schemas"]["GetV1JournalParameterPlotIds"];
+        animalIds: components["schemas"]["GetV1AnimalsHerdsEarliestChangeDatesParameterAnimalIds"];
       };
       header?: never;
       path?: never;

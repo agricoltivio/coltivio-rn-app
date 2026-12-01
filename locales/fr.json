@@ -1838,10 +1838,13 @@
       "station_set_location": "Définir l'emplacement",
       "station_source": "Source : MétéoSuisse",
       "no_values": "Pas encore de valeurs",
-      "delete_confirm": "Supprimer la valeur de ce jour ?"
+      "delete_confirm": "Supprimer la valeur de ce jour ?",
+      "amount_invalid": "Saisis une quantité entre 0 et {{max}} mm."
     },
     "export_include_precipitation": "Inclure les précipitations (graphique et tableau)",
     "go_to_plot": "Vers la parcelle",
-    "go_to_animal": "Vers l'animal"
+    "go_to_animal": "Vers l'animal",
+    "export_period_reversed": "La date de fin ne peut pas précéder la date de début.",
+    "export_period_too_long": "La période peut couvrir au maximum {{years}} ans."
   }
 }
