@@ -16,7 +16,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
-import { useAnimalsQuery } from "./animals.hooks";
+import { useAnimalsQuery, useExternalAnimalsQuery } from "./animals.hooks";
 import { useAvailableEarTagsQuery } from "./earTags.hooks";
 import { toLocalDateString } from "@/utils/date";
 import { useEarliestHerdChangeDateQuery, useHerdsQuery } from "./herds.hooks";
@@ -51,6 +51,8 @@ type AnimalFormProps = {
   // Latest weight entry, or the weight entered for a new animal (saved after creating it)
   currentWeight?: DrawerWeight | null;
   onPendingWeightChange?: (weight: DrawerWeight) => void;
+  // Adds an animal of another farm as mother (female) or father (male)
+  onNavigateToCreateExternalParent?: (sex: "male" | "female") => void;
 };
 
 export function AnimalForm({
@@ -64,6 +66,7 @@ export function AnimalForm({
   animalId,
   currentWeight,
   onPendingWeightChange,
+  onNavigateToCreateExternalParent,
 }: AnimalFormProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -110,6 +113,11 @@ export function AnimalForm({
   // Only show parents of the same animal type
   const { animals } = useAnimalsQuery(
     true,
+    animalType ? [animalType] : undefined,
+    !!animalType,
+  );
+  // Animals of other farms can only be parents
+  const { externalAnimals } = useExternalAnimalsQuery(
     animalType ? [animalType] : undefined,
     !!animalType,
   );
@@ -164,14 +172,21 @@ export function AnimalForm({
     })) ??
     [];
 
-  // Parent options: name as main line, ear tag number as searchable secondary line.
+  // Parent options: name as main line, ear tag number as searchable secondary line
+  // (for animals of other farms: marked as such, with their registration number).
   // The edited animal can't be its own parent.
-  const parentCandidates =
-    animals?.filter((animal) => animal.id !== animalId) ?? [];
+  const parentCandidates = [
+    ...(animals ?? []),
+    ...(externalAnimals ?? []),
+  ].filter((animal) => animal.id !== animalId);
   const toParentOption = (animal: (typeof parentCandidates)[number]) => ({
     label: animal.name,
     value: animal.id,
-    description: animal.earTag?.number,
+    description: animal.external
+      ? [t("animals.external_animal"), animal.registrationNumber]
+          .filter(Boolean)
+          .join(" · ")
+      : animal.earTag?.number,
   });
   const femaleAnimals = parentCandidates
     .filter((animal) => animal.sex === "female")
@@ -179,6 +194,15 @@ export function AnimalForm({
   const maleAnimals = parentCandidates
     .filter((animal) => animal.sex === "male")
     .map(toParentOption);
+
+  const parentFields: {
+    name: "motherId" | "fatherId";
+    sex: "female" | "male";
+    options: typeof femaleAnimals;
+  }[] = [
+    { name: "motherId", sex: "female", options: femaleAnimals },
+    { name: "fatherId", sex: "male", options: maleAnimals },
+  ];
 
   return (
     <View
@@ -308,28 +332,41 @@ export function AnimalForm({
           error={errors.herdEffectiveDate?.message}
         />
       )}
-      <RHSelect
-        optional
-        name="motherId"
-        control={control}
-        // Clearing sends null, which removes it on save
-        clearable
-        label={t("animals.mother")}
-        data={femaleAnimals}
-        enableSearch
-        error={errors.motherId?.message}
-      />
-      <RHSelect
-        optional
-        name="fatherId"
-        control={control}
-        // Clearing sends null, which removes it on save
-        clearable
-        label={t("animals.father")}
-        data={maleAnimals}
-        enableSearch
-        error={errors.fatherId?.message}
-      />
+      {parentFields.map((parent) => (
+        <View
+          key={parent.name}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: theme.spacing.xs,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <RHSelect
+              optional
+              name={parent.name}
+              control={control}
+              // Clearing sends null, which removes it on save
+              clearable
+              label={t(
+                parent.sex === "female" ? "animals.mother" : "animals.father",
+              )}
+              data={parent.options}
+              enableSearch
+              error={errors[parent.name]?.message}
+            />
+          </View>
+          {onNavigateToCreateExternalParent && animalType && (
+            <IonIconButton
+              icon="add"
+              color="black"
+              iconSize={25}
+              type="accent"
+              onPress={() => onNavigateToCreateExternalParent(parent.sex)}
+            />
+          )}
+        </View>
+      ))}
       {showDeathFields && (
         <>
           <RHDatePicker

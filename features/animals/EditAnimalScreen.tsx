@@ -31,6 +31,7 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
   const { canWrite } = usePermissions();
   const animalId = route.params!.animalId!;
   const herdIdParam = route.params?.herdId;
+  const createdExternalParent = route.params?.createdExternalParent;
   const { animal } = useAnimalByIdQuery(animalId);
   const { availableEarTags } = useAvailableEarTagsQuery();
 
@@ -38,6 +39,7 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
     control,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors, isDirty },
   } = useForm<AnimalFormValues>({
     values: animal
@@ -72,6 +74,16 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
       setValue("herdId", herdIdParam, { shouldDirty: true });
     }
   }, [herdIdParam, setValue]);
+
+  // Select the parent of another farm added from the parent selection
+  useEffect(() => {
+    if (!createdExternalParent) return;
+    setValue(
+      createdExternalParent.sex === "female" ? "motherId" : "fatherId",
+      createdExternalParent.id,
+      { shouldDirty: true },
+    );
+  }, [createdExternalParent, setValue]);
 
   const [customCategoryEnabled, setCustomCategoryEnabled] = useState(
     (animal?.customOutdoorJournalCategories.length ?? 0) > 0,
@@ -269,6 +281,13 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
           onNavigateToCreateHerd={() =>
             navigation.navigate("CreateHerd", {
               previousScreen: "EditAnimal",
+            })
+          }
+          onNavigateToCreateExternalParent={(sex) =>
+            navigation.navigate("ExternalAnimalForm", {
+              previousScreen: "EditAnimal",
+              animalType: getValues("type"),
+              sex,
             })
           }
         />

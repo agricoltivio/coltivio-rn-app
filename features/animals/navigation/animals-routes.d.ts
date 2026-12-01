@@ -11,6 +11,9 @@ export type EditablePreviewRow = ParsedImportRow & {
   mergeAnimalId: string | null;
 };
 
+// Set by ExternalAnimalForm when returning after adding a parent of another farm
+type CreatedExternalParent = { id: string; sex: "male" | "female" };
+
 export type AnimalsStackParamList = {
   AnimalsHub: undefined;
   AnimalsOnboarding: undefined;
@@ -28,9 +31,24 @@ export type AnimalsStackParamList = {
         herdId?: string;
         // Preselects the type, e.g. the parent's type when adding offspring
         animalType?: AnimalType;
+        createdExternalParent?: CreatedExternalParent;
       }
     | undefined;
-  EditAnimal: { animalId?: string; herdId?: string };
+  EditAnimal: {
+    animalId?: string;
+    herdId?: string;
+    createdExternalParent?: CreatedExternalParent;
+  };
+  // Animals of other farms, only referenced as mother, father or sire
+  ExternalAnimals: undefined;
+  // Without animalId: a new one. previousScreen: opened from the parent selection of
+  // that screen, which gets the new animal as mother or father (by sex)
+  ExternalAnimalForm: {
+    animalId?: string;
+    previousScreen?: "CreateAnimal" | "EditAnimal";
+    animalType?: AnimalType;
+    sex?: "male" | "female";
+  };
   SelectChildren: { animalId: string; sex: "male" | "female" };
   // Sections of the animal details, each a screen of its own
   AnimalHeats: { animalId: string };
@@ -155,6 +173,9 @@ export type AnimalsScreenProps = StackScreenProps<"Animals">;
 export type AnimalDetailsScreenProps = StackScreenProps<"AnimalDetails">;
 export type CreateAnimalScreenProps = StackScreenProps<"CreateAnimal">;
 export type EditAnimalScreenProps = StackScreenProps<"EditAnimal">;
+export type ExternalAnimalsScreenProps = StackScreenProps<"ExternalAnimals">;
+export type ExternalAnimalFormScreenProps =
+  StackScreenProps<"ExternalAnimalForm">;
 export type SelectChildrenScreenProps = StackScreenProps<"SelectChildren">;
 export type AnimalHeatsScreenProps = StackScreenProps<"AnimalHeats">;
 export type AnimalOffspringScreenProps = StackScreenProps<"AnimalOffspring">;

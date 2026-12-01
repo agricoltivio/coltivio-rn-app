@@ -6,6 +6,7 @@ export const animalsQueryKeys = createQueryKeys("animals", {
     { onlyLiving, animalTypes: animalTypes ?? null },
   ],
   living: null,
+  external: (animalTypes?: string[]) => [{ animalTypes: animalTypes ?? null }],
   byId: (animalId: string) => [animalId],
   children: (animalId: string) => [animalId],
   familyTree: (type: string) => [type],

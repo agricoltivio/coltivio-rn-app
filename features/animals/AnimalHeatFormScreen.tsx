@@ -20,7 +20,11 @@ import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
 import { useTheme } from "styled-components/native";
-import { useAnimalByIdQuery, useAnimalsQuery } from "./animals.hooks";
+import {
+  useAnimalByIdQuery,
+  useAnimalsQuery,
+  useExternalAnimalsQuery,
+} from "./animals.hooks";
 import {
   useAnimalHeatsQuery,
   useCreateAnimalHeatMutation,
@@ -65,6 +69,8 @@ export function AnimalHeatFormScreen({
   const { animal } = useAnimalByIdQuery(singleAnimalId ?? "", !!singleAnimalId);
   // All animals, so a sire that died since the mating can still be shown
   const { animals } = useAnimalsQuery(false);
+  // Animals of other farms (e.g. an insemination bull) can be the sire too
+  const { externalAnimals } = useExternalAnimalsQuery();
   const selectedAnimals = (animals ?? []).filter((candidate) =>
     selectedAnimalIds.includes(candidate.id),
   );
@@ -117,8 +123,26 @@ export function AnimalHeatFormScreen({
               : candidate.name
           }${candidate.dateOfDeath ? " †" : ""}`,
           value: candidate.id,
-        })),
-    [animals, animalType, selectedAnimalIds, existingHeat?.sireId],
+        }))
+        .concat(
+          (externalAnimals ?? [])
+            .filter(
+              (candidate) =>
+                candidate.sex === "male" && candidate.type === animalType,
+            )
+            .map((candidate) => ({
+              label: `${candidate.name} (${t("animals.external_animal")})`,
+              value: candidate.id,
+            })),
+        ),
+    [
+      animals,
+      externalAnimals,
+      animalType,
+      selectedAnimalIds,
+      existingHeat?.sireId,
+      t,
+    ],
   );
 
   const gestationDays = gestationSettings?.find(

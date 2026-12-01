@@ -9479,6 +9479,68 @@
         }
       }
     },
+    "/v1/animals/external": {
+      "get": {
+        "operationId": "GetV1AnimalsExternal",
+        "parameters": [
+          {
+            "name": "animalTypes",
+            "in": "query",
+            "required": false,
+            "description": "GET /v1/animals/external Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1AnimalsParameterAnimalTypes"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "GET /v1/animals/external Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1AnimalsExternalPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GET /v1/animals/external Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1LayersPlotsBboxNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "HeadV1AnimalsExternal",
+        "parameters": [
+          {
+            "name": "animalTypes",
+            "in": "query",
+            "required": false,
+            "description": "HEAD /v1/animals/external Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1AnimalsParameterAnimalTypes"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "HEAD /v1/animals/external Positive response"
+          },
+          "400": {
+            "description": "HEAD /v1/animals/external Negative response"
+          }
+        }
+      }
+    },
     "/v1/animals/familyTree": {
       "get": {
         "operationId": "GetV1AnimalsFamilyTree",
@@ -18655,13 +18717,15 @@
               "ear_tag_assigned",
               "ear_tag_number_taken",
               "invalid_sire",
+              "invalid_parent",
               "invalid_date_range",
               "crop_rotation_overlap",
               "outdoor_schedule_overlap",
               "outdoor_schedule_override_overlap",
               "invalid_image",
               "invalid_image_reference",
-              "too_many_pending_images"
+              "too_many_pending_images",
+              "invalid_reference"
             ]
           }
         },
@@ -33222,6 +33286,9 @@
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
                     "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] },
                     "milkAndMeatUsable": { "type": "boolean" },
                     "latestWeight": {
                       "type": ["object", "null"],
@@ -33259,6 +33326,9 @@
                     "herdId",
                     "color",
                     "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber",
                     "milkAndMeatUsable"
                   ],
                   "additionalProperties": false
@@ -33332,7 +33402,10 @@
               },
               "herdId": { "type": ["string", "null"] },
               "color": { "type": ["string", "null"] },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "external": { "type": "boolean" },
+              "originFarm": { "type": ["string", "null"] },
+              "registrationNumber": { "type": ["string", "null"] }
             },
             "required": [
               "id",
@@ -33351,7 +33424,10 @@
               "deathReason",
               "herdId",
               "color",
-              "notes"
+              "notes",
+              "external",
+              "originFarm",
+              "registrationNumber"
             ],
             "additionalProperties": false
           }
@@ -33406,7 +33482,10 @@
             "externalDocs": {
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
-          }
+          },
+          "external": { "type": "boolean" },
+          "originFarm": { "type": ["string", "null"] },
+          "registrationNumber": { "type": ["string", "null"] }
         },
         "required": [
           "name",
@@ -33497,7 +33576,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -33516,7 +33598,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -33571,6 +33656,109 @@
         },
         "required": ["animalIds", "data"]
       },
+      "GetV1AnimalsExternalPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "farmId": { "type": "string" },
+                    "name": { "type": "string" },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "goat",
+                        "sheep",
+                        "cow",
+                        "horse",
+                        "donkey",
+                        "pig",
+                        "deer"
+                      ]
+                    },
+                    "sex": { "type": "string", "enum": ["male", "female"] },
+                    "dateOfBirth": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": "string",
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "registered": { "type": "boolean" },
+                    "usage": { "type": "string", "enum": ["milk", "other"] },
+                    "earTagId": { "type": ["string", "null"] },
+                    "earTag": {
+                      "type": ["object", "null"],
+                      "properties": {
+                        "id": { "type": "string" },
+                        "farmId": { "type": "string" },
+                        "number": { "type": "string" }
+                      },
+                      "required": ["id", "farmId", "number"],
+                      "additionalProperties": false
+                    },
+                    "motherId": { "type": ["string", "null"] },
+                    "fatherId": { "type": ["string", "null"] },
+                    "dateOfDeath": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "deathReason": {
+                      "type": ["string", "null"],
+                      "enum": ["died", "slaughtered"]
+                    },
+                    "herdId": { "type": ["string", "null"] },
+                    "color": { "type": ["string", "null"] },
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
+                  },
+                  "required": [
+                    "id",
+                    "farmId",
+                    "name",
+                    "type",
+                    "sex",
+                    "dateOfBirth",
+                    "registered",
+                    "usage",
+                    "earTagId",
+                    "earTag",
+                    "motherId",
+                    "fatherId",
+                    "dateOfDeath",
+                    "deathReason",
+                    "herdId",
+                    "color",
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "count": { "type": "number" }
+            },
+            "required": ["result", "count"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
       "GetV1AnimalsFamilyTreeParameterType": {
         "type": "string",
         "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
@@ -33605,7 +33793,9 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
-                    "sex": { "type": "string", "enum": ["male", "female"] }
+                    "sex": { "type": "string", "enum": ["male", "female"] },
+                    "external": { "type": "boolean" },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -33613,7 +33803,9 @@
                     "earTagNumber",
                     "dateOfBirth",
                     "dateOfDeath",
-                    "sex"
+                    "sex",
+                    "external",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -33918,6 +34110,9 @@
               "herdId": { "type": ["string", "null"] },
               "color": { "type": ["string", "null"] },
               "notes": { "type": ["string", "null"] },
+              "external": { "type": "boolean" },
+              "originFarm": { "type": ["string", "null"] },
+              "registrationNumber": { "type": ["string", "null"] },
               "latestWeight": {
                 "type": ["object", "null"],
                 "properties": {
@@ -33993,7 +34188,10 @@
                       },
                       "herdId": { "type": ["string", "null"] },
                       "color": { "type": ["string", "null"] },
-                      "notes": { "type": ["string", "null"] }
+                      "notes": { "type": ["string", "null"] },
+                      "external": { "type": "boolean" },
+                      "originFarm": { "type": ["string", "null"] },
+                      "registrationNumber": { "type": ["string", "null"] }
                     },
                     "required": [
                       "id",
@@ -34012,7 +34210,10 @@
                       "deathReason",
                       "herdId",
                       "color",
-                      "notes"
+                      "notes",
+                      "external",
+                      "originFarm",
+                      "registrationNumber"
                     ],
                     "additionalProperties": false
                   },
@@ -34077,7 +34278,10 @@
                       },
                       "herdId": { "type": ["string", "null"] },
                       "color": { "type": ["string", "null"] },
-                      "notes": { "type": ["string", "null"] }
+                      "notes": { "type": ["string", "null"] },
+                      "external": { "type": "boolean" },
+                      "originFarm": { "type": ["string", "null"] },
+                      "registrationNumber": { "type": ["string", "null"] }
                     },
                     "required": [
                       "id",
@@ -34096,7 +34300,10 @@
                       "deathReason",
                       "herdId",
                       "color",
-                      "notes"
+                      "notes",
+                      "external",
+                      "originFarm",
+                      "registrationNumber"
                     ],
                     "additionalProperties": false
                   },
@@ -34161,7 +34368,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -34180,7 +34390,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -34243,7 +34456,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -34262,7 +34478,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -34467,6 +34686,9 @@
               "herdId",
               "color",
               "notes",
+              "external",
+              "originFarm",
+              "registrationNumber",
               "mother",
               "father",
               "childrenAsMother",
@@ -34539,7 +34761,10 @@
               },
               "herdId": { "type": ["string", "null"] },
               "color": { "type": ["string", "null"] },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "external": { "type": "boolean" },
+              "originFarm": { "type": ["string", "null"] },
+              "registrationNumber": { "type": ["string", "null"] }
             },
             "required": [
               "id",
@@ -34558,7 +34783,10 @@
               "deathReason",
               "herdId",
               "color",
-              "notes"
+              "notes",
+              "external",
+              "originFarm",
+              "registrationNumber"
             ],
             "additionalProperties": false
           }
@@ -34613,7 +34841,9 @@
             "externalDocs": {
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
-          }
+          },
+          "originFarm": { "type": ["string", "null"] },
+          "registrationNumber": { "type": ["string", "null"] }
         },
         "required": []
       },
@@ -34693,7 +34923,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -34712,7 +34945,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -36371,7 +36607,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -36390,7 +36629,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -36544,7 +36786,10 @@
                           },
                           "herdId": { "type": ["string", "null"] },
                           "color": { "type": ["string", "null"] },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "external": { "type": "boolean" },
+                          "originFarm": { "type": ["string", "null"] },
+                          "registrationNumber": { "type": ["string", "null"] }
                         },
                         "required": [
                           "id",
@@ -36563,7 +36808,10 @@
                           "deathReason",
                           "herdId",
                           "color",
-                          "notes"
+                          "notes",
+                          "external",
+                          "originFarm",
+                          "registrationNumber"
                         ],
                         "additionalProperties": false
                       }
@@ -36928,7 +37176,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -36947,7 +37198,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -38073,7 +38327,10 @@
                         },
                         "herdId": { "type": ["string", "null"] },
                         "color": { "type": ["string", "null"] },
-                        "notes": { "type": ["string", "null"] }
+                        "notes": { "type": ["string", "null"] },
+                        "external": { "type": "boolean" },
+                        "originFarm": { "type": ["string", "null"] },
+                        "registrationNumber": { "type": ["string", "null"] }
                       },
                       "required": [
                         "id",
@@ -38092,7 +38349,10 @@
                         "deathReason",
                         "herdId",
                         "color",
-                        "notes"
+                        "notes",
+                        "external",
+                        "originFarm",
+                        "registrationNumber"
                       ],
                       "additionalProperties": false
                     }
@@ -41061,7 +41321,10 @@
                           },
                           "herdId": { "type": ["string", "null"] },
                           "color": { "type": ["string", "null"] },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "external": { "type": "boolean" },
+                          "originFarm": { "type": ["string", "null"] },
+                          "registrationNumber": { "type": ["string", "null"] }
                         },
                         "required": [
                           "id",
@@ -41080,7 +41343,10 @@
                           "deathReason",
                           "herdId",
                           "color",
-                          "notes"
+                          "notes",
+                          "external",
+                          "originFarm",
+                          "registrationNumber"
                         ],
                         "additionalProperties": false
                       }
@@ -41601,7 +41867,10 @@
                     },
                     "herdId": { "type": ["string", "null"] },
                     "color": { "type": ["string", "null"] },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "external": { "type": "boolean" },
+                    "originFarm": { "type": ["string", "null"] },
+                    "registrationNumber": { "type": ["string", "null"] }
                   },
                   "required": [
                     "id",
@@ -41620,7 +41889,10 @@
                     "deathReason",
                     "herdId",
                     "color",
-                    "notes"
+                    "notes",
+                    "external",
+                    "originFarm",
+                    "registrationNumber"
                   ],
                   "additionalProperties": false
                 }
@@ -42242,7 +42514,10 @@
                         },
                         "herdId": { "type": ["string", "null"] },
                         "color": { "type": ["string", "null"] },
-                        "notes": { "type": ["string", "null"] }
+                        "notes": { "type": ["string", "null"] },
+                        "external": { "type": "boolean" },
+                        "originFarm": { "type": ["string", "null"] },
+                        "registrationNumber": { "type": ["string", "null"] }
                       },
                       "required": [
                         "id",
@@ -42260,7 +42535,10 @@
                         "deathReason",
                         "herdId",
                         "color",
-                        "notes"
+                        "notes",
+                        "external",
+                        "originFarm",
+                        "registrationNumber"
                       ],
                       "additionalProperties": false
                     },
@@ -42524,7 +42802,10 @@
                         },
                         "herdId": { "type": ["string", "null"] },
                         "color": { "type": ["string", "null"] },
-                        "notes": { "type": ["string", "null"] }
+                        "notes": { "type": ["string", "null"] },
+                        "external": { "type": "boolean" },
+                        "originFarm": { "type": ["string", "null"] },
+                        "registrationNumber": { "type": ["string", "null"] }
                       },
                       "required": [
                         "id",
@@ -42542,7 +42823,10 @@
                         "deathReason",
                         "herdId",
                         "color",
-                        "notes"
+                        "notes",
+                        "external",
+                        "originFarm",
+                        "registrationNumber"
                       ],
                       "additionalProperties": false
                     },
@@ -44718,7 +45002,10 @@
                         },
                         "herdId": { "type": ["string", "null"] },
                         "color": { "type": ["string", "null"] },
-                        "notes": { "type": ["string", "null"] }
+                        "notes": { "type": ["string", "null"] },
+                        "external": { "type": "boolean" },
+                        "originFarm": { "type": ["string", "null"] },
+                        "registrationNumber": { "type": ["string", "null"] }
                       },
                       "required": [
                         "id",
@@ -44736,7 +45023,10 @@
                         "deathReason",
                         "herdId",
                         "color",
-                        "notes"
+                        "notes",
+                        "external",
+                        "originFarm",
+                        "registrationNumber"
                       ],
                       "additionalProperties": false
                     },
@@ -45033,7 +45323,10 @@
                   },
                   "herdId": { "type": ["string", "null"] },
                   "color": { "type": ["string", "null"] },
-                  "notes": { "type": ["string", "null"] }
+                  "notes": { "type": ["string", "null"] },
+                  "external": { "type": "boolean" },
+                  "originFarm": { "type": ["string", "null"] },
+                  "registrationNumber": { "type": ["string", "null"] }
                 },
                 "required": [
                   "id",
@@ -45051,7 +45344,10 @@
                   "deathReason",
                   "herdId",
                   "color",
-                  "notes"
+                  "notes",
+                  "external",
+                  "originFarm",
+                  "registrationNumber"
                 ],
                 "additionalProperties": false
               },

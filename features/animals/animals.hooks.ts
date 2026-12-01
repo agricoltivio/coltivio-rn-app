@@ -30,6 +30,20 @@ export function useAnimalsQuery(
   return { animals: data, ...rest };
 }
 
+// Animals of other farms, offered as mother, father or sire
+export function useExternalAnimalsQuery(
+  animalTypes?: AnimalType[],
+  enabled: boolean = true,
+) {
+  const api = useApi();
+  const { data, ...rest } = useQuery({
+    queryKey: queryKeys.animals.external(animalTypes).queryKey,
+    queryFn: () => api.animals.getExternalAnimals(animalTypes),
+    enabled,
+  });
+  return { externalAnimals: data, ...rest };
+}
+
 export function useFamilyTreeQuery(
   animalType: AnimalType,
   enabled: boolean = true,

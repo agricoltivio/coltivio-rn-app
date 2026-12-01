@@ -467,15 +467,33 @@ export function AnimalDetailsScreen({
               <ListItem
                 style={{ paddingVertical: 5 }}
                 onPress={() =>
-                  navigation.push("AnimalDetails", {
-                    animalId: animal.mother!.id,
-                  })
+                  // An animal of another farm only has its own small form
+                  animal.mother!.external
+                    ? navigation.navigate("ExternalAnimalForm", {
+                        animalId: animal.mother!.id,
+                      })
+                    : navigation.push("AnimalDetails", {
+                        animalId: animal.mother!.id,
+                      })
                 }
               >
                 <ListItem.Content>
                   <ListItem.Title>{animal.mother.name}</ListItem.Title>
-                  {animal.mother.earTag && (
-                    <ListItem.Body>{animal.mother.earTag.number}</ListItem.Body>
+                  {animal.mother.external ? (
+                    <ListItem.Body>
+                      {[
+                        t("animals.external_animal"),
+                        animal.mother.registrationNumber,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </ListItem.Body>
+                  ) : (
+                    animal.mother.earTag && (
+                      <ListItem.Body>
+                        {animal.mother.earTag.number}
+                      </ListItem.Body>
+                    )
                   )}
                 </ListItem.Content>
                 <ListItem.Chevron />
@@ -499,15 +517,33 @@ export function AnimalDetailsScreen({
               <ListItem
                 style={{ paddingVertical: 5 }}
                 onPress={() =>
-                  navigation.push("AnimalDetails", {
-                    animalId: animal.father!.id,
-                  })
+                  // An animal of another farm only has its own small form
+                  animal.father!.external
+                    ? navigation.navigate("ExternalAnimalForm", {
+                        animalId: animal.father!.id,
+                      })
+                    : navigation.push("AnimalDetails", {
+                        animalId: animal.father!.id,
+                      })
                 }
               >
                 <ListItem.Content>
                   <ListItem.Title>{animal.father.name}</ListItem.Title>
-                  {animal.father.earTag && (
-                    <ListItem.Body>{animal.father.earTag.number}</ListItem.Body>
+                  {animal.father.external ? (
+                    <ListItem.Body>
+                      {[
+                        t("animals.external_animal"),
+                        animal.father.registrationNumber,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </ListItem.Body>
+                  ) : (
+                    animal.father.earTag && (
+                      <ListItem.Body>
+                        {animal.father.earTag.number}
+                      </ListItem.Body>
+                    )
                   )}
                 </ListItem.Content>
                 <ListItem.Chevron />

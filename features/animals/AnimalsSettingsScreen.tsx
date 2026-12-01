@@ -7,6 +7,8 @@ import { TouchableOpacity, View } from "react-native";
 import { useTheme } from "styled-components/native";
 import { Ionicons } from "@expo/vector-icons";
 import { useLocalSettings } from "../user/LocalSettingsContext";
+import { ListItem } from "@/components/list/ListItem";
+import { AnimalsSettingsScreenProps } from "./navigation/animals-routes";
 import {
   ANIMALS_GROUPS,
   ANIMALS_ITEMS,
@@ -147,13 +149,34 @@ export function AnimalsSettingsBody() {
   );
 }
 
-export function AnimalsSettingsScreen() {
+export function AnimalsSettingsScreen({
+  navigation,
+}: AnimalsSettingsScreenProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
 
   return (
     <ScrollView headerTitleOnScroll={t("animals.settings")} showHeaderOnScroll>
       <ContentView>
         <H2>{t("animals.settings")}</H2>
+        <View
+          style={{
+            marginTop: theme.spacing.l,
+            borderRadius: 10,
+            overflow: "hidden",
+            backgroundColor: theme.colors.white,
+          }}
+        >
+          <ListItem
+            style={{ paddingVertical: 5 }}
+            onPress={() => navigation.navigate("ExternalAnimals")}
+          >
+            <ListItem.Content>
+              <ListItem.Title>{t("animals.external_animals")}</ListItem.Title>
+            </ListItem.Content>
+            <ListItem.Chevron />
+          </ListItem>
+        </View>
         <AnimalsSettingsBody />
       </ContentView>
     </ScrollView>

@@ -24,11 +24,13 @@ export function CreateAnimalScreen({
   const fatherId = route.params?.fatherId;
   const herdId = route.params?.herdId;
   const animalType = route.params?.animalType;
+  const createdExternalParent = route.params?.createdExternalParent;
 
   const {
     control,
     handleSubmit,
     setValue,
+    getValues,
     formState: { errors, isDirty },
   } = useForm<AnimalFormValues>({
     defaultValues: {
@@ -50,6 +52,16 @@ export function CreateAnimalScreen({
       setValue("herdId", herdId, { shouldDirty: true });
     }
   }, [herdId, setValue]);
+
+  // Select the parent of another farm added from the parent selection
+  useEffect(() => {
+    if (!createdExternalParent) return;
+    setValue(
+      createdExternalParent.sex === "female" ? "motherId" : "fatherId",
+      createdExternalParent.id,
+      { shouldDirty: true },
+    );
+  }, [createdExternalParent, setValue]);
 
   // Weight entered before the animal exists, saved as its first weight entry after creating it
   const [pendingWeight, setPendingWeight] = useState<DrawerWeight | null>(null);
@@ -128,6 +140,13 @@ export function CreateAnimalScreen({
           onNavigateToCreateHerd={() =>
             navigation.navigate("CreateHerd", {
               previousScreen: "CreateAnimal",
+            })
+          }
+          onNavigateToCreateExternalParent={(sex) =>
+            navigation.navigate("ExternalAnimalForm", {
+              previousScreen: "CreateAnimal",
+              animalType: getValues("type"),
+              sex,
             })
           }
         />
