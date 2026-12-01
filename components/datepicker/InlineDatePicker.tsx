@@ -49,15 +49,18 @@ export function InlineDatePicker({
   // instead of closing.
   const [pickedYearOrMonth, setPickedYearOrMonth] = useState(false);
   const [calendarKey, setCalendarKey] = useState(0);
-  // Without a date the calendar starts on today, kept within the allowed range
-  const today = new Date();
-  const calendarDate =
-    date ??
-    (minimumDate && today < minimumDate
+  // Without a date the calendar starts on today, kept within the allowed range. Taken when
+  // opening, so a re-render while browsing the months doesn't hand the picker a new value.
+  function todayWithinRange() {
+    const today = new Date();
+    return minimumDate && today < minimumDate
       ? minimumDate
       : maximumDate && today > maximumDate
         ? maximumDate
-        : today);
+        : today;
+  }
+  const [emptyStartDate, setEmptyStartDate] = useState(todayWithinRange);
+  const calendarDate = date ?? emptyStartDate;
 
   return (
     <View>
@@ -68,6 +71,7 @@ export function InlineDatePicker({
           onPress={() => {
             Keyboard.dismiss();
             setPickedYearOrMonth(false);
+            if (!open) setEmptyStartDate(todayWithinRange());
             changeOpen(!open);
           }}
         >
@@ -140,7 +144,8 @@ export function InlineDatePicker({
             </Text>
           )}
           {/* Tapping the already selected day sends no change, so it can't close the
-              calendar: this closes it with the current date. After picking a year or month
+              calendar: this closes it with the current date. An empty field takes the shown
+              date (today), which otherwise couldn't be picked. After picking a year or month
               it first goes back to the days. */}
           <Pressable
             onPress={() => {
@@ -148,6 +153,7 @@ export function InlineDatePicker({
                 setPickedYearOrMonth(false);
                 setCalendarKey((key) => key + 1);
               } else {
+                if (!date) onChange(calendarDate);
                 changeOpen(false);
               }
             }}
