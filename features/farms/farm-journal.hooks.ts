@@ -22,9 +22,6 @@ export function useCreateFarmJournalEntryMutation() {
     onSuccess: () => {
       // the diary lists every journal
       queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
     },
   });
 }
@@ -44,9 +41,6 @@ export function useUpdateFarmJournalEntryMutation() {
       // the diary lists every journal
       queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
-      queryClient.invalidateQueries({
         queryKey: queryKeys.farmJournal.byEntryId(entryId).queryKey,
       });
     },
@@ -62,9 +56,6 @@ export function useDeleteFarmJournalEntryMutation() {
     onSuccess: () => {
       // the diary lists every journal
       queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
     },
   });
 }

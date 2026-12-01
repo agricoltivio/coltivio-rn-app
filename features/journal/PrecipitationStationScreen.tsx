@@ -62,6 +62,11 @@ export function PrecipitationStationScreen({
               />
             )}
           </View>
+        ) : stationsError ? (
+          // e.g. offline: without the stations nothing can be chosen
+          <Text style={{ marginTop: theme.spacing.l }}>
+            {t("errors.unexpected_retry")}
+          </Text>
         ) : (
           <View style={{ marginTop: theme.spacing.l, gap: theme.spacing.m }}>
             <Switch

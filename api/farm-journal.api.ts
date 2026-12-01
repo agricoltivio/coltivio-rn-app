@@ -1,9 +1,6 @@
 import { FetchClient } from "./api";
 import { components } from "./v1";
 
-export type FarmJournalEntry =
-  components["schemas"]["GetV1FarmJournalPositiveResponse"]["data"]["entries"][number];
-
 export type FarmJournalEntryDetail =
   components["schemas"]["GetV1FarmJournalByIdEntryIdPositiveResponse"]["data"];
 
@@ -11,11 +8,6 @@ export type FarmJournalImage = FarmJournalEntryDetail["images"][number];
 
 export function farmJournalApi(client: FetchClient) {
   return {
-    async getJournalEntries(): Promise<FarmJournalEntry[]> {
-      const { data } = await client.GET("/v1/farm/journal");
-      return data!.data.entries;
-    },
-
     async createJournalEntry(
       body: components["schemas"]["PostV1FarmJournalRequestBody"],
     ): Promise<

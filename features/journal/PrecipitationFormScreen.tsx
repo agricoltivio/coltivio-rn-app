@@ -15,7 +15,7 @@ import {
   toLocalDateString,
 } from "@/utils/date";
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -70,6 +70,16 @@ export function PrecipitationFormScreen({
       });
     }
   }, [existing, reset]);
+
+  // A new value replaces what the picked day already has (also one entered by hand): say so
+  const pickedDate = useWatch({ control, name: "date" });
+  const pickedDay = pickedDate ? toLocalDateString(pickedDate) : "";
+  const { measurements: pickedDayMeasurements } = usePrecipitationQuery(
+    pickedDay,
+    pickedDay,
+    editedDate === undefined && pickedDay !== "",
+  );
+  const replacedValue = editedDate ? undefined : pickedDayMeasurements?.[0];
 
   const { leaveWithoutPrompt } = useDiscardChangesPrompt(isDirty);
   const leave = () => {
@@ -153,6 +163,13 @@ export function PrecipitationFormScreen({
               }}
               error={errors.date?.message}
             />
+          )}
+          {replacedValue && (
+            <Text style={{ color: theme.colors.gray1 }}>
+              {t("journal.precipitation.replaces_value", {
+                amount: replacedValue.amountMm,
+              })}
+            </Text>
           )}
           <RHNumberInput
             control={control}

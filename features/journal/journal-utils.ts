@@ -67,7 +67,11 @@ export function precipitationYearStats(
     const yearStats = stats[year];
     yearStats.totalMm += measurement.amountMm;
     if (measurement.amountMm > 0) yearStats.rainDays += 1;
-    if (!yearStats.maxDay || measurement.amountMm > yearStats.maxDay.amountMm) {
+    // only a day with precipitation is a wettest day, a dry year so far shows the placeholder
+    if (
+      measurement.amountMm > 0 &&
+      (!yearStats.maxDay || measurement.amountMm > yearStats.maxDay.amountMm)
+    ) {
       yearStats.maxDay = { date, amountMm: measurement.amountMm };
     }
   }
