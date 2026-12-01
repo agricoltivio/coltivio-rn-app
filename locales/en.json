@@ -299,7 +299,7 @@
       "animal_husbandry": "Animal husbandry",
       "wiki": "Wiki",
       "tasks": "Tasks",
-      "journal": "Journal"
+      "journal": "Diary"
     },
     "upcoming_tasks_settings": {
       "title": "Customize upcoming tasks",
@@ -1793,7 +1793,7 @@
     "n_heats_plural": "{{count}} entries"
   },
   "journal": {
-    "title": "Journal",
+    "title": "Diary",
     "tab_entries": "Entries",
     "tab_precipitation": "Precipitation",
     "types": {
@@ -1805,15 +1805,15 @@
     "image_count_one": "{{count}} image",
     "image_count_other": "{{count}} images",
     "no_entries": "No entries",
-    "no_access": "You don't have access to any journal.",
+    "no_access": "You don't have access to the diary.",
     "new_entry": "New entry",
-    "new_entry_farm": "Farm journal",
-    "new_entry_plot": "Plot journal",
-    "new_entry_animal": "Animal journal",
+    "new_entry_farm": "Farm",
+    "new_entry_plot": "Plot",
+    "new_entry_animal": "Animal",
     "new_entry_precipitation": "Precipitation",
     "choose_plot": "Choose plot",
     "choose_animal": "Choose animal",
-    "export_title": "Export journal",
+    "export_title": "Export diary",
     "export_include_images": "Include images",
     "export_include_images_info": "Without images the PDF is smaller and created faster.",
     "precipitation": {

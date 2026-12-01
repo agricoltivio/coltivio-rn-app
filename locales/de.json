@@ -299,7 +299,7 @@
       "animal_husbandry": "Tierhaltung",
       "wiki": "Wiki",
       "tasks": "Aufgaben",
-      "journal": "Journal"
+      "journal": "Tagebuch"
     },
     "upcoming_tasks_settings": {
       "title": "Anstehende Aufgaben anpassen",
@@ -1793,7 +1793,7 @@
     "n_heats_plural": "{{count}} Einträge"
   },
   "journal": {
-    "title": "Journal",
+    "title": "Tagebuch",
     "tab_entries": "Einträge",
     "tab_precipitation": "Niederschlag",
     "types": {
@@ -1805,15 +1805,15 @@
     "image_count_one": "{{count}} Bild",
     "image_count_other": "{{count}} Bilder",
     "no_entries": "Keine Einträge",
-    "no_access": "Du hast keinen Zugriff auf Journale.",
+    "no_access": "Du hast keinen Zugriff auf das Tagebuch.",
     "new_entry": "Neuer Eintrag",
-    "new_entry_farm": "Hofjournal",
-    "new_entry_plot": "Schlagjournal",
-    "new_entry_animal": "Tierjournal",
+    "new_entry_farm": "Hof",
+    "new_entry_plot": "Schlag",
+    "new_entry_animal": "Tier",
     "new_entry_precipitation": "Niederschlag",
     "choose_plot": "Schlag wählen",
     "choose_animal": "Tier wählen",
-    "export_title": "Journal exportieren",
+    "export_title": "Tagebuch exportieren",
     "export_include_images": "Bilder einfügen",
     "export_include_images_info": "Ohne Bilder ist das PDF kleiner und schneller erstellt.",
     "precipitation": {

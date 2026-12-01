@@ -299,7 +299,7 @@
       "animal_husbandry": "Élevage",
       "wiki": "Wiki",
       "tasks": "Tâches",
-      "journal": "Journal"
+      "journal": "Carnet"
     },
     "upcoming_tasks_settings": {
       "title": "Personnaliser les tâches à venir",
@@ -1793,7 +1793,7 @@
     "n_heats_plural": "{{count}} entrées"
   },
   "journal": {
-    "title": "Journal",
+    "title": "Carnet",
     "tab_entries": "Entrées",
     "tab_precipitation": "Précipitations",
     "types": {
@@ -1805,15 +1805,15 @@
     "image_count_one": "{{count}} image",
     "image_count_other": "{{count}} images",
     "no_entries": "Aucune entrée",
-    "no_access": "Tu n'as accès à aucun journal.",
+    "no_access": "Tu n'as pas accès au carnet.",
     "new_entry": "Nouvelle entrée",
-    "new_entry_farm": "Journal de la ferme",
-    "new_entry_plot": "Journal de parcelle",
-    "new_entry_animal": "Journal d'animal",
+    "new_entry_farm": "Ferme",
+    "new_entry_plot": "Parcelle",
+    "new_entry_animal": "Animal",
     "new_entry_precipitation": "Précipitations",
     "choose_plot": "Choisir une parcelle",
     "choose_animal": "Choisir un animal",
-    "export_title": "Exporter le journal",
+    "export_title": "Exporter le carnet",
     "export_include_images": "Inclure les images",
     "export_include_images_info": "Sans images, le PDF est plus petit et créé plus vite.",
     "precipitation": {

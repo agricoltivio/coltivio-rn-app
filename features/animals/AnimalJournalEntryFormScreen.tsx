@@ -5,7 +5,8 @@ import { ContentView } from "@/components/containers/ContentView";
 import { RHDatePicker } from "@/components/inputs/RHDatePicker";
 import { RHTextInput } from "@/components/inputs/RHTextnput";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2 } from "@/theme/Typography";
+import { H2, H3 } from "@/theme/Typography";
+import { useAnimalByIdQuery } from "./animals.hooks";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, TouchableOpacity, View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -56,6 +57,8 @@ export function AnimalJournalEntryFormScreen({
   const theme = useTheme();
   const api = useApi();
   const { animalId, entryId } = route.params;
+  // shown under the title, the form is also opened from the diary
+  const { animal } = useAnimalByIdQuery(animalId);
   const isEditMode = entryId !== undefined;
 
   // In edit mode, load the existing entry for pre-filling and showing images
@@ -273,6 +276,7 @@ export function AnimalJournalEntryFormScreen({
             ? t("animals.edit_journal_entry")
             : t("animals.add_journal_entry")}
         </H2>
+        {animal?.name && <H3>{animal?.name}</H3>}
 
         <View style={{ marginTop: theme.spacing.m, gap: theme.spacing.m }}>
           <RHTextInput

@@ -4,6 +4,7 @@ import { TextInput } from "@/components/inputs/TextInput";
 import { ListItem } from "@/components/list/ListItem";
 import { ScrollView } from "@/components/views/ScrollView";
 import { H3, Headline } from "@/theme/Typography";
+import { Text } from "@/components/text/Text";
 import { formatLocalizedDate, parseDateOnly } from "@/utils/date";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
@@ -185,14 +186,11 @@ export function JournalEntriesList({
   );
 }
 
-// What an entry belongs to: the farm, a plot, or an animal with its ear tag
+// What an entry belongs to: the farm, a plot, or an animal (its ear tag only without a name)
 function entryOrigin(entry: CombinedJournalEntry, farmLabel: string) {
   if (entry.type === "plot") return entry.plotName ?? "";
-  if (entry.type === "animal") {
-    return entry.earTagNumber
-      ? `${entry.animalName ?? ""} (${entry.earTagNumber})`
-      : (entry.animalName ?? "");
-  }
+  if (entry.type === "animal")
+    return entry.animalName || entry.earTagNumber || "";
   return farmLabel;
 }
 
@@ -243,13 +241,7 @@ const JournalEntryRow = memo(function JournalEntryRow({
             numberOfLines={1}
             style={{ color: theme.colors.gray1 }}
           >
-            {[
-              dateLabel,
-              entryOrigin(entry, t("journal.origin_farm")),
-              entry.imageCount > 0
-                ? t("journal.image_count", { count: entry.imageCount })
-                : undefined,
-            ]
+            {[dateLabel, entryOrigin(entry, t("journal.origin_farm"))]
               .filter(Boolean)
               .join(" · ")}
           </ListItem.Body>
@@ -257,6 +249,28 @@ const JournalEntryRow = memo(function JournalEntryRow({
             <ListItem.Body numberOfLines={2}>{entry.content}</ListItem.Body>
           ) : null}
         </ListItem.Content>
+        {entry.imageCount > 0 && (
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 3,
+              alignSelf: "center",
+            }}
+            accessibilityLabel={t("journal.image_count", {
+              count: entry.imageCount,
+            })}
+          >
+            <Ionicons
+              name="camera-outline"
+              size={16}
+              color={theme.colors.gray2}
+            />
+            <Text style={{ color: theme.colors.gray2, fontSize: 14 }}>
+              {entry.imageCount}
+            </Text>
+          </View>
+        )}
         <ListItem.Chevron />
       </ListItem>
     </View>
