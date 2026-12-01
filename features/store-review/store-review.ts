@@ -43,7 +43,8 @@ export async function recordAppUsage() {
 }
 
 /**
- * After a successful new entry (mutations with `meta.storeReviewMoment`): asks for a store
+ * After a successful new entry (e.g. mutations with `meta.storeReviewMoment`, or the journal
+ * forms after their image uploads): asks for a store
  * rating with the native dialog when the rules allow it. Without the native dialog (e.g. no
  * store on the device) nothing is shown; "Rate the app" in the settings is always there.
  */
