@@ -55,4 +55,13 @@ describe("precipitationYearStats", () => {
     });
     expect(stats[2025].rainDays).toBe(1);
   });
+
+  test("a year with only dry days so far has no wettest day", () => {
+    const stats = precipitationYearStats([
+      { date: "2026-01-01T00:00:00.000Z", amountMm: 0 },
+      { date: "2026-01-02T00:00:00.000Z", amountMm: 0 },
+    ]);
+    expect(stats[2026].maxDay).toBeNull();
+    expect(stats[2026].rainDays).toBe(0);
+  });
 });
