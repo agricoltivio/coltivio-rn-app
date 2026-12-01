@@ -28,7 +28,8 @@ type ExternalAnimalFormValues = {
   name: string;
   type: AnimalType;
   sex: "male" | "female";
-  dateOfBirth: Date;
+  // Required without a default: an unknown date must not silently become today
+  dateOfBirth?: Date;
   registrationNumber?: string;
   originFarm?: string;
   notes?: string;
@@ -55,7 +56,6 @@ export function ExternalAnimalFormScreen({
     defaultValues: {
       type: animalType,
       sex,
-      dateOfBirth: new Date(),
     },
     values: animal
       ? {
@@ -100,6 +100,8 @@ export function ExternalAnimalFormScreen({
     deleteMutation.isPending;
 
   function onSubmit(values: ExternalAnimalFormValues) {
+    // Guaranteed by the required rule
+    if (!values.dateOfBirth) return;
     const fields = {
       name: values.name.trim(),
       type: values.type,
@@ -214,6 +216,12 @@ export function ExternalAnimalFormScreen({
             control={control}
             label={t("animals.date_of_birth")}
             mode="date"
+            rules={{
+              required: {
+                value: true,
+                message: t("forms.validation.required"),
+              },
+            }}
             error={errors.dateOfBirth?.message}
           />
           <RHTextInput

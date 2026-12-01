@@ -1113,7 +1113,7 @@
     "no_external_animals": "No animals from other farms yet. You can also add them right when choosing a mother or father.",
     "registration_number": "Ear tag / herd book number",
     "origin_farm": "Farm of origin",
-    "delete_external_animal_message": "The animal is deleted and removed as mother or father from its offspring. This can't be undone.",
+    "delete_external_animal_message": "The animal is deleted and removed as mother or father from its offspring and as sire from pregnancy entries. This can't be undone.",
     "children": "Offspring",
     "no_children": "No offspring",
     "animal_husbandry": "Animal husbandry",

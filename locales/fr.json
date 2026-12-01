@@ -1113,7 +1113,7 @@
     "no_external_animals": "Pas encore d'animaux d'autres exploitations. Tu peux aussi les ajouter directement en choisissant la mère ou le père.",
     "registration_number": "Marque auriculaire / numéro du herd-book",
     "origin_farm": "Exploitation d'origine",
-    "delete_external_animal_message": "L'animal est supprimé et retiré comme mère ou père de ses descendants. Cette action est irréversible.",
+    "delete_external_animal_message": "L'animal est supprimé et retiré comme mère ou père de ses descendants ainsi que comme père des entrées de gestation. Cette action est irréversible.",
     "children": "Descendants",
     "no_children": "Aucun descendant",
     "animal_husbandry": "Élevage",

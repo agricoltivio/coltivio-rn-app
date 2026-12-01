@@ -1113,7 +1113,7 @@
     "no_external_animals": "Noch keine Tiere von anderen Betrieben. Du kannst sie auch direkt bei der Auswahl von Mutter oder Vater hinzufügen.",
     "registration_number": "Ohrmarke / Herdebuchnummer",
     "origin_farm": "Herkunftsbetrieb",
-    "delete_external_animal_message": "Das Tier wird gelöscht und bei seinen Nachkommen als Mutter bzw. Vater entfernt. Das kann nicht rückgängig gemacht werden.",
+    "delete_external_animal_message": "Das Tier wird gelöscht und bei seinen Nachkommen als Mutter bzw. Vater sowie in den Trächtigkeitseinträgen als Vatertier entfernt. Das kann nicht rückgängig gemacht werden.",
     "children": "Nachkommen",
     "no_children": "Keine Nachkommen",
     "animal_husbandry": "Tierhaltung",
