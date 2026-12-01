@@ -54,7 +54,6 @@ export async function maybeRequestStoreReview() {
   if (!shouldRequestReview(state, today, version)) return;
   try {
     if (!(await StoreReview.isAvailableAsync())) return;
-    if (!(await StoreReview.hasAction())) return;
     // counted as asked before the delay, so two saves in a row don't ask twice
     await saveState(markPrompted(state, today, version));
     await new Promise((resolve) => setTimeout(resolve, PROMPT_DELAY_MS));
