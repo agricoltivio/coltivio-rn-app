@@ -46,6 +46,9 @@ export function ExternalAnimalFormScreen({
   const { canWrite } = usePermissions();
   const { animalId, previousScreen, animalType, sex } = route.params;
   const isEditing = !!animalId;
+  // Opened from a mother / father selection: type and sex are given by it, another type
+  // wouldn't fit the child and the sex decides mother or father
+  const fromParentSelection = !!previousScreen;
   const { animal } = useAnimalByIdQuery(animalId ?? "", isEditing);
 
   const {
@@ -182,6 +185,7 @@ export function ExternalAnimalFormScreen({
           <RHSelect
             name="type"
             control={control}
+            disabled={fromParentSelection}
             label={t("forms.labels.type")}
             rules={{
               required: {
@@ -198,6 +202,7 @@ export function ExternalAnimalFormScreen({
           <RHSelect
             name="sex"
             control={control}
+            disabled={fromParentSelection}
             label={t("forms.labels.sex")}
             rules={{
               required: {

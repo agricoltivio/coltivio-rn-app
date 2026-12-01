@@ -283,12 +283,16 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
               previousScreen: "EditAnimal",
             })
           }
-          onNavigateToCreateExternalParent={(sex) =>
-            navigation.navigate("ExternalAnimalForm", {
-              previousScreen: "EditAnimal",
-              animalType: getValues("type"),
-              sex,
-            })
+          // Users without write access couldn't save the new animal
+          onNavigateToCreateExternalParent={
+            canWrite("animals")
+              ? (sex) =>
+                  navigation.navigate("ExternalAnimalForm", {
+                    previousScreen: "EditAnimal",
+                    animalType: getValues("type"),
+                    sex,
+                  })
+              : undefined
           }
         />
 
