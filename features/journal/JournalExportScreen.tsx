@@ -13,6 +13,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
+import { usePermissions } from "@/features/user/users.hooks";
 import { useDownloadJournalReportMutation } from "./journal.hooks";
 import { JournalExportScreenProps } from "./navigation/journal-routes";
 
@@ -20,6 +21,7 @@ type FormValues = {
   fromDate: Date;
   toDate: Date;
   includeImages: boolean;
+  includePrecipitation: boolean;
 };
 
 /** The journal of a period as PDF (all journals the user can read, plus precipitation). */
@@ -27,6 +29,8 @@ export function JournalExportScreen({ navigation }: JournalExportScreenProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [error, setError] = useState<string | null>(null);
+  // precipitation (chart and table) needs field calendar access
+  const canReadPrecipitation = usePermissions().canRead("field_calendar");
   const { from, to } = getYearRange(new Date().getFullYear());
 
   const {
@@ -34,7 +38,12 @@ export function JournalExportScreen({ navigation }: JournalExportScreenProps) {
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>({
-    defaultValues: { fromDate: from, toDate: to, includeImages: true },
+    defaultValues: {
+      fromDate: from,
+      toDate: to,
+      includeImages: true,
+      includePrecipitation: true,
+    },
   });
 
   const downloadMutation = useDownloadJournalReportMutation(
@@ -42,12 +51,18 @@ export function JournalExportScreen({ navigation }: JournalExportScreenProps) {
     () => setError(t("errors.unexpected_retry_later")),
   );
 
-  function onSubmit({ fromDate, toDate, includeImages }: FormValues) {
+  function onSubmit({
+    fromDate,
+    toDate,
+    includeImages,
+    includePrecipitation,
+  }: FormValues) {
     setError(null);
     downloadMutation.mutate({
       fromDate: toLocalDateString(fromDate),
       toDate: toLocalDateString(toDate),
       includeImages,
+      includePrecipitation: canReadPrecipitation && includePrecipitation,
     });
   }
 
@@ -103,6 +118,14 @@ export function JournalExportScreen({ navigation }: JournalExportScreenProps) {
           <Text style={{ color: theme.colors.gray1 }}>
             {t("journal.export_include_images_info")}
           </Text>
+          {canReadPrecipitation && (
+            <RHSwitch
+              control={control}
+              name="includePrecipitation"
+              label={t("journal.export_include_precipitation")}
+              style={{ marginTop: theme.spacing.m }}
+            />
+          )}
         </View>
         {error ? (
           <Card

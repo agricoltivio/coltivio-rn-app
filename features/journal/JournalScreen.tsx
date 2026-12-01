@@ -95,11 +95,13 @@ export function JournalScreen({ navigation, route }: JournalScreenProps) {
               navigation.navigate("PlotJournalEntry", {
                 entryId: entry.id,
                 plotId: entry.plotId,
+                fromDiary: true,
               });
             } else if (entry.type === "animal" && entry.animalId) {
               navigation.navigate("AnimalJournalEntry", {
                 entryId: entry.id,
                 animalId: entry.animalId,
+                fromDiary: true,
               });
             }
           }}

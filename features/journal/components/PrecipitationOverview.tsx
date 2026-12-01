@@ -34,7 +34,7 @@ import {
 
 // Years loaded for the chart and the list; the latest ones start selected
 const LOADED_YEAR_COUNT = 5;
-const INITIAL_YEAR_COUNT = 3;
+const INITIAL_YEAR_COUNT = 2;
 
 /** Precipitation per month (years compared), the import station, and the daily values. */
 export function PrecipitationOverview({

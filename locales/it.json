@@ -1839,6 +1839,9 @@
       "station_source": "Fonte: MeteoSvizzera",
       "no_values": "Ancora nessun valore",
       "delete_confirm": "Eliminare il valore di questo giorno?"
-    }
+    },
+    "export_include_precipitation": "Includere le precipitazioni (grafico e tabella)",
+    "go_to_plot": "Alla particella",
+    "go_to_animal": "All'animale"
   }
 }

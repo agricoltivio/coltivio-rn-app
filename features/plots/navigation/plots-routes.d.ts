@@ -36,7 +36,7 @@ export type PlotsStackParamList = {
   MergePlotSummary: { plotIds: string[]; primaryPlotId: string };
   PlotList: undefined;
   PlotJournal: { plotId: string };
-  PlotJournalEntry: { entryId: string; plotId: string };
+  PlotJournalEntry: { entryId: string; plotId: string; fromDiary?: boolean };
   PlotJournalEntryForm: { plotId: string; entryId?: string };
 };
 

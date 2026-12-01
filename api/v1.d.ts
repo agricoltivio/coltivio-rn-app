@@ -10190,6 +10190,8 @@ export interface components {
       types?: ("farm" | "plot" | "animal")[];
       /** @default true */
       includeImages: boolean;
+      /** @default true */
+      includePrecipitation: boolean;
     };
     PostV1ReportsAnimalsDownloadPositiveResponse: {
       data: {

@@ -1839,6 +1839,9 @@
       "station_source": "Source : MétéoSuisse",
       "no_values": "Pas encore de valeurs",
       "delete_confirm": "Supprimer la valeur de ce jour ?"
-    }
+    },
+    "export_include_precipitation": "Inclure les précipitations (graphique et tableau)",
+    "go_to_plot": "Vers la parcelle",
+    "go_to_animal": "Vers l'animal"
   }
 }

@@ -33996,7 +33996,8 @@
             "type": "array",
             "items": { "type": "string", "enum": ["farm", "plot", "animal"] }
           },
-          "includeImages": { "default": true, "type": "boolean" }
+          "includeImages": { "default": true, "type": "boolean" },
+          "includePrecipitation": { "default": true, "type": "boolean" }
         },
         "required": ["fromDate", "toDate"]
       },

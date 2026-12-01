@@ -1839,6 +1839,9 @@
       "station_source": "Source: MeteoSwiss",
       "no_values": "No values yet",
       "delete_confirm": "Delete the value of this day?"
-    }
+    },
+    "export_include_precipitation": "Include precipitation (chart and table)",
+    "go_to_plot": "Go to plot",
+    "go_to_animal": "Go to animal"
   }
 }

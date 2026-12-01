@@ -114,7 +114,11 @@ export type AnimalsStackParamList = {
   UncategorizedAnimals: { animals: UncategorizedAnimal[] };
   ManageAnimalCategories: { animalId: string };
   AnimalJournal: { animalId: string };
-  AnimalJournalEntry: { entryId: string; animalId: string };
+  AnimalJournalEntry: {
+    entryId: string;
+    animalId: string;
+    fromDiary?: boolean;
+  };
   AnimalJournalEntryForm: { animalId: string; entryId?: string };
   AnimalCharts: undefined;
   FamilyTree: { animalType?: AnimalType; focusedAnimalId?: string };
