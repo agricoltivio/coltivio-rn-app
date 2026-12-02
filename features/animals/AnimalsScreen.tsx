@@ -141,11 +141,13 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
       const birthdate = animal.dateOfBirth
         ? new Date(animal.dateOfBirth).toLocaleDateString()
         : null;
-      const stripeColor = !animal.registered
-        ? theme.colors.warning
-        : !animal.milkAndMeatUsable
-          ? theme.colors.blue
-          : undefined;
+      // TVD registration doesn't apply to animals of other farms
+      const stripeColor =
+        !animal.registered && !animal.external
+          ? theme.colors.warning
+          : !animal.milkAndMeatUsable
+            ? theme.colors.blue
+            : undefined;
       return (
         <ListItem
           key={animal.id}
