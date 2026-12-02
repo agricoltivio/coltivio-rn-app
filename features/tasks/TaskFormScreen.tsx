@@ -8,7 +8,7 @@ import { ContentView } from "@/components/containers/ContentView";
 import { RHDatePicker } from "@/components/inputs/RHDatePicker";
 import { RHTextInput } from "@/components/inputs/RHTextnput";
 import { RecurrenceValue } from "@/components/recurrence/RecurrencePicker";
-import { RecurrencePickerModal } from "@/components/recurrence/RecurrencePickerModal";
+import { RecurrencePickerDrawer } from "@/components/recurrence/RecurrencePickerDrawer";
 import { RHTextAreaInput } from "@/components/inputs/RHTextAreaInput";
 import { RHSelect } from "@/components/select/RHSelect";
 import { Chip } from "@/components/chips/Chip";
@@ -1111,7 +1111,7 @@ export function TaskFormScreen({ route, navigation }: TaskFormScreenProps) {
         onConfirm={handleGenerateChecklistConfirm}
       />
 
-      <RecurrencePickerModal
+      <RecurrencePickerDrawer
         visible={recurrenceModalVisible}
         value={recurrence}
         onConfirm={setRecurrence}

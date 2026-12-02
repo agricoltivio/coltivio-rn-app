@@ -1,10 +1,11 @@
-import { toLocalDateString } from "@/utils/date";
-import { CompactDatePicker } from "@/components/datepicker/CompactDatePicker";
+import { parseDateOnly, toLocalDateString } from "@/utils/date";
+import { InlineDatePicker } from "@/components/datepicker/InlineDatePicker";
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import { Select } from "@/components/select/Select";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Pressable, TextInput, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Text } from "@/components/text/Text";
 import { useTheme } from "styled-components/native";
 
@@ -21,14 +22,15 @@ type RecurrencePickerProps = {
   onChange: (value: RecurrenceValue | null) => void;
   /** Subset of frequencies to offer — defaults to all three */
   frequencyOptions?: { label: string; value: RecurrenceFrequency }[];
+  // The "until" calendar was opened or closed, e.g. to hide the drawer's buttons meanwhile
+  onCalendarOpenChange?: (open: boolean) => void;
 };
-
-const DEFAULT_UNTIL = new Date(new Date().getFullYear() + 3, 11, 31);
 
 export function RecurrencePicker({
   value,
   onChange,
   frequencyOptions,
+  onCalendarOpenChange,
 }: RecurrencePickerProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -37,15 +39,11 @@ export function RecurrencePicker({
   const [intervalText, setIntervalText] = useState(
     String(value?.interval ?? 1),
   );
-  const [untilDate, setUntilDate] = useState<Date>(
-    value?.until ? new Date(value.until) : DEFAULT_UNTIL,
-  );
 
   // Sync local state when value is set from outside (edit pre-population)
   useEffect(() => {
     if (value) {
       setIntervalText(String(value.interval));
-      if (value.until) setUntilDate(new Date(value.until));
     }
   }, [value]);
 
@@ -93,7 +91,6 @@ export function RecurrencePicker({
   }
 
   function handleUntilChange(date: Date) {
-    setUntilDate(date);
     if (value) onChange({ ...value, until: toLocalDateString(date) });
   }
 
@@ -160,7 +157,8 @@ export function RecurrencePicker({
         <Text style={{ fontSize: 14, color: theme.colors.text }}>
           {t("animals.every")}
         </Text>
-        <TextInput
+        {/* BottomSheetTextInput: the picker sits in a drawer, which then moves up with the keyboard */}
+        <BottomSheetTextInput
           value={intervalText}
           onChangeText={handleIntervalChange}
           keyboardType="numbers-and-punctuation"
@@ -183,13 +181,14 @@ export function RecurrencePicker({
       </View>
 
       {/* Until date */}
-      <CompactDatePicker
-        date={untilDate}
-        onDateChange={handleUntilChange}
-        label={value.until ? t("animals.until") : undefined}
-        placeholder={t("animals.until")}
-        hasValue={value.until != null}
+      <InlineDatePicker
+        label={t("animals.schedule_repeat.until")}
+        // empty: repeats without an end
+        date={value.until ? parseDateOnly(value.until) : null}
+        onChange={handleUntilChange}
         onClear={handleClearUntil}
+        optional
+        onOpenChange={onCalendarOpenChange}
       />
     </View>
   );

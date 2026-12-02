@@ -27,10 +27,6 @@ export function PlanCropRotationsScreen({
   const plotIdsFromParams = route.params.plotIds!;
   const previousScreen = route.params.previousScreen;
 
-  useEffect(() => {
-    navigation.setOptions({ title: t("crop_rotations.plan.title") });
-  }, [navigation, t]);
-
   const { plotPlans, setPlotIds, initializeFromExisting, reset } =
     usePlanCropRotationsStore();
   const { crops, isLoading: cropsLoading } = useCropsQuery();
@@ -158,7 +154,6 @@ export function PlanCropRotationsScreen({
       saving={saving}
       plotCropRotations={plotCropRotations}
       onSave={handleSave}
-      onNavigateToCreateCrop={() => navigation.navigate("CreateCrop")}
     />
   );
 }
