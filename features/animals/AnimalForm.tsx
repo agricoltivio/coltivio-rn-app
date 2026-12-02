@@ -16,7 +16,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
-import { useAnimalsQuery, useExternalAnimalsQuery } from "./animals.hooks";
+import { useAnimalsQuery } from "./animals.hooks";
 import { useAvailableEarTagsQuery } from "./earTags.hooks";
 import { toLocalDateString } from "@/utils/date";
 import { useEarliestHerdChangeDateQuery, useHerdsQuery } from "./herds.hooks";
@@ -51,8 +51,6 @@ type AnimalFormProps = {
   // Latest weight entry, or the weight entered for a new animal (saved after creating it)
   currentWeight?: DrawerWeight | null;
   onPendingWeightChange?: (weight: DrawerWeight) => void;
-  // Adds an animal of another farm as mother (female) or father (male)
-  onNavigateToCreateExternalParent?: (sex: "male" | "female") => void;
 };
 
 export function AnimalForm({
@@ -66,7 +64,6 @@ export function AnimalForm({
   animalId,
   currentWeight,
   onPendingWeightChange,
-  onNavigateToCreateExternalParent,
 }: AnimalFormProps) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -78,14 +75,15 @@ export function AnimalForm({
   const animalType = useWatch({ control, name: "type" });
   const herdId = useWatch({ control, name: "herdId" });
   const dateOfBirth = useWatch({ control, name: "dateOfBirth" });
+  // An animal of another farm: no herd, weight, TVD registration or usage, but where it comes from
+  const external = useWatch({ control, name: "external" }) ?? false;
   const { dirtyFields } = useFormState({ control, name: "herdEffectiveDate" });
   const herdEffectiveDateTouched = dirtyFields.herdEffectiveDate === true;
 
   // The herd date only matters when the herd membership changes
   const isCreating = initialHerdId === undefined;
-  const showHerdEffectiveDate = isCreating
-    ? !!herdId
-    : (herdId ?? null) !== initialHerdId;
+  const showHerdEffectiveDate =
+    !external && (isCreating ? !!herdId : (herdId ?? null) !== initialHerdId);
 
   // A herd change can't take effect before the animal joined its current herd
   const { earliestEffectiveDate } = useEarliestHerdChangeDateQuery(
@@ -110,16 +108,12 @@ export function AnimalForm({
     setValue,
   ]);
 
-  // Only show parents of the same animal type
+  // Only show parents of the same animal type, animals of other farms included
   const { animals } = useAnimalsQuery(
     true,
     animalType ? [animalType] : undefined,
     !!animalType,
-  );
-  // Animals of other farms can only be parents
-  const { externalAnimals } = useExternalAnimalsQuery(
-    animalType ? [animalType] : undefined,
-    !!animalType,
+    true,
   );
 
   // Clear parent selections when animal type changes (parent may not match new type)
@@ -172,18 +166,16 @@ export function AnimalForm({
     })) ??
     [];
 
-  // Parent options: name as main line, ear tag number as searchable secondary line
-  // (for animals of other farms: marked as such, with their registration number).
+  // Parent options: name as main line, ear tag number as searchable secondary line.
   // The edited animal can't be its own parent.
-  const parentCandidates = [
-    ...(animals ?? []),
-    ...(externalAnimals ?? []),
-  ].filter((animal) => animal.id !== animalId);
+  const parentCandidates =
+    animals?.filter((animal) => animal.id !== animalId) ?? [];
   const toParentOption = (animal: (typeof parentCandidates)[number]) => ({
     label: animal.name,
     value: animal.id,
+    // animals of other farms are marked
     description: animal.external
-      ? [t("animals.external_animal"), animal.registrationNumber]
+      ? [animal.earTag?.number, t("animals.external_animal")]
           .filter(Boolean)
           .join(" · ")
       : animal.earTag?.number,
@@ -194,15 +186,6 @@ export function AnimalForm({
   const maleAnimals = parentCandidates
     .filter((animal) => animal.sex === "male")
     .map(toParentOption);
-
-  const parentFields: {
-    name: "motherId" | "fatherId";
-    sex: "female" | "male";
-    options: typeof femaleAnimals;
-  }[] = [
-    { name: "motherId", sex: "female", options: femaleAnimals },
-    { name: "fatherId", sex: "male", options: maleAnimals },
-  ];
 
   return (
     <View
@@ -227,6 +210,21 @@ export function AnimalForm({
         error={errors.type?.message}
         data={animalTypeData}
       />
+      <RHSwitch
+        style={{ marginTop: theme.spacing.s, marginBottom: theme.spacing.s }}
+        name="external"
+        control={control}
+        label={t("animals.external_switch")}
+      />
+      {external && (
+        <RHTextInput
+          name="originFarm"
+          control={control}
+          label={t("animals.origin_farm")}
+          optional
+          error={errors.originFarm?.message}
+        />
+      )}
       <RHSelect
         optional
         name="earTagId"
@@ -255,27 +253,38 @@ export function AnimalForm({
         mode="date"
         error={errors.dateOfBirth?.message}
       />
-      <AnimalWeightField
-        animalId={animalId}
-        currentWeight={currentWeight ?? null}
-        onPendingWeightChange={onPendingWeightChange}
-      />
-      <RHSwitch
-        style={{ marginTop: theme.spacing.m, marginBottom: theme.spacing.m }}
-        name="registered"
-        control={control}
-        label={t("animals.registered")}
-      />
-      <RHSelect
-        name="usage"
-        control={control}
-        label={t("animals.usage")}
-        rules={{
-          required: { value: true, message: t("forms.validation.required") },
-        }}
-        error={errors.usage?.message}
-        data={usageData}
-      />
+      {/* Weight, TVD registration and usage don't apply to an animal of another farm */}
+      {!external && (
+        <>
+          <AnimalWeightField
+            animalId={animalId}
+            currentWeight={currentWeight ?? null}
+            onPendingWeightChange={onPendingWeightChange}
+          />
+          <RHSwitch
+            style={{
+              marginTop: theme.spacing.m,
+              marginBottom: theme.spacing.m,
+            }}
+            name="registered"
+            control={control}
+            label={t("animals.registered")}
+          />
+          <RHSelect
+            name="usage"
+            control={control}
+            label={t("animals.usage")}
+            rules={{
+              required: {
+                value: true,
+                message: t("forms.validation.required"),
+              },
+            }}
+            error={errors.usage?.message}
+            data={usageData}
+          />
+        </>
+      )}
       <RHTextInput
         name="color"
         control={control}
@@ -283,34 +292,36 @@ export function AnimalForm({
         optional
         error={errors.color?.message}
       />
-      {/* Herd select with + button */}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: theme.spacing.xs,
-        }}
-      >
-        <View style={{ flex: 1 }}>
-          <RHSelect
-            optional
-            name="herdId"
-            control={control}
-            label={t("animals.herd")}
-            data={herdData}
-            error={errors.herdId?.message}
-          />
+      {/* Herd select with + button, not for an animal of another farm */}
+      {!external && (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: theme.spacing.xs,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <RHSelect
+              optional
+              name="herdId"
+              control={control}
+              label={t("animals.herd")}
+              data={herdData}
+              error={errors.herdId?.message}
+            />
+          </View>
+          {onNavigateToCreateHerd && (
+            <IonIconButton
+              icon="add"
+              color="black"
+              iconSize={25}
+              type="accent"
+              onPress={onNavigateToCreateHerd}
+            />
+          )}
         </View>
-        {onNavigateToCreateHerd && (
-          <IonIconButton
-            icon="add"
-            color="black"
-            iconSize={25}
-            type="accent"
-            onPress={onNavigateToCreateHerd}
-          />
-        )}
-      </View>
+      )}
       {showHerdEffectiveDate && (
         <RHDatePicker
           name="herdEffectiveDate"
@@ -332,41 +343,28 @@ export function AnimalForm({
           error={errors.herdEffectiveDate?.message}
         />
       )}
-      {parentFields.map((parent) => (
-        <View
-          key={parent.name}
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: theme.spacing.xs,
-          }}
-        >
-          <View style={{ flex: 1 }}>
-            <RHSelect
-              optional
-              name={parent.name}
-              control={control}
-              // Clearing sends null, which removes it on save
-              clearable
-              label={t(
-                parent.sex === "female" ? "animals.mother" : "animals.father",
-              )}
-              data={parent.options}
-              enableSearch
-              error={errors[parent.name]?.message}
-            />
-          </View>
-          {onNavigateToCreateExternalParent && animalType && (
-            <IonIconButton
-              icon="add"
-              color="black"
-              iconSize={25}
-              type="accent"
-              onPress={() => onNavigateToCreateExternalParent(parent.sex)}
-            />
-          )}
-        </View>
-      ))}
+      <RHSelect
+        optional
+        name="motherId"
+        control={control}
+        // Clearing sends null, which removes it on save
+        clearable
+        label={t("animals.mother")}
+        data={femaleAnimals}
+        enableSearch
+        error={errors.motherId?.message}
+      />
+      <RHSelect
+        optional
+        name="fatherId"
+        control={control}
+        // Clearing sends null, which removes it on save
+        clearable
+        label={t("animals.father")}
+        data={maleAnimals}
+        enableSearch
+        error={errors.fatherId?.message}
+      />
       {showDeathFields && (
         <>
           <RHDatePicker

@@ -243,6 +243,18 @@ export function AnimalDetailsScreen({
             </ListItem.Content>
             {quickEditIcon}
           </ListItem>
+          {animal.external && (
+            <ListItem style={{ paddingVertical: 5 }}>
+              <ListItem.Content>
+                <ListItem.Title>{t("animals.external_switch")}</ListItem.Title>
+                {animal.originFarm && (
+                  <ListItem.Body>
+                    {t("animals.origin_farm")}: {animal.originFarm}
+                  </ListItem.Body>
+                )}
+              </ListItem.Content>
+            </ListItem>
+          )}
           <ListItem
             style={{ paddingVertical: 5 }}
             onPress={
@@ -279,72 +291,77 @@ export function AnimalDetailsScreen({
             </ListItem.Content>
             {quickEditIcon}
           </ListItem>
-          <ListItem style={{ paddingVertical: 5 }}>
-            <ListItem.Content>
-              <ListItem.Title>{t("animals.registered")}</ListItem.Title>
-            </ListItem.Content>
-            <Switch
-              value={animal.registered}
-              disabled={!canWrite("animals")}
-              onChange={() =>
-                updateRegisteredMutation.mutate({
-                  id: animalId,
-                  registered: !animal.registered,
-                })
-              }
-            />
-          </ListItem>
-          <ListItem
-            style={{ paddingVertical: 5 }}
-            onPress={quickEditOnPress("usage")}
-          >
-            <ListItem.Content>
-              <ListItem.Title>{t("animals.usage")}</ListItem.Title>
-              <ListItem.Body>
-                {t(`animals.usage_types.${animal.usage}`)}
-              </ListItem.Body>
-            </ListItem.Content>
-            {quickEditIcon}
-          </ListItem>
-          {/* Weight: the weight drawer of the edit form (edit the current entry or add one) */}
-          <ListItem
-            style={{ paddingVertical: 5 }}
-            onPress={
-              canWrite("animals")
-                ? () => weightSheetRef.current?.present()
-                : undefined
-            }
-          >
-            <ListItem.Content>
-              <ListItem.Title>{t("breeding.weight")}</ListItem.Title>
-              <ListItem.Body>
-                {animal.latestWeight
-                  ? `${animal.latestWeight.weightKg} kg (${formatLocalizedDate(
-                      parseDateOnly(animal.latestWeight.date),
-                      locale,
-                    )})`
-                  : t("breeding.no_weight")}
-              </ListItem.Body>
-            </ListItem.Content>
-            {(weights?.length ?? 0) >= 2 && (
-              // ListItem stretches its children to the row height, centering keeps the button square
-              <View
-                style={{
-                  justifyContent: "center",
-                  paddingRight: theme.spacing.m,
-                }}
-              >
-                <MaterialCommunityIconButton
-                  type="accent"
-                  icon="chart-line"
-                  iconSize={20}
-                  color={theme.colors.primary}
-                  onPress={() => weightChartSheetRef.current?.present()}
+          {/* Weight, TVD registration and usage don't apply to an animal of another farm */}
+          {!animal.external && (
+            <>
+              <ListItem style={{ paddingVertical: 5 }}>
+                <ListItem.Content>
+                  <ListItem.Title>{t("animals.registered")}</ListItem.Title>
+                </ListItem.Content>
+                <Switch
+                  value={animal.registered}
+                  disabled={!canWrite("animals")}
+                  onChange={() =>
+                    updateRegisteredMutation.mutate({
+                      id: animalId,
+                      registered: !animal.registered,
+                    })
+                  }
                 />
-              </View>
-            )}
-            {quickEditIcon}
-          </ListItem>
+              </ListItem>
+              <ListItem
+                style={{ paddingVertical: 5 }}
+                onPress={quickEditOnPress("usage")}
+              >
+                <ListItem.Content>
+                  <ListItem.Title>{t("animals.usage")}</ListItem.Title>
+                  <ListItem.Body>
+                    {t(`animals.usage_types.${animal.usage}`)}
+                  </ListItem.Body>
+                </ListItem.Content>
+                {quickEditIcon}
+              </ListItem>
+              {/* Weight: the weight drawer of the edit form (edit the current entry or add one) */}
+              <ListItem
+                style={{ paddingVertical: 5 }}
+                onPress={
+                  canWrite("animals")
+                    ? () => weightSheetRef.current?.present()
+                    : undefined
+                }
+              >
+                <ListItem.Content>
+                  <ListItem.Title>{t("breeding.weight")}</ListItem.Title>
+                  <ListItem.Body>
+                    {animal.latestWeight
+                      ? `${animal.latestWeight.weightKg} kg (${formatLocalizedDate(
+                          parseDateOnly(animal.latestWeight.date),
+                          locale,
+                        )})`
+                      : t("breeding.no_weight")}
+                  </ListItem.Body>
+                </ListItem.Content>
+                {(weights?.length ?? 0) >= 2 && (
+                  // ListItem stretches its children to the row height, centering keeps the button square
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      paddingRight: theme.spacing.m,
+                    }}
+                  >
+                    <MaterialCommunityIconButton
+                      type="accent"
+                      icon="chart-line"
+                      iconSize={20}
+                      color={theme.colors.primary}
+                      onPress={() => weightChartSheetRef.current?.present()}
+                    />
+                  </View>
+                )}
+                {quickEditIcon}
+              </ListItem>
+            </>
+          )}
           {/* Empty color / notes only with write access, so they can be added */}
           {(animal.color || canWrite("animals")) && (
             <ListItem
@@ -467,33 +484,22 @@ export function AnimalDetailsScreen({
               <ListItem
                 style={{ paddingVertical: 5 }}
                 onPress={() =>
-                  // An animal of another farm only has its own small form
-                  animal.mother!.external
-                    ? navigation.navigate("ExternalAnimalForm", {
-                        animalId: animal.mother!.id,
-                      })
-                    : navigation.push("AnimalDetails", {
-                        animalId: animal.mother!.id,
-                      })
+                  navigation.push("AnimalDetails", {
+                    animalId: animal.mother!.id,
+                  })
                 }
               >
                 <ListItem.Content>
                   <ListItem.Title>{animal.mother.name}</ListItem.Title>
-                  {animal.mother.external ? (
+                  {(animal.mother.earTag || animal.mother.external) && (
                     <ListItem.Body>
                       {[
-                        t("animals.external_animal"),
-                        animal.mother.registrationNumber,
+                        animal.mother.earTag?.number,
+                        animal.mother.external && t("animals.external_animal"),
                       ]
                         .filter(Boolean)
                         .join(" · ")}
                     </ListItem.Body>
-                  ) : (
-                    animal.mother.earTag && (
-                      <ListItem.Body>
-                        {animal.mother.earTag.number}
-                      </ListItem.Body>
-                    )
                   )}
                 </ListItem.Content>
                 <ListItem.Chevron />
@@ -517,33 +523,22 @@ export function AnimalDetailsScreen({
               <ListItem
                 style={{ paddingVertical: 5 }}
                 onPress={() =>
-                  // An animal of another farm only has its own small form
-                  animal.father!.external
-                    ? navigation.navigate("ExternalAnimalForm", {
-                        animalId: animal.father!.id,
-                      })
-                    : navigation.push("AnimalDetails", {
-                        animalId: animal.father!.id,
-                      })
+                  navigation.push("AnimalDetails", {
+                    animalId: animal.father!.id,
+                  })
                 }
               >
                 <ListItem.Content>
                   <ListItem.Title>{animal.father.name}</ListItem.Title>
-                  {animal.father.external ? (
+                  {(animal.father.earTag || animal.father.external) && (
                     <ListItem.Body>
                       {[
-                        t("animals.external_animal"),
-                        animal.father.registrationNumber,
+                        animal.father.earTag?.number,
+                        animal.father.external && t("animals.external_animal"),
                       ]
                         .filter(Boolean)
                         .join(" · ")}
                     </ListItem.Body>
-                  ) : (
-                    animal.father.earTag && (
-                      <ListItem.Body>
-                        {animal.father.earTag.number}
-                      </ListItem.Body>
-                    )
                   )}
                 </ListItem.Content>
                 <ListItem.Chevron />

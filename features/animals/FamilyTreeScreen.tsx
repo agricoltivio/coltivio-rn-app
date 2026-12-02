@@ -447,7 +447,7 @@ export function FamilyTreeScreen({ route, navigation }: FamilyTreeScreenProps) {
                         numberOfLines={1}
                         style={{ fontSize: 11, color: theme.colors.gray2 }}
                       >
-                        {[t("animals.external_animal"), node.registrationNumber]
+                        {[node.earTagNumber, t("animals.external_animal")]
                           .filter(Boolean)
                           .join(" · ")}
                       </Text>
@@ -502,14 +502,9 @@ export function FamilyTreeScreen({ route, navigation }: FamilyTreeScreenProps) {
                     {isSelected && (
                       <TouchableOpacity
                         onPress={() =>
-                          // An animal of another farm only has its own small form
-                          node.external
-                            ? navigation.navigate("ExternalAnimalForm", {
-                                animalId: node.id,
-                              })
-                            : navigation.navigate("AnimalDetails", {
-                                animalId: node.id,
-                              })
+                          navigation.navigate("AnimalDetails", {
+                            animalId: node.id,
+                          })
                         }
                         hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                         style={{ position: "absolute", top: 4, right: 4 }}

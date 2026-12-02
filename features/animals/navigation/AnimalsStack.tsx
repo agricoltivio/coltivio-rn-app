@@ -16,8 +16,6 @@ import { SelectAnimalsModal } from "../SelectAnimalsModal";
 import { DrugsScreen } from "../DrugsScreen";
 import { CreateDrugScreen } from "../CreateDrugScreen";
 import { EditDrugScreen } from "../EditDrugScreen";
-import { ExternalAnimalsScreen } from "../ExternalAnimalsScreen";
-import { ExternalAnimalFormScreen } from "../ExternalAnimalFormScreen";
 import { TreatmentsScreen } from "../TreatmentsScreen";
 
 import { CreateTreatmentScreen } from "../CreateTreatmentScreen";
@@ -270,18 +268,6 @@ export function renderAnimalsStack(
       name="AnimalsSettings"
       options={{ title: "" }}
       component={AnimalsSettingsScreen}
-    />,
-    <Stack.Screen
-      key="external-animals"
-      name="ExternalAnimals"
-      options={{ title: "" }}
-      component={ExternalAnimalsScreen}
-    />,
-    <Stack.Screen
-      key="external-animal-form"
-      name="ExternalAnimalForm"
-      options={{ title: "" }}
-      component={ExternalAnimalFormScreen}
     />,
     <Stack.Screen
       key="tvd-import-onboarding"

@@ -39,10 +39,6 @@ export function isAnimalType(value: string): value is AnimalType {
 export type Animal =
   components["schemas"]["PostV1AnimalsPositiveResponse"]["data"];
 
-// Animals of other farms, only referenced as mother, father or sire
-export type ExternalAnimal =
-  components["schemas"]["GetV1AnimalsExternalPositiveResponse"]["data"]["result"][number];
-
 export type AnimalDetail =
   components["schemas"]["GetV1AnimalsByIdAnimalIdPositiveResponse"]["data"];
 
@@ -92,23 +88,17 @@ export function animalsApi(client: FetchClient) {
     async getAnimals(
       onlyLiving: boolean,
       animalTypes?: AnimalType[],
+      // animals of other farms are left out unless asked for
+      includeExternal: boolean = false,
     ): Promise<AnimalWithWaitingTimeFlag[]> {
       const { data } = await client.GET("/v1/animals", {
         params: {
           query: {
             onlyLiving: String(onlyLiving),
             animalTypes,
+            includeExternal: includeExternal ? "true" : undefined,
           },
         },
-      });
-      return data!.data.result;
-    },
-
-    async getExternalAnimals(
-      animalTypes?: AnimalType[],
-    ): Promise<ExternalAnimal[]> {
-      const { data } = await client.GET("/v1/animals/external", {
-        params: { query: { animalTypes } },
       });
       return data!.data.result;
     },

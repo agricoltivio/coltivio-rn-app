@@ -24,18 +24,17 @@ export function CreateAnimalScreen({
   const fatherId = route.params?.fatherId;
   const herdId = route.params?.herdId;
   const animalType = route.params?.animalType;
-  const createdExternalParent = route.params?.createdExternalParent;
 
   const {
     control,
     handleSubmit,
     setValue,
-    getValues,
     formState: { errors, isDirty },
   } = useForm<AnimalFormValues>({
     defaultValues: {
       dateOfBirth: new Date(),
       registered: false,
+      external: false,
       usage: "other",
       type: animalType,
       motherId: motherId ?? undefined,
@@ -53,23 +52,14 @@ export function CreateAnimalScreen({
     }
   }, [herdId, setValue]);
 
-  // Select the parent of another farm added from the parent selection
-  useEffect(() => {
-    if (!createdExternalParent) return;
-    setValue(
-      createdExternalParent.sex === "female" ? "motherId" : "fatherId",
-      createdExternalParent.id,
-      { shouldDirty: true },
-    );
-  }, [createdExternalParent, setValue]);
-
   // Weight entered before the animal exists, saved as its first weight entry after creating it
   const [pendingWeight, setPendingWeight] = useState<DrawerWeight | null>(null);
   const createWeightMutation = useCreateAnimalWeightMutation();
 
   const createAnimalMutation = useCreateAnimalMutation(
     (animal) => {
-      if (!pendingWeight) {
+      // an animal of another farm has no weight field
+      if (!pendingWeight || animal.external) {
         navigation.goBack();
         return;
       }
@@ -98,8 +88,11 @@ export function CreateAnimalScreen({
         : undefined,
       color: data.color?.trim() || null,
       notes: data.notes?.trim() || null,
+      originFarm: data.external ? data.originFarm?.trim() || null : null,
+      // an animal of another farm isn't put into a herd (the field is hidden)
+      herdId: data.external ? undefined : data.herdId,
       herdEffectiveDate:
-        data.herdId && data.herdEffectiveDate
+        !data.external && data.herdId && data.herdEffectiveDate
           ? toLocalDateString(data.herdEffectiveDate)
           : null,
     });
@@ -140,13 +133,6 @@ export function CreateAnimalScreen({
           onNavigateToCreateHerd={() =>
             navigation.navigate("CreateHerd", {
               previousScreen: "CreateAnimal",
-            })
-          }
-          onNavigateToCreateExternalParent={(sex) =>
-            navigation.navigate("ExternalAnimalForm", {
-              previousScreen: "CreateAnimal",
-              animalType: getValues("type"),
-              sex,
             })
           }
         />

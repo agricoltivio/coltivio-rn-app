@@ -3,7 +3,7 @@ import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
 import { H2, H3, Subtitle } from "@/theme/Typography";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { usePermissions } from "@/features/user/users.hooks";
 import { Alert, View } from "react-native";
@@ -31,7 +31,6 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
   const { canWrite } = usePermissions();
   const animalId = route.params!.animalId!;
   const herdIdParam = route.params?.herdId;
-  const createdExternalParent = route.params?.createdExternalParent;
   const { animal } = useAnimalByIdQuery(animalId);
   const { availableEarTags } = useAvailableEarTagsQuery();
 
@@ -39,7 +38,6 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
     control,
     handleSubmit,
     setValue,
-    getValues,
     formState: { errors, isDirty },
   } = useForm<AnimalFormValues>({
     values: animal
@@ -62,11 +60,15 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
           deathReason: animal.deathReason ?? undefined,
           color: animal.color ?? undefined,
           notes: animal.notes ?? undefined,
+          external: animal.external,
+          originFarm: animal.originFarm ?? undefined,
         }
       : undefined,
   });
   // Asks before leaving with unsaved changes
   useDiscardChangesPrompt(isDirty);
+  // An animal of another farm has no outdoor journal category
+  const external = useWatch({ control, name: "external" }) ?? false;
 
   // Sync herdId from route params when returning from CreateHerd
   useEffect(() => {
@@ -74,16 +76,6 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
       setValue("herdId", herdIdParam, { shouldDirty: true });
     }
   }, [herdIdParam, setValue]);
-
-  // Select the parent of another farm added from the parent selection
-  useEffect(() => {
-    if (!createdExternalParent) return;
-    setValue(
-      createdExternalParent.sex === "female" ? "motherId" : "fatherId",
-      createdExternalParent.id,
-      { shouldDirty: true },
-    );
-  }, [createdExternalParent, setValue]);
 
   const [customCategoryEnabled, setCustomCategoryEnabled] = useState(
     (animal?.customOutdoorJournalCategories.length ?? 0) > 0,
@@ -152,6 +144,7 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
         // An emptied field clears the value
         color: data.color?.trim() || null,
         notes: data.notes?.trim() || null,
+        originFarm: data.external ? data.originFarm?.trim() || null : null,
         // Only sent when the herd actually changed
         herdEffectiveDate:
           (data.herdId ?? null) !== (animal?.herdId ?? null) &&
@@ -283,109 +276,102 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
               previousScreen: "EditAnimal",
             })
           }
-          // Users without write access couldn't save the new animal
-          onNavigateToCreateExternalParent={
-            canWrite("animals")
-              ? (sex) =>
-                  navigation.navigate("ExternalAnimalForm", {
-                    previousScreen: "EditAnimal",
-                    animalType: getValues("type"),
-                    sex,
-                  })
-              : undefined
-          }
         />
 
-        {/* Custom animal category section */}
-        <View style={{ marginTop: theme.spacing.l }}>
-          <H3>{t("animals.outdoor_journal_category")}</H3>
-          <Subtitle style={{ marginTop: theme.spacing.xs }}>
-            {t("animals.outdoor_journal_category_info")}
-          </Subtitle>
-          <Switch
-            style={{ marginTop: theme.spacing.s }}
-            value={customCategoryEnabled}
-            onChange={() => {
-              if (customCategoryEnabled) {
-                // Toggling OFF: confirm if entries exist
-                if (
-                  animal &&
-                  animal.customOutdoorJournalCategories.length > 0
-                ) {
-                  Alert.alert(
-                    t("animals.custom_animal_category"),
-                    t("animals.delete_custom_categories_confirm"),
-                    [
-                      { text: t("buttons.cancel"), style: "cancel" },
-                      {
-                        text: t("buttons.confirm"),
-                        style: "destructive",
-                        onPress: () => {
-                          clearCategoriesMutation.mutate({
-                            animalId,
-                            input: { entries: [] },
-                          });
-                          setCustomCategoryEnabled(false);
+        {/* Custom animal category section, not for an animal of another farm */}
+        {!external && (
+          <View style={{ marginTop: theme.spacing.l }}>
+            <H3>{t("animals.outdoor_journal_category")}</H3>
+            <Subtitle style={{ marginTop: theme.spacing.xs }}>
+              {t("animals.outdoor_journal_category_info")}
+            </Subtitle>
+            <Switch
+              style={{ marginTop: theme.spacing.s }}
+              value={customCategoryEnabled}
+              onChange={() => {
+                if (customCategoryEnabled) {
+                  // Toggling OFF: confirm if entries exist
+                  if (
+                    animal &&
+                    animal.customOutdoorJournalCategories.length > 0
+                  ) {
+                    Alert.alert(
+                      t("animals.custom_animal_category"),
+                      t("animals.delete_custom_categories_confirm"),
+                      [
+                        { text: t("buttons.cancel"), style: "cancel" },
+                        {
+                          text: t("buttons.confirm"),
+                          style: "destructive",
+                          onPress: () => {
+                            clearCategoriesMutation.mutate({
+                              animalId,
+                              input: { entries: [] },
+                            });
+                            setCustomCategoryEnabled(false);
+                          },
                         },
-                      },
-                    ],
-                  );
-                } else {
-                  setCustomCategoryEnabled(false);
-                }
-              } else {
-                // Don't eagerly toggle ON — navigate to manage screen and let
-                // the [animal] effect sync the toggle when entries are saved
-                navigation.navigate("ManageAnimalCategories", { animalId });
-              }
-            }}
-            label={t("animals.custom_category")}
-          />
-          {customCategoryEnabled &&
-            animal &&
-            animal.customOutdoorJournalCategories.length > 0 && (
-              <View
-                style={{
-                  marginTop: theme.spacing.s,
-                  borderRadius: 10,
-                  overflow: "hidden",
-                  backgroundColor: theme.colors.white,
-                }}
-              >
-                <ListItem
-                  style={{ paddingVertical: 5 }}
-                  onPress={() =>
-                    navigation.navigate("ManageAnimalCategories", { animalId })
+                      ],
+                    );
+                  } else {
+                    setCustomCategoryEnabled(false);
                   }
+                } else {
+                  // Don't eagerly toggle ON — navigate to manage screen and let
+                  // the [animal] effect sync the toggle when entries are saved
+                  navigation.navigate("ManageAnimalCategories", { animalId });
+                }
+              }}
+              label={t("animals.custom_category")}
+            />
+            {customCategoryEnabled &&
+              animal &&
+              animal.customOutdoorJournalCategories.length > 0 && (
+                <View
+                  style={{
+                    marginTop: theme.spacing.s,
+                    borderRadius: 10,
+                    overflow: "hidden",
+                    backgroundColor: theme.colors.white,
+                  }}
                 >
-                  <ListItem.Content>
-                    <ListItem.Title>
-                      {t("animals.manage_categories")}
-                    </ListItem.Title>
-                    <ListItem.Body>
-                      {(() => {
-                        const today = new Date();
-                        const active =
-                          animal.customOutdoorJournalCategories.find(
-                            (entry) => {
-                              const start = new Date(entry.startDate);
-                              const end = entry.endDate
-                                ? new Date(entry.endDate)
-                                : null;
-                              return start <= today && (!end || end >= today);
-                            },
-                          );
-                        return active
-                          ? active.category
-                          : t("animals.no_active_category");
-                      })()}
-                    </ListItem.Body>
-                  </ListItem.Content>
-                  <ListItem.Chevron />
-                </ListItem>
-              </View>
-            )}
-        </View>
+                  <ListItem
+                    style={{ paddingVertical: 5 }}
+                    onPress={() =>
+                      navigation.navigate("ManageAnimalCategories", {
+                        animalId,
+                      })
+                    }
+                  >
+                    <ListItem.Content>
+                      <ListItem.Title>
+                        {t("animals.manage_categories")}
+                      </ListItem.Title>
+                      <ListItem.Body>
+                        {(() => {
+                          const today = new Date();
+                          const active =
+                            animal.customOutdoorJournalCategories.find(
+                              (entry) => {
+                                const start = new Date(entry.startDate);
+                                const end = entry.endDate
+                                  ? new Date(entry.endDate)
+                                  : null;
+                                return start <= today && (!end || end >= today);
+                              },
+                            );
+                          return active
+                            ? active.category
+                            : t("animals.no_active_category");
+                        })()}
+                      </ListItem.Body>
+                    </ListItem.Content>
+                    <ListItem.Chevron />
+                  </ListItem>
+                </View>
+              )}
+          </View>
+        )}
       </ScrollView>
     </ContentView>
   );
