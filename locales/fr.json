@@ -1107,6 +1107,7 @@
     "father": "Père",
     "father_ear_tag_number": "Marque auriculaire père",
     "external_animal": "Animal externe",
+    "external_animal_info": "Les animaux externes servent surtout à l'arbre généalogique, p. ex. un taureau reproducteur ou la mère d'un animal acheté. Ils n'apparaissent pas dans les traitements, les troupeaux et les autres sélections d'animaux et ne font pas partie du cheptel.",
     "show_external": "Animaux externes",
     "origin_farm": "Exploitation d'origine",
     "children": "Descendants",

@@ -1107,6 +1107,7 @@
     "father": "Padre",
     "father_ear_tag_number": "Marchio padre",
     "external_animal": "Animale esterno",
+    "external_animal_info": "Gli animali esterni servono soprattutto per l'albero genealogico, ad es. un toro da monta o la madre di un animale acquistato. Non compaiono nei trattamenti, nelle mandrie e nelle altre selezioni di animali e non fanno parte dell'effettivo.",
     "show_external": "Animali esterni",
     "origin_farm": "Azienda di provenienza",
     "children": "Discendenti",

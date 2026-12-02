@@ -15,6 +15,9 @@ import {
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { Text } from "@/components/text/Text";
+import { hexToRgba } from "@/theme/theme";
 import { useTheme } from "styled-components/native";
 import { useAnimalsQuery } from "./animals.hooks";
 import { useAvailableEarTagsQuery } from "./earTags.hooks";
@@ -216,6 +219,27 @@ export function AnimalForm({
         control={control}
         label={t("animals.external_animal")}
       />
+      {external && (
+        <View
+          style={{
+            flexDirection: "row",
+            gap: theme.spacing.xs,
+            padding: theme.spacing.s,
+            borderRadius: 10,
+            backgroundColor: hexToRgba(theme.colors.primary, 0.08),
+            marginBottom: theme.spacing.s,
+          }}
+        >
+          <Ionicons
+            name="information-circle-outline"
+            size={20}
+            color={theme.colors.primary}
+          />
+          <Text style={{ flex: 1, color: theme.colors.primary }}>
+            {t("animals.external_animal_info")}
+          </Text>
+        </View>
+      )}
       {external && (
         <RHTextInput
           name="originFarm"

@@ -1107,6 +1107,7 @@
     "father": "Vater",
     "father_ear_tag_number": "Ohrmarke Vater",
     "external_animal": "Externes Tier",
+    "external_animal_info": "Externe Tiere sind vor allem für den Stammbaum gedacht, z.B. ein Zuchtstier oder die Mutter eines zugekauften Tiers. Sie erscheinen nicht bei Behandlungen, Herden und den anderen Tierauswahlen und zählen nicht zum Tierbestand.",
     "show_external": "Externe Tiere",
     "origin_farm": "Herkunftsbetrieb",
     "children": "Nachkommen",
