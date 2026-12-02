@@ -38,6 +38,10 @@ import { LocalSettingsProvider } from "./features/user/LocalSettingsContext";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import * as Sentry from "@sentry/react-native";
 import { handleURLCallback, StripeProvider } from "@stripe/stripe-react-native";
+import {
+  maybeRequestStoreReview,
+  recordAppUsage,
+} from "@/features/store-review/store-review";
 
 Sentry.init({
   dsn: "https://9c83469da59d07c1442766ef1f55abd0@o4509156353638400.ingest.de.sentry.io/4509156358488144",
@@ -81,6 +85,9 @@ declare module "@tanstack/react-query" {
       // false: the mutation's own onError only rolls back an optimistic update, still show the alert.
       // Unset: a mutation with an onError handles the error, one without gets the alert.
       handlesError?: boolean;
+      // A new entry was saved (journal, field calendar, treatment): a good moment to ask for a
+      // store rating, see maybeRequestStoreReview
+      storeReviewMoment?: boolean;
     };
   }
 }
@@ -89,6 +96,9 @@ const queryClient = new QueryClient({
   // A failed save, edit or delete reports to Sentry and tells the user, unless the screen
   // handles the error itself (see handlesError above)
   mutationCache: new MutationCache({
+    onSuccess: (_data, _variables, _context, mutation) => {
+      if (mutation.meta?.storeReviewMoment) void maybeRequestStoreReview();
+    },
     onError: (error, _variables, _context, mutation) => {
       const handledByScreen =
         mutation.meta?.handlesError ?? mutation.options.onError !== undefined;
@@ -135,6 +145,12 @@ focusManager.setEventListener((handleFocus) => {
     },
   );
   return () => subscription.remove();
+});
+
+// Days of use for the store rating prompt: on start and whenever the app comes back
+void recordAppUsage();
+AppState.addEventListener("change", (state: AppStateStatus) => {
+  if (state === "active") void recordAppUsage();
 });
 
 export default Sentry.wrap(function App() {

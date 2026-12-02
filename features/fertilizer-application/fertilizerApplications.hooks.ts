@@ -100,6 +100,7 @@ export function useCreateFertilizerApplicationsMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   const createFertilizerApplicationMutation = useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (
       fertilizerApplications: FertilizerApplicationBatchCreateInput,
     ) => {

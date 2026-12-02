@@ -38,6 +38,7 @@ export function useCreateTreatmentMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (treatment: TreatmentCreateInput) => {
       return api.treatments.createTreatment(treatment);
     },

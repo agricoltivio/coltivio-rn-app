@@ -80,6 +80,7 @@ export function useCreateCropProtectionApplicationsMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   const createCropProtectionApplicationMutation = useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (
       cropProtectionApplications: CropProtectionApplicationsBatchCreateInput,
     ) => {

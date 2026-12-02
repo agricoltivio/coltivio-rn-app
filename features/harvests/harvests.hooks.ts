@@ -73,6 +73,7 @@ export function useCreateHarvestMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   const createHarvestMutation = useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (harvests: HarvestBatchCreateInput) => {
       return api.harvests.createHarvests(harvests);
     },

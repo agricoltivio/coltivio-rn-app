@@ -25,6 +25,7 @@ export function useCreateJournalEntryMutation() {
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    // No storeReviewMoment: the form asks for a rating itself once the images are uploaded
     mutationFn: ({
       animalId,
       body,

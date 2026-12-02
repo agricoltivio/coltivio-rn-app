@@ -1403,6 +1403,7 @@
     "disable_onboardings_info": "Affiche les tutoriels lors de la première ouverture d'une fonctionnalité.",
     "app_settings": "Paramètres",
     "whats_new": "Nouveautés",
+    "rate_app": "Évaluer l'app",
     "version": "Version {{version}}",
     "speed_dial_enabled": "Accès rapide",
     "speed_dial_settings": "Configurer l'accès rapide",

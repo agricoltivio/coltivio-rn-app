@@ -1,4 +1,5 @@
 import { toLocalDateString } from "@/utils/date";
+import { maybeRequestStoreReview } from "@/features/store-review/store-review";
 import { Button } from "@/components/buttons/Button";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
@@ -224,6 +225,9 @@ export function AnimalJournalEntryFormScreen({
             t("common.error"),
             t("animals.journal_images_upload_failed"),
           );
+        } else {
+          // Only after the whole save, not on top of the busy form or the upload alert
+          void maybeRequestStoreReview();
         }
       }
       navigation.goBack();
