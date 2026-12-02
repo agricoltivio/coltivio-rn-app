@@ -88,12 +88,15 @@ export function animalsApi(client: FetchClient) {
     async getAnimals(
       onlyLiving: boolean,
       animalTypes?: AnimalType[],
+      // animals of other farms are left out unless asked for
+      includeExternal: boolean = false,
     ): Promise<AnimalWithWaitingTimeFlag[]> {
       const { data } = await client.GET("/v1/animals", {
         params: {
           query: {
             onlyLiving: String(onlyLiving),
             animalTypes,
+            includeExternal: includeExternal ? "true" : undefined,
           },
         },
       });

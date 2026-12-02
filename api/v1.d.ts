@@ -3904,13 +3904,15 @@ export interface components {
         | "ear_tag_assigned"
         | "ear_tag_number_taken"
         | "invalid_sire"
+        | "invalid_parent"
         | "invalid_date_range"
         | "crop_rotation_overlap"
         | "outdoor_schedule_overlap"
         | "outdoor_schedule_override_overlap"
         | "invalid_image"
         | "invalid_image_reference"
-        | "too_many_pending_images";
+        | "too_many_pending_images"
+        | "invalid_reference";
     };
     GetV1LayersPlotsFarmsFederalFarmIdOnlyPositiveResponse: {
       data: {
@@ -9998,6 +10000,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
           milkAndMeatUsable: boolean;
           latestWeight?: {
             id: string;
@@ -10047,6 +10051,8 @@ export interface components {
         herdId: string | null;
         color: string | null;
         notes: string | null;
+        external: boolean;
+        originFarm: string | null;
       };
     };
     PostV1AnimalsRequestBody: {
@@ -10081,6 +10087,8 @@ export interface components {
        * @description YYYY-MM-DDTHH:mm:ss.sssZ
        */
       herdEffectiveDate?: string | null;
+      external?: boolean;
+      originFarm?: string | null;
     };
     DeleteV1AnimalsParameterAnimalIds: string[];
     DeleteV1AnimalsPositiveResponse: {
@@ -10122,6 +10130,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         count: number;
       };
@@ -10172,6 +10182,7 @@ export interface components {
           dateOfDeath: string | null;
           /** @enum {string} */
           sex: "male" | "female";
+          external: boolean;
         }[];
         edges: {
           parentId: string;
@@ -10313,6 +10324,8 @@ export interface components {
         herdId: string | null;
         color: string | null;
         notes: string | null;
+        external: boolean;
+        originFarm: string | null;
         latestWeight?: {
           id: string;
           /**
@@ -10356,6 +10369,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         } | null;
         father: {
           id: string;
@@ -10391,6 +10406,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         } | null;
         childrenAsMother: {
           id: string;
@@ -10426,6 +10443,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         childrenAsFather: {
           id: string;
@@ -10461,6 +10480,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         treatments: {
           id: string;
@@ -10601,6 +10622,8 @@ export interface components {
         herdId: string | null;
         color: string | null;
         notes: string | null;
+        external: boolean;
+        originFarm: string | null;
       };
     };
     PatchV1AnimalsByIdAnimalIdRequestBody: {
@@ -10635,6 +10658,8 @@ export interface components {
        * @description YYYY-MM-DDTHH:mm:ss.sssZ
        */
       herdEffectiveDate?: string | null;
+      external?: boolean;
+      originFarm?: string | null;
     };
     DeleteV1AnimalsByIdAnimalIdPositiveResponse: {
       data: Record<string, never>;
@@ -10675,6 +10700,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         count: number;
       };
@@ -11439,6 +11466,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         meadowEntries?: {
           meadowId: string;
@@ -11512,6 +11541,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           }[];
           outdoorSchedules: {
             id: string;
@@ -11671,6 +11702,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         outdoorSchedules: {
           id: string;
@@ -12169,6 +12202,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           } | null;
         }[];
         count: number;
@@ -13533,6 +13568,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           }[];
           drug: {
             id: string;
@@ -13792,6 +13829,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         }[];
         drug: {
           id: string;
@@ -14089,6 +14128,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           };
           sponsorshipProgram: {
             id: string;
@@ -14207,6 +14248,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           };
           payments: {
             id: string;
@@ -15112,6 +15155,8 @@ export interface components {
             herdId: string | null;
             color: string | null;
             notes: string | null;
+            external: boolean;
+            originFarm: string | null;
           };
           payments: {
             id: string;
@@ -15245,6 +15290,8 @@ export interface components {
           herdId: string | null;
           color: string | null;
           notes: string | null;
+          external: boolean;
+          originFarm: string | null;
         };
         payments: {
           id: string;
@@ -25822,6 +25869,8 @@ export interface operations {
         animalTypes?: components["schemas"]["GetV1AnimalsParameterAnimalTypes"];
         /** @description GET /v1/animals Parameter */
         onlyLiving?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+        /** @description GET /v1/animals Parameter */
+        includeExternal?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
       };
       header?: never;
       path?: never;
@@ -25922,6 +25971,8 @@ export interface operations {
         animalTypes?: components["schemas"]["GetV1AnimalsParameterAnimalTypes"];
         /** @description HEAD /v1/animals Parameter */
         onlyLiving?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
+        /** @description HEAD /v1/animals Parameter */
+        includeExternal?: components["schemas"]["GetV1LayersPlotsBboxParameterXmin"];
       };
       header?: never;
       path?: never;
