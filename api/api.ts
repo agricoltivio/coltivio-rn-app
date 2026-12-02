@@ -41,6 +41,8 @@ import { animalJournalApi } from "./animal-journal.api";
 import { breedingApi } from "./breeding.api";
 import { plotJournalApi } from "./plot-journal.api";
 import { farmJournalApi } from "./farm-journal.api";
+import { journalApi } from "./journal.api";
+import { precipitationApi } from "./precipitation.api";
 import { donationsApi } from "./donations.api";
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL;
@@ -244,6 +246,8 @@ export function api(client: FetchClient) {
     breeding: breedingApi(client),
     plotJournal: plotJournalApi(client),
     farmJournal: farmJournalApi(client),
+    journal: journalApi(client),
+    precipitation: precipitationApi(client),
     donations: donationsApi(client),
   };
 }

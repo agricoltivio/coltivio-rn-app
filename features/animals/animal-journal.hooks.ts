@@ -34,6 +34,8 @@ export function useCreateJournalEntryMutation() {
       body: components["schemas"]["PostV1AnimalsByIdAnimalIdJournalRequestBody"];
     }) => api.animalJournal.createJournalEntry(animalId, body),
     onSuccess: (_data, { animalId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.animalJournal.byAnimalId(animalId).queryKey,
       });
@@ -55,6 +57,8 @@ export function useUpdateJournalEntryMutation() {
       body: components["schemas"]["PatchV1AnimalsJournalByIdEntryIdRequestBody"];
     }) => api.animalJournal.updateJournalEntry(entryId, body),
     onSuccess: (_data, { entryId, animalId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.animalJournal.byAnimalId(animalId).queryKey,
       });
@@ -72,6 +76,8 @@ export function useDeleteJournalEntryMutation() {
     mutationFn: ({ entryId }: { entryId: string; animalId: string }) =>
       api.animalJournal.deleteJournalEntry(entryId),
     onSuccess: (_data, { animalId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.animalJournal.byAnimalId(animalId).queryKey,
       });

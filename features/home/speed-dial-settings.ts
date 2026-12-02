@@ -58,6 +58,12 @@ export const SPEED_DIAL_ACTIONS = {
     route: "TaskForm",
     accessFeature: "tasks" as const,
   },
+  precipitation: {
+    translationKey: "speed_dial.precipitation",
+    icon: "weather-pouring",
+    route: "PrecipitationForm",
+    accessFeature: "field_calendar" as const,
+  },
 } as const;
 
 export const DEFAULT_SPEED_DIAL_ITEMS: SpeedDialActionConfig[] = [
@@ -70,4 +76,5 @@ export const DEFAULT_SPEED_DIAL_ITEMS: SpeedDialActionConfig[] = [
   { id: "cropRotation", active: false },
   { id: "newTask", active: false },
   { id: "sowing", active: false },
+  { id: "precipitation", active: false },
 ];

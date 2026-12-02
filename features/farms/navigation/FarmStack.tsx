@@ -3,7 +3,6 @@ import { EditFarmScreen } from "../EditFarmScreen";
 import { FarmScreen } from "../FarmScreen";
 import { MemberDetailScreen } from "../MemberDetailScreen";
 import { InviteUserScreen } from "../InviteUserScreen";
-import { FarmJournalScreen } from "../FarmJournalScreen";
 import { FarmJournalEntryScreen } from "../FarmJournalEntryScreen";
 import { FarmJournalEntryFormScreen } from "../FarmJournalEntryFormScreen";
 import { SearchFarmLocationModal } from "../SearchFarmLocationModal";
@@ -49,12 +48,6 @@ export function renderFarmStack() {
       options={{
         title: "",
       }}
-    />,
-    <Stack.Screen
-      key="farm-journal"
-      name="FarmJournal"
-      component={FarmJournalScreen}
-      options={{ title: "" }}
     />,
     <Stack.Screen
       key="farm-journal-entry"

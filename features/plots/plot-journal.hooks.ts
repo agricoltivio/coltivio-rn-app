@@ -34,6 +34,8 @@ export function useCreatePlotJournalEntryMutation() {
       body: components["schemas"]["PostV1PlotsByIdPlotIdJournalRequestBody"];
     }) => api.plotJournal.createJournalEntry(plotId, body),
     onSuccess: (_data, { plotId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.plotJournal.byPlotId(plotId).queryKey,
       });
@@ -54,6 +56,8 @@ export function useUpdatePlotJournalEntryMutation() {
       body: components["schemas"]["PatchV1PlotsJournalByIdEntryIdRequestBody"];
     }) => api.plotJournal.updateJournalEntry(entryId, body),
     onSuccess: (_data, { entryId, plotId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.plotJournal.byPlotId(plotId).queryKey,
       });
@@ -71,6 +75,8 @@ export function useDeletePlotJournalEntryMutation() {
     mutationFn: ({ entryId }: { entryId: string; plotId: string }) =>
       api.plotJournal.deleteJournalEntry(entryId),
     onSuccess: (_data, { plotId }) => {
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.plotJournal.byPlotId(plotId).queryKey,
       });

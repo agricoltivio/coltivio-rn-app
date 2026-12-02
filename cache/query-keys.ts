@@ -37,6 +37,8 @@ import { animalJournalQueryKeys } from "@/features/animals/animal-journal.queryk
 import { breedingQueryKeys } from "@/features/animals/breeding.querykeys";
 import { plotJournalQueryKeys } from "@/features/plots/plot-journal.querykeys";
 import { farmJournalQueryKeys } from "@/features/farms/farm-journal.querykeys";
+import { journalQueryKeys } from "@/features/journal/journal.querykeys";
+import { precipitationQueryKeys } from "@/features/journal/precipitation.querykeys";
 import { appVersionQueryKeys } from "@/features/app-version/app-version.querykeys";
 
 export const queryKeys = mergeQueryKeys(
@@ -79,4 +81,6 @@ export const queryKeys = mergeQueryKeys(
   breedingQueryKeys,
   plotJournalQueryKeys,
   farmJournalQueryKeys,
+  journalQueryKeys,
+  precipitationQueryKeys,
 );

@@ -3,16 +3,6 @@ import { queryKeys } from "@/cache/query-keys";
 import { components } from "@/api/v1";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-export function useFarmJournalQuery(enabled: boolean = true) {
-  const api = useApi();
-  const { data, ...rest } = useQuery({
-    queryKey: queryKeys.farmJournal.list.queryKey,
-    queryFn: () => api.farmJournal.getJournalEntries(),
-    enabled,
-  });
-  return { entries: data ?? [], ...rest };
-}
-
 export function useFarmJournalEntryQuery(entryId: string) {
   const api = useApi();
   const { data, ...rest } = useQuery({
@@ -31,9 +21,8 @@ export function useCreateFarmJournalEntryMutation() {
     mutationFn: (body: components["schemas"]["PostV1FarmJournalRequestBody"]) =>
       api.farmJournal.createJournalEntry(body),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
     },
   });
 }
@@ -50,9 +39,8 @@ export function useUpdateFarmJournalEntryMutation() {
       body: components["schemas"]["PatchV1FarmJournalByIdEntryIdRequestBody"];
     }) => api.farmJournal.updateJournalEntry(entryId, body),
     onSuccess: (_data, { entryId }) => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
       queryClient.invalidateQueries({
         queryKey: queryKeys.farmJournal.byEntryId(entryId).queryKey,
       });
@@ -67,9 +55,8 @@ export function useDeleteFarmJournalEntryMutation() {
     mutationFn: (entryId: string) =>
       api.farmJournal.deleteJournalEntry(entryId),
     onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.farmJournal.list.queryKey,
-      });
+      // the diary lists every journal
+      queryClient.invalidateQueries({ queryKey: queryKeys.journal._def });
     },
   });
 }

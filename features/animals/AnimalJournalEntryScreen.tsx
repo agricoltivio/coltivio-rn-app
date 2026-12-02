@@ -1,7 +1,10 @@
+import { Button } from "@/components/buttons/Button";
+import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { CloseButton } from "@/components/buttons/CloseButton";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2, Subtitle } from "@/theme/Typography";
+import { H2, H3, Subtitle } from "@/theme/Typography";
+import { useAnimalByIdQuery } from "./animals.hooks";
 import { formatLocalizedDate } from "@/utils/date";
 import Constants from "expo-constants";
 import {
@@ -40,7 +43,9 @@ export function AnimalJournalEntryScreen({
   const locale = i18n.language;
   const theme = useTheme();
   const { canWrite } = usePermissions();
-  const { entryId, animalId } = route.params;
+  const { entryId, animalId, fromDiary } = route.params;
+  // shown under the title
+  const { animal } = useAnimalByIdQuery(animalId);
   const { entry } = useAnimalJournalEntryQuery(entryId);
   const deleteMutation = useDeleteJournalEntryMutation();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
@@ -71,7 +76,21 @@ export function AnimalJournalEntryScreen({
   }
 
   return (
-    <ContentView headerVisible>
+    <ContentView
+      headerVisible
+      // From the diary there is no way back to the animal otherwise
+      footerComponent={
+        fromDiary ? (
+          <BottomActionContainer>
+            <Button
+              type="accent"
+              title={t("journal.go_to_animal")}
+              onPress={() => navigation.navigate("AnimalDetails", { animalId })}
+            />
+          </BottomActionContainer>
+        ) : undefined
+      }
+    >
       <ScrollView showHeaderOnScroll headerTitleOnScroll={entry.title}>
         <View
           style={{
@@ -106,6 +125,7 @@ export function AnimalJournalEntryScreen({
             </View>
           )}
         </View>
+        {animal && <H3>{animal.name}</H3>}
 
         <View
           style={{

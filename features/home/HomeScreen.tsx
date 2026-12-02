@@ -98,6 +98,14 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
           getAccess("field_calendar") === "none"
         )
           return false;
+        // the diary: the farm journal is owner-only, the others need field calendar or animals
+        if (
+          tile.id === "journal" &&
+          user?.farmRole !== "owner" &&
+          getAccess("field_calendar") === "none" &&
+          getAccess("animals") === "none"
+        )
+          return false;
         return true;
       })
       .map((tile) => ({

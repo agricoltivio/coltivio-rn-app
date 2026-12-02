@@ -1,7 +1,10 @@
+import { Button } from "@/components/buttons/Button";
+import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { CloseButton } from "@/components/buttons/CloseButton";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2, Subtitle } from "@/theme/Typography";
+import { H2, H3, Subtitle } from "@/theme/Typography";
+import { usePlotByIdQuery } from "./plots.hooks";
 import { formatLocalizedDate } from "@/utils/date";
 import Constants from "expo-constants";
 import {
@@ -40,7 +43,9 @@ export function PlotJournalEntryScreen({
   const locale = i18n.language;
   const theme = useTheme();
   const { canWrite } = usePermissions();
-  const { entryId, plotId } = route.params;
+  const { entryId, plotId, fromDiary } = route.params;
+  // shown under the title
+  const { plot } = usePlotByIdQuery(plotId);
   const { entry } = usePlotJournalEntryQuery(entryId);
   const deleteMutation = useDeletePlotJournalEntryMutation();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
@@ -70,7 +75,21 @@ export function PlotJournalEntryScreen({
   }
 
   return (
-    <ContentView headerVisible>
+    <ContentView
+      headerVisible
+      // From the diary there is no way back to the plot otherwise
+      footerComponent={
+        fromDiary ? (
+          <BottomActionContainer>
+            <Button
+              type="accent"
+              title={t("journal.go_to_plot")}
+              onPress={() => navigation.navigate("PlotDetails", { plotId })}
+            />
+          </BottomActionContainer>
+        ) : undefined
+      }
+    >
       <ScrollView showHeaderOnScroll headerTitleOnScroll={entry.title}>
         <View
           style={{
@@ -105,6 +124,7 @@ export function PlotJournalEntryScreen({
             </View>
           )}
         </View>
+        {plot && <H3>{plot.name}</H3>}
 
         <View
           style={{

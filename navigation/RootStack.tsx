@@ -18,6 +18,7 @@ import {
   renderFarmModalStack,
   renderFarmStack,
 } from "@/features/farms/navigation/FarmStack";
+import { renderJournalStack } from "@/features/journal/navigation/JournalStack";
 import { renderFarmPickerStack } from "@/features/farms/navigation/FarmPickerStack";
 import { useActiveFarm } from "@/features/farms/ActiveFarmContext";
 import { useFarmsQuery } from "@/features/farms/farms.hooks";
@@ -170,6 +171,7 @@ export function RootStack() {
           {renderHomeStack(theme, navigation)}
           {renderUserStack()}
           {renderFarmStack()}
+          {renderJournalStack()}
           {renderFarmCreationStack()}
           {renderPlotsStack(theme, navigation)}
           {renderCropsRotationStack()}

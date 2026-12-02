@@ -12,7 +12,10 @@ import { queryKeys } from "@/cache/query-keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 // Active plots only, unless includeArchived is set
-export function useFarmPlotsQuery(includeArchived: boolean = false) {
+export function useFarmPlotsQuery(
+  includeArchived: boolean = false,
+  enabled: boolean = true,
+) {
   const api = useApi();
   const { data, ...rest } = useQuery({
     queryKey: includeArchived
@@ -20,6 +23,7 @@ export function useFarmPlotsQuery(includeArchived: boolean = false) {
       : queryKeys.plots.all.queryKey,
     queryFn: () => api.plots.getPlots(includeArchived),
     staleTime: 5 * 60 * 1000,
+    enabled,
   });
   return { plots: data, ...rest };
 }

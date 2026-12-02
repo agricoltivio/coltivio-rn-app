@@ -40,6 +40,11 @@ export const HOME_TILES = {
     route: "TaskList",
     image: require("@/assets/images/ic-tasks.png"),
   },
+  journal: {
+    translationKey: "home.tiles.journal",
+    route: "Journal",
+    image: require("@/assets/images/ic-journal.png"),
+  },
 } as const;
 
 export const DEFAULT_HOME_TILES: HomeTileConfig[] = [
@@ -49,4 +54,5 @@ export const DEFAULT_HOME_TILES: HomeTileConfig[] = [
   { id: "fieldCalendar", visible: true },
   { id: "wiki", visible: true },
   { id: "tasks", visible: true },
+  { id: "journal", visible: true },
 ];

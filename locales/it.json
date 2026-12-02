@@ -298,7 +298,8 @@
       "field_calendar": "Calendario dei campi",
       "animal_husbandry": "Animali",
       "wiki": "Wiki",
-      "tasks": "Attività"
+      "tasks": "Attività",
+      "journal": "Diario"
     },
     "upcoming_tasks_settings": {
       "title": "Personalizza attività imminenti",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Mostra tutte le voci",
     "edit_farm": "Modifica azienda agricola",
     "users": "Utenti",
     "invite_user": "Invita utente",
@@ -1380,8 +1380,6 @@
     "select_all": "Seleziona tutti ({{count}})",
     "clear_selection": "Cancella selezione",
     "birthday_filter": "Data di nascita",
-    "birthday_from": "Da",
-    "birthday_to": "A",
     "drug_not_defined_for_type": "Per questa specie ({{type}}) il medicinale non ha dosaggio né periodi di attesa. Inseriscili manualmente.",
     "delete_confirm_title": "Eliminare il trattamento?",
     "delete_confirm_message": "Il trattamento viene rimosso dal registro dei trattamenti. L'operazione non può essere annullata.",
@@ -1455,7 +1453,8 @@
       "configure_heading": "Configura le azioni"
     },
     "sowing": "Aggiungi semina",
-    "new_task": "Aggiungi attività"
+    "new_task": "Aggiungi attività",
+    "precipitation": "Registrare precipitazioni"
   },
   "tasks": {
     "tasks": "Attività",
@@ -1787,5 +1786,60 @@
     "last_mated": "Ultima monta: {{date}}",
     "n_heats": "{{count}} voce",
     "n_heats_plural": "{{count}} voci"
+  },
+  "journal": {
+    "title": "Diario",
+    "tab_entries": "Voci",
+    "tab_precipitation": "Precipitazioni",
+    "types": {
+      "farm": "Azienda",
+      "plot": "Particelle",
+      "animal": "Animali"
+    },
+    "origin_farm": "Azienda",
+    "no_entries": "Nessuna voce",
+    "no_access": "Non hai accesso al diario.",
+    "new_entry": "Nuova voce",
+    "new_entry_farm": "Azienda",
+    "new_entry_plot": "Particella",
+    "new_entry_animal": "Animale",
+    "new_entry_precipitation": "Precipitazioni",
+    "choose_plot": "Scegli particella",
+    "choose_animal": "Scegli animale",
+    "export_title": "Esportare il diario",
+    "export_include_images": "Includere le immagini",
+    "export_include_images_info": "Senza immagini il PDF è più piccolo e creato più velocemente.",
+    "precipitation": {
+      "title": "Precipitazioni",
+      "amount": "Quantità (mm)",
+      "note": "Nota",
+      "date": "Data",
+      "chart_title": "Precipitazioni al mese",
+      "total": "Totale",
+      "rain_days": "Giorni con precipitazioni",
+      "max_day": "Giorno più piovoso",
+      "source_manual": "Inserito a mano",
+      "source_meteoswiss": "MeteoSvizzera",
+      "station_card_none": "Riprendere automaticamente i valori dalla stazione MeteoSvizzera più vicina",
+      "station_card": "Stazione {{name}} ({{distance}} km), fonte: MeteoSvizzera",
+      "station_title": "MeteoSvizzera",
+      "station_import": "Riprendere i valori da MeteoSvizzera",
+      "station_info": "Le precipitazioni giornaliere di una stazione vengono riprese ogni giorno, anche retroattivamente per quest'anno e l'anno scorso. I giorni inseriti a mano non vengono mai sovrascritti.",
+      "station_nearest": "Stazioni nelle vicinanze",
+      "station_details": "{{distance}} km · {{altitude}} m s.l.m. · {{canton}}",
+      "station_location_missing": "Per le stazioni nelle vicinanze l'azienda ha bisogno di una posizione.",
+      "station_set_location": "Definire la posizione",
+      "station_source": "Fonte: MeteoSvizzera",
+      "no_values": "Ancora nessun valore",
+      "amount_invalid": "Inserisci una quantità tra 0 e {{max}} mm.",
+      "replaces_value": "Per questo giorno sono già registrati {{amount}} mm. Salvando, il valore viene sostituito."
+    },
+    "export_include_precipitation": "Includere le precipitazioni (grafico e tabella)",
+    "go_to_plot": "Alla particella",
+    "go_to_animal": "All'animale",
+    "export_period_reversed": "La data di fine non può precedere la data di inizio.",
+    "export_period_too_long": "Il periodo può coprire al massimo {{years}} anni.",
+    "image_count": "{{count}} immagine",
+    "image_count_plural": "{{count}} immagini"
   }
 }

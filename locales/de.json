@@ -298,7 +298,8 @@
       "field_calendar": "Feldkalender",
       "animal_husbandry": "Tierhaltung",
       "wiki": "Wiki",
-      "tasks": "Aufgaben"
+      "tasks": "Aufgaben",
+      "journal": "Tagebuch"
     },
     "upcoming_tasks_settings": {
       "title": "Anstehende Aufgaben anpassen",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Alle Einträge anzeigen",
     "edit_farm": "Hof bearbeiten",
     "users": "Nutzer",
     "invite_user": "Benutzer einladen",
@@ -1380,8 +1380,6 @@
     "select_all": "Alle auswählen ({{count}})",
     "clear_selection": "Auswahl löschen",
     "birthday_filter": "Geburtstag",
-    "birthday_from": "Von",
-    "birthday_to": "Bis",
     "drug_not_defined_for_type": "Für {{type}} sind bei diesem Medikament keine Dosierung und Absetzfristen hinterlegt. Bitte manuell erfassen.",
     "delete_confirm_title": "Behandlung löschen?",
     "delete_confirm_message": "Die Behandlung wird aus dem Behandlungsjournal entfernt. Dies kann nicht rückgängig gemacht werden.",
@@ -1407,7 +1405,8 @@
       "settings_hint": "Du kannst die Aktionen jederzeit in den Einstellungen anpassen oder ganz deaktivieren.",
       "configure_heading": "Aktionen konfigurieren"
     },
-    "sowing": "Saat hinzufügen"
+    "sowing": "Saat hinzufügen",
+    "precipitation": "Niederschlag erfassen"
   },
   "settings": {
     "settings": "Einstellungen",
@@ -1787,5 +1786,60 @@
     "last_mated": "Zuletzt gedeckt: {{date}}",
     "n_heats": "{{count}} Eintrag",
     "n_heats_plural": "{{count}} Einträge"
+  },
+  "journal": {
+    "title": "Tagebuch",
+    "tab_entries": "Einträge",
+    "tab_precipitation": "Niederschlag",
+    "types": {
+      "farm": "Hof",
+      "plot": "Schläge",
+      "animal": "Tiere"
+    },
+    "origin_farm": "Hof",
+    "no_entries": "Keine Einträge",
+    "no_access": "Du hast keinen Zugriff auf das Tagebuch.",
+    "new_entry": "Neuer Eintrag",
+    "new_entry_farm": "Hof",
+    "new_entry_plot": "Schlag",
+    "new_entry_animal": "Tier",
+    "new_entry_precipitation": "Niederschlag",
+    "choose_plot": "Schlag wählen",
+    "choose_animal": "Tier wählen",
+    "export_title": "Tagebuch exportieren",
+    "export_include_images": "Bilder einfügen",
+    "export_include_images_info": "Ohne Bilder ist das PDF kleiner und schneller erstellt.",
+    "precipitation": {
+      "title": "Niederschlag",
+      "amount": "Menge (mm)",
+      "note": "Notiz",
+      "date": "Datum",
+      "chart_title": "Niederschlag pro Monat",
+      "total": "Total",
+      "rain_days": "Tage mit Niederschlag",
+      "max_day": "Nassester Tag",
+      "source_manual": "Von Hand erfasst",
+      "source_meteoswiss": "MeteoSchweiz",
+      "station_card_none": "Werte automatisch von der nächsten MeteoSchweiz-Station übernehmen",
+      "station_card": "Station {{name}} ({{distance}} km), Quelle: MeteoSchweiz",
+      "station_title": "MeteoSchweiz",
+      "station_import": "Werte von MeteoSchweiz übernehmen",
+      "station_info": "Die täglichen Niederschlagsmengen einer Station werden jeden Tag übernommen, auch rückwirkend für dieses und letztes Jahr. Von Hand erfasste Tage werden nie überschrieben.",
+      "station_nearest": "Stationen in der Nähe",
+      "station_details": "{{distance}} km · {{altitude}} m ü. M. · {{canton}}",
+      "station_location_missing": "Für die Stationen in der Nähe braucht der Hof einen Standort.",
+      "station_set_location": "Standort festlegen",
+      "station_source": "Quelle: MeteoSchweiz",
+      "no_values": "Noch keine Werte",
+      "amount_invalid": "Gib eine Menge zwischen 0 und {{max}} mm ein.",
+      "replaces_value": "Für diesen Tag sind bereits {{amount}} mm erfasst. Speichern ersetzt diesen Wert."
+    },
+    "export_include_precipitation": "Niederschlag einfügen (Diagramm und Tabelle)",
+    "go_to_plot": "Zum Schlag",
+    "go_to_animal": "Zum Tier",
+    "export_period_reversed": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "export_period_too_long": "Der Zeitraum darf höchstens {{years}} Jahre umfassen.",
+    "image_count": "{{count}} Bild",
+    "image_count_plural": "{{count}} Bilder"
   }
 }

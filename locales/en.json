@@ -298,7 +298,8 @@
       "field_calendar": "Field calendar",
       "animal_husbandry": "Animal husbandry",
       "wiki": "Wiki",
-      "tasks": "Tasks"
+      "tasks": "Tasks",
+      "journal": "Diary"
     },
     "upcoming_tasks_settings": {
       "title": "Customize upcoming tasks",
@@ -309,7 +310,6 @@
     }
   },
   "farm": {
-    "journal_show_all": "Show all entries",
     "edit_farm": "Edit farm",
     "users": "Users",
     "invite_user": "Invite user",
@@ -1380,8 +1380,6 @@
     "select_all": "Select all ({{count}})",
     "clear_selection": "Clear selection",
     "birthday_filter": "Birthday",
-    "birthday_from": "From",
-    "birthday_to": "To",
     "drug_not_defined_for_type": "This drug has no dose and withdrawal periods for {{type}}. Please enter them manually.",
     "delete_confirm_title": "Delete treatment?",
     "delete_confirm_message": "The treatment is removed from the treatment journal. This cannot be undone.",
@@ -1455,7 +1453,8 @@
       "configure_heading": "Configure actions"
     },
     "sowing": "Add sowing",
-    "new_task": "Add task"
+    "new_task": "Add task",
+    "precipitation": "Record precipitation"
   },
   "tasks": {
     "tasks": "Tasks",
@@ -1787,5 +1786,60 @@
     "last_mated": "Last mated: {{date}}",
     "n_heats": "{{count}} entry",
     "n_heats_plural": "{{count}} entries"
+  },
+  "journal": {
+    "title": "Diary",
+    "tab_entries": "Entries",
+    "tab_precipitation": "Precipitation",
+    "types": {
+      "farm": "Farm",
+      "plot": "Plots",
+      "animal": "Animals"
+    },
+    "origin_farm": "Farm",
+    "no_entries": "No entries",
+    "no_access": "You don't have access to the diary.",
+    "new_entry": "New entry",
+    "new_entry_farm": "Farm",
+    "new_entry_plot": "Plot",
+    "new_entry_animal": "Animal",
+    "new_entry_precipitation": "Precipitation",
+    "choose_plot": "Choose plot",
+    "choose_animal": "Choose animal",
+    "export_title": "Export diary",
+    "export_include_images": "Include images",
+    "export_include_images_info": "Without images the PDF is smaller and created faster.",
+    "precipitation": {
+      "title": "Precipitation",
+      "amount": "Amount (mm)",
+      "note": "Note",
+      "date": "Date",
+      "chart_title": "Precipitation per month",
+      "total": "Total",
+      "rain_days": "Days with precipitation",
+      "max_day": "Wettest day",
+      "source_manual": "Entered by hand",
+      "source_meteoswiss": "MeteoSwiss",
+      "station_card_none": "Take values automatically from the nearest MeteoSwiss station",
+      "station_card": "Station {{name}} ({{distance}} km), source: MeteoSwiss",
+      "station_title": "MeteoSwiss",
+      "station_import": "Take values from MeteoSwiss",
+      "station_info": "A station's daily precipitation is taken over every day, also back to the start of last year. Days entered by hand are never overwritten.",
+      "station_nearest": "Stations nearby",
+      "station_details": "{{distance}} km · {{altitude}} m a.s.l. · {{canton}}",
+      "station_location_missing": "The farm needs a location for the stations nearby.",
+      "station_set_location": "Set location",
+      "station_source": "Source: MeteoSwiss",
+      "no_values": "No values yet",
+      "amount_invalid": "Enter an amount between 0 and {{max}} mm.",
+      "replaces_value": "This day already has {{amount}} mm. Saving replaces that value."
+    },
+    "export_include_precipitation": "Include precipitation (chart and table)",
+    "go_to_plot": "Go to plot",
+    "go_to_animal": "Go to animal",
+    "export_period_reversed": "The end date can't be before the start date.",
+    "export_period_too_long": "The period can span at most {{years}} years.",
+    "image_count": "{{count}} image",
+    "image_count_plural": "{{count}} images"
   }
 }
