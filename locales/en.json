@@ -1107,7 +1107,7 @@
     "father": "Father",
     "father_ear_tag_number": "Father ear tag",
     "external_animal": "Other farm",
-    "external_switch": "Animal from another farm",
+    "external_switch": "External animal",
     "show_external": "External animals",
     "origin_farm": "Farm of origin",
     "children": "Offspring",
