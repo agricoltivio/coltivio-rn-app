@@ -246,7 +246,7 @@ export function AnimalDetailsScreen({
           {animal.external && (
             <ListItem style={{ paddingVertical: 5 }}>
               <ListItem.Content>
-                <ListItem.Title>{t("animals.external_switch")}</ListItem.Title>
+                <ListItem.Title>{t("animals.external_animal")}</ListItem.Title>
                 {animal.originFarm && (
                   <ListItem.Body>
                     {t("animals.origin_farm")}: {animal.originFarm}

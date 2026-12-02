@@ -214,7 +214,7 @@ export function AnimalForm({
         style={{ marginTop: theme.spacing.s, marginBottom: theme.spacing.s }}
         name="external"
         control={control}
-        label={t("animals.external_switch")}
+        label={t("animals.external_animal")}
       />
       {external && (
         <RHTextInput
