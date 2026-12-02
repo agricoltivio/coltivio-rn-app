@@ -145,6 +145,8 @@ export function EditAnimalScreen({ route, navigation }: EditAnimalScreenProps) {
         color: data.color?.trim() || null,
         notes: data.notes?.trim() || null,
         originFarm: data.external ? data.originFarm?.trim() || null : null,
+        // An animal switched to external leaves its herd (today): the herd field is hidden for it
+        ...(data.external && animal?.herdId ? { herdId: null } : {}),
         // Only sent when the herd actually changed
         herdEffectiveDate:
           (data.herdId ?? null) !== (animal?.herdId ?? null) &&

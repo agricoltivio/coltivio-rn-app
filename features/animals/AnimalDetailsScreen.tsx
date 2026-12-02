@@ -421,8 +421,9 @@ export function AnimalDetailsScreen({
               <ListItem.Chevron />
             </ListItem>
           )}
-          {/* Herd: quick edit (herd and from when) with write access, otherwise opens the herd */}
-          {(animal.herd || canWrite("animals")) && (
+          {/* Herd: quick edit (herd and from when) with write access, otherwise opens the herd. Not for an
+              animal of another farm, like in the form */}
+          {!animal.external && (animal.herd || canWrite("animals")) && (
             <ListItem
               style={{ paddingVertical: 5 }}
               onPress={
