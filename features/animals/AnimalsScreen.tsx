@@ -74,8 +74,9 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
       result = result.filter((a) => !a.external);
     }
 
+    // TVD registration doesn't apply to animals of other farms
     if (unregisteredOnly) {
-      result = result.filter((a) => !a.registered);
+      result = result.filter((a) => !a.registered && !a.external);
     }
     if (onlyWithWaitingPeriod) {
       result = result.filter((a) => !a.milkAndMeatUsable);
