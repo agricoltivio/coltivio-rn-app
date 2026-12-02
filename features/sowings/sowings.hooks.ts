@@ -76,6 +76,7 @@ export function useCreateSowingsMutation(
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    meta: { storeReviewMoment: true },
     mutationFn: (sowings: SowingBatchCreateInput) =>
       api.sowings.createSowings(sowings),
     onSuccess: () => {

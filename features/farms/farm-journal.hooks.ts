@@ -17,6 +17,7 @@ export function useCreateFarmJournalEntryMutation() {
   const queryClient = useQueryClient();
   const api = useApi();
   return useMutation({
+    // No storeReviewMoment: the form asks for a rating itself once the images are uploaded
     mutationFn: (body: components["schemas"]["PostV1FarmJournalRequestBody"]) =>
       api.farmJournal.createJournalEntry(body),
     onSuccess: () => {

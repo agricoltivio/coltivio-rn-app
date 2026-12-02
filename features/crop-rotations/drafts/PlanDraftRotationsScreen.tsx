@@ -52,10 +52,6 @@ export function PlanDraftRotationsScreen({
   const navigation = useNavigation();
   const { draftPlanId, plotIds } = route.params;
 
-  useEffect(() => {
-    navigation.setOptions({ title: t("crop_rotations.plan.title") });
-  }, [navigation, t]);
-
   const { plotPlans, setPlotIds, initializeFromExisting, reset } =
     usePlanCropRotationsStore();
   const { crops, isLoading: cropsLoading } = useCropsQuery();
@@ -187,7 +183,6 @@ export function PlanDraftRotationsScreen({
       saving={saving}
       // No plotCropRotations — skips past-rotation warning check in draft mode
       onSave={handleSave}
-      onNavigateToCreateCrop={() => navigation.navigate("CreateCrop")}
     />
   );
 }

@@ -1,12 +1,13 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { formatLocalizedDate } from "@/utils/date";
-import { getDaysInMonth, isSameDay, startOfDay } from "date-fns";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Platform, Pressable, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "styled-components/native";
 import { Text } from "@/components/text/Text";
 import { TextInput } from "../inputs/TextInput";
+import { isCalendarDayPick } from "./calendarDayPick";
 
 // Date field for use inside a bottom drawer. The regular DatePicker opens its own drawer,
 // which can't stack on top of another one. This shows the calendar inline below the field
@@ -19,15 +20,22 @@ export function InlineDatePicker({
   maximumDate,
   error,
   onOpenChange,
+  optional,
+  onClear,
 }: {
   label: string;
-  date: Date;
+  // null: no date yet (an optional field), the field stays empty
+  date: Date | null;
   onChange: (date: Date) => void;
   minimumDate?: Date;
   maximumDate?: Date;
   error?: string;
   // The calendar was opened or closed, e.g. to hide other fields while it's open
   onOpenChange?: (open: boolean) => void;
+  // Adds a muted "(optional)" after the label
+  optional?: boolean;
+  // Shows a clear button while there is a date
+  onClear?: () => void;
 }) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -41,6 +49,18 @@ export function InlineDatePicker({
   // instead of closing.
   const [pickedYearOrMonth, setPickedYearOrMonth] = useState(false);
   const [calendarKey, setCalendarKey] = useState(0);
+  // Without a date the calendar starts on today, kept within the allowed range. Taken when
+  // opening, so a re-render while browsing the months doesn't hand the picker a new value.
+  function todayWithinRange() {
+    const today = new Date();
+    return minimumDate && today < minimumDate
+      ? minimumDate
+      : maximumDate && today > maximumDate
+        ? maximumDate
+        : today;
+  }
+  const [emptyStartDate, setEmptyStartDate] = useState(todayWithinRange);
+  const calendarDate = date ?? emptyStartDate;
 
   return (
     <View>
@@ -51,23 +71,43 @@ export function InlineDatePicker({
           onPress={() => {
             Keyboard.dismiss();
             setPickedYearOrMonth(false);
+            if (!open) setEmptyStartDate(todayWithinRange());
             changeOpen(!open);
           }}
         >
           <View pointerEvents="none">
             <TextInput
               label={label}
-              value={formatLocalizedDate(date, i18n.language, "long")}
+              value={
+                date ? formatLocalizedDate(date, i18n.language, "long") : ""
+              }
               error={error}
+              optional={optional}
             />
           </View>
+        </Pressable>
+      )}
+      {onClear && date && !(open && Platform.OS === "ios") && (
+        <Pressable
+          onPress={() => {
+            changeOpen(false);
+            onClear();
+          }}
+          hitSlop={8}
+          style={{ position: "absolute", top: 25, right: 10, zIndex: 10 }}
+        >
+          <Ionicons
+            name="close-circle-outline"
+            size={30}
+            color={theme.colors.gray2}
+          />
         </Pressable>
       )}
       {open && Platform.OS === "ios" && (
         <View>
           <DateTimePicker
             key={calendarKey}
-            value={date}
+            value={calendarDate}
             mode="date"
             display="inline"
             minimumDate={minimumDate}
@@ -76,39 +116,14 @@ export function InlineDatePicker({
             themeVariant="light"
             onValueChange={(_event, selectedDate) => {
               onChange(selectedDate);
-              // Picking a year or month in the calendar's wheel also changes the value but
-              // keeps the day of month: stay open so the day can still be chosen. A tapped
-              // day closes: a different day of month (also after browsing with the month
-              // arrows, which don't change the value), or any day in the same month and year.
-              const monthOrYearChanged =
-                selectedDate.getFullYear() !== date.getFullYear() ||
-                selectedDate.getMonth() !== date.getMonth();
-              // The wheel can't keep a day the new month doesn't have (31 Mar → Feb) or that
-              // lies outside the allowed range: iOS moves it to the month's last day or to the
-              // limit. Such a change is still the wheel, not a tapped day.
-              // The day the wheel would keep (the month may be shorter); it only clamps to a
-              // limit when that day lies beyond it, so a tapped day equal to the limit after
-              // browsing with the arrows still counts as a tap
-              const keptDay = startOfDay(
-                new Date(
-                  selectedDate.getFullYear(),
-                  selectedDate.getMonth(),
-                  Math.min(date.getDate(), getDaysInMonth(selectedDate)),
-                ),
-              );
-              const clampedByWheel =
-                monthOrYearChanged &&
-                ((selectedDate.getDate() < date.getDate() &&
-                  selectedDate.getDate() === getDaysInMonth(selectedDate)) ||
-                  (maximumDate !== undefined &&
-                    isSameDay(selectedDate, maximumDate) &&
-                    keptDay > startOfDay(maximumDate)) ||
-                  (minimumDate !== undefined &&
-                    isSameDay(selectedDate, minimumDate) &&
-                    keptDay < startOfDay(minimumDate)));
-              const pickedDay =
-                !monthOrYearChanged ||
-                (selectedDate.getDate() !== date.getDate() && !clampedByWheel);
+              // A year or month picked in the wheel keeps the calendar open, so the day
+              // can still be chosen; a tapped day closes it
+              const pickedDay = isCalendarDayPick({
+                previousDate: calendarDate,
+                selectedDate,
+                minimumDate,
+                maximumDate,
+              });
               if (pickedDay) {
                 setPickedYearOrMonth(false);
                 changeOpen(false);
@@ -129,7 +144,8 @@ export function InlineDatePicker({
             </Text>
           )}
           {/* Tapping the already selected day sends no change, so it can't close the
-              calendar: this closes it with the current date. After picking a year or month
+              calendar: this closes it with the current date. An empty field takes the shown
+              date (today), which otherwise couldn't be picked. After picking a year or month
               it first goes back to the days. */}
           <Pressable
             onPress={() => {
@@ -137,6 +153,7 @@ export function InlineDatePicker({
                 setPickedYearOrMonth(false);
                 setCalendarKey((key) => key + 1);
               } else {
+                if (!date) onChange(calendarDate);
                 changeOpen(false);
               }
             }}
@@ -151,7 +168,7 @@ export function InlineDatePicker({
       )}
       {open && Platform.OS === "android" && (
         <DateTimePicker
-          value={date}
+          value={calendarDate}
           mode="date"
           display="calendar"
           minimumDate={minimumDate}

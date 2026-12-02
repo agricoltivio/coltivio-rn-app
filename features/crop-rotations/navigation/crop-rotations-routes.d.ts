@@ -16,6 +16,8 @@ export type CropRotationsStackParamList = {
   CreateDraftPlan: undefined;
   AddPlotsToDraft: { draftPlanId: string };
   PlanDraftRotations: { draftPlanId: string; plotIds: string[] };
+  // entryId: the edited entry of the plot, none for a new one
+  EditPlanRotation: { plotId: string; entryId?: string };
 };
 
 export type CropRotationsScreenProps = StackScreenProps<"CropRotations">;
@@ -36,3 +38,4 @@ export type CreateDraftPlanScreenProps = StackScreenProps<"CreateDraftPlan">;
 export type AddPlotsToDraftScreenProps = StackScreenProps<"AddPlotsToDraft">;
 export type PlanDraftRotationsScreenProps =
   StackScreenProps<"PlanDraftRotations">;
+export type EditPlanRotationScreenProps = StackScreenProps<"EditPlanRotation">;

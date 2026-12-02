@@ -9,6 +9,7 @@ import { DraftPlanDetailScreen } from "../drafts/DraftPlanDetailScreen";
 import { CreateDraftPlanScreen } from "../drafts/CreateDraftPlanScreen";
 import { AddPlotsToDraftScreen } from "../drafts/AddPlotsToDraftScreen";
 import { PlanDraftRotationsScreen } from "../drafts/PlanDraftRotationsScreen";
+import { EditPlanRotationScreen } from "../plan/EditPlanRotationScreen";
 
 export function renderCropsRotationStack() {
   return [
@@ -90,6 +91,14 @@ export function renderCropsRotationStack() {
         title: "",
       }}
       component={PlanDraftRotationsScreen}
+    />,
+    <Stack.Screen
+      key="edit-plan-rotation"
+      name="EditPlanRotation"
+      options={{
+        title: "",
+      }}
+      component={EditPlanRotationScreen}
     />,
   ];
 }

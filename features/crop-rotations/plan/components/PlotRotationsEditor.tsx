@@ -1,4 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { RootStackParamList } from "@/navigation/rootStackTypes";
 import { Alert, ScrollView, View } from "react-native";
 import { Text } from "@/components/text/Text";
 import { useTheme } from "styled-components/native";
@@ -12,7 +15,6 @@ import {
   usePlanCropRotationsStore,
 } from "../plan-crop-rotations.store";
 import { PlotRotationsList } from "./PlotRotationsList";
-import { RotationEditModal } from "./RotationEditModal";
 import { CropRotationTimeline } from "../../timeline/CropRotationTimeline";
 import { TimelineBar, TimelineData } from "../../timeline/timeline-utils";
 import { ZoomLevel } from "../../timeline/ZoomLevelToggle";
@@ -33,7 +35,6 @@ type PlotRotationsEditorProps = {
   // Pass undefined to skip that check (e.g. in draft mode).
   plotCropRotations?: PlotCropRotation[];
   onSave: () => void;
-  onNavigateToCreateCrop: () => void;
 };
 
 export function PlotRotationsEditor({
@@ -42,20 +43,22 @@ export function PlotRotationsEditor({
   saving,
   plotCropRotations,
   onSave,
-  onNavigateToCreateCrop,
 }: PlotRotationsEditorProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const { canWrite } = usePermissions();
 
-  const { plotPlans, addRotation, updateRotation, removeRotation } =
-    usePlanCropRotationsStore();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const { plotPlans } = usePlanCropRotationsStore();
 
-  const [editModalVisible, setEditModalVisible] = useState(false);
-  const [editingRotation, setEditingRotation] = useState<RotationEntry | null>(
-    null,
+  // Adding or editing a rotation happens on its own screen, which writes to the plan's store
+  const openRotation = useCallback(
+    (plotId: string, entryId?: string) => {
+      navigation.navigate("EditPlanRotation", { plotId, entryId });
+    },
+    [navigation],
   );
-  const [editingPlotId, setEditingPlotId] = useState<string | undefined>();
   const [zoomLevel, setZoomLevel] = useState<ZoomLevel>("years");
 
   // Conflict detection
@@ -376,7 +379,7 @@ export function PlotRotationsEditor({
     return Math.min(headerHeight + contentHeight + EXTRA_PADDING, 400);
   }, [timelineData, zoomLevel]);
 
-  // Open modal for bar press
+  // Open the rotation screen for a bar press
   const handleBarPress = useCallback(
     (rotationId: string, _plotName: string) => {
       for (const plan of plotPlans) {
@@ -384,49 +387,23 @@ export function PlotRotationsEditor({
           (r) => r.entryId === rotationId || r.rotationId === rotationId,
         );
         if (rotation) {
-          setEditingRotation(rotation);
-          setEditingPlotId(plan.plotId);
-          setEditModalVisible(true);
+          openRotation(plan.plotId, rotation.entryId);
           return;
         }
       }
     },
-    [plotPlans],
+    [plotPlans, openRotation],
   );
 
-  const handleAddRotation = useCallback((plotId: string) => {
-    setEditingRotation(null);
-    setEditingPlotId(plotId);
-    setEditModalVisible(true);
-  }, []);
+  const handleAddRotation = useCallback(
+    (plotId: string) => openRotation(plotId),
+    [openRotation],
+  );
 
   const handleRotationPress = useCallback(
-    (plotId: string, rotation: RotationEntry) => {
-      setEditingRotation(rotation);
-      setEditingPlotId(plotId);
-      setEditModalVisible(true);
-    },
-    [],
-  );
-
-  const handleModalSave = useCallback(
-    (plotId: string, rotation: RotationEntry) => {
-      if (editingRotation) {
-        updateRotation(plotId, rotation.entryId, rotation);
-      } else {
-        addRotation(plotId, rotation);
-      }
-    },
-    [editingRotation, updateRotation, addRotation],
-  );
-
-  const handleModalDelete = useCallback(
-    (entryId: string) => {
-      if (editingPlotId) {
-        removeRotation(editingPlotId, entryId);
-      }
-    },
-    [editingPlotId, removeRotation],
+    (plotId: string, rotation: RotationEntry) =>
+      openRotation(plotId, rotation.entryId),
+    [openRotation],
   );
 
   // Validate and trigger save — shows alert for past rotations if needed
@@ -580,26 +557,6 @@ export function PlotRotationsEditor({
           />
         </BottomActionContainer>
       )}
-
-      {/* Edit modal */}
-      <RotationEditModal
-        visible={editModalVisible}
-        rotation={editingRotation}
-        plots={selectedPlots}
-        crops={crops}
-        selectedPlotId={editingPlotId}
-        onSave={handleModalSave}
-        onDelete={
-          editingRotation && canWrite("field_calendar")
-            ? handleModalDelete
-            : undefined
-        }
-        onClose={() => setEditModalVisible(false)}
-        onNavigateToCreateCrop={() => {
-          setEditModalVisible(false);
-          onNavigateToCreateCrop();
-        }}
-      />
     </View>
   );
 }

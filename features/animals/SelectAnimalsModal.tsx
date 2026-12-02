@@ -20,7 +20,7 @@ import { useTheme } from "styled-components/native";
 import { useAnimalsQuery } from "./animals.hooks";
 import { useHerdsQuery } from "./herds.hooks";
 import { SelectAnimalsScreenProps } from "./navigation/animals-routes";
-import { DateRangeFilterModal } from "@/components/filters/DateRangeFilterModal";
+import { DateRangeFilterDrawer } from "@/components/filters/DateRangeFilterDrawer";
 
 export function SelectAnimalsModal({
   route,
@@ -400,7 +400,9 @@ export function SelectAnimalsModal({
         />
       </View>
 
-      <DateRangeFilterModal
+      <DateRangeFilterDrawer
+        title={t("treatments.birthday_filter")}
+        overNativeModal
         visible={showDateRangeModal}
         onClose={() => setShowDateRangeModal(false)}
         onApply={handleDateRangeApply}
