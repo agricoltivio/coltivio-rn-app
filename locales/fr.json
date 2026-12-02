@@ -1758,7 +1758,7 @@
     "heat_date": "{{heat}} le",
     "mated": "Saillie",
     "sire": "Père",
-    "sire_external": "Père externe (nom)",
+    "sire_external": "Autre père (nom)",
     "expected_birth": "Mise bas prévue",
     "calendar_title": "Calendrier de gestation",
     "settings_title": "Réglages gestation",

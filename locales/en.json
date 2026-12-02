@@ -1758,7 +1758,7 @@
     "heat_date": "{{heat}} on",
     "mated": "Mated",
     "sire": "Sire",
-    "sire_external": "External sire (name)",
+    "sire_external": "Other sire (name)",
     "expected_birth": "Expected birth",
     "calendar_title": "Breeding calendar",
     "settings_title": "Breeding settings",

@@ -1758,7 +1758,7 @@
     "heat_date": "{{heat}} il",
     "mated": "Coperta",
     "sire": "Padre",
-    "sire_external": "Padre esterno (nome)",
+    "sire_external": "Altro padre (nome)",
     "expected_birth": "Parto previsto",
     "calendar_title": "Calendario gravidanze",
     "settings_title": "Impostazioni gravidanza",
