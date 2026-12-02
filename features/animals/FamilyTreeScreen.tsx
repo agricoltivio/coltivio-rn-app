@@ -442,13 +442,24 @@ export function FamilyTreeScreen({ route, navigation }: FamilyTreeScreenProps) {
                     >
                       {node.name}
                     </Text>
-                    {node.earTagNumber && (
+                    {node.external ? (
                       <Text
                         numberOfLines={1}
                         style={{ fontSize: 11, color: theme.colors.gray2 }}
                       >
-                        {node.earTagNumber}
+                        {[node.earTagNumber, t("animals.external_animal")]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </Text>
+                    ) : (
+                      node.earTagNumber && (
+                        <Text
+                          numberOfLines={1}
+                          style={{ fontSize: 11, color: theme.colors.gray2 }}
+                        >
+                          {node.earTagNumber}
+                        </Text>
+                      )
                     )}
                     {(() => {
                       const endDate = node.dateOfDeath

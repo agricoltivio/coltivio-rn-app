@@ -64,7 +64,8 @@ export function AnimalHeatFormScreen({
     selectedAnimalIds.length === 1 ? selectedAnimalIds[0] : undefined;
   const { animal } = useAnimalByIdQuery(singleAnimalId ?? "", !!singleAnimalId);
   // All animals, so a sire that died since the mating can still be shown
-  const { animals } = useAnimalsQuery(false);
+  // Animals of other farms too: an insemination bull can be the sire
+  const { animals } = useAnimalsQuery(false, undefined, true, true);
   const selectedAnimals = (animals ?? []).filter((candidate) =>
     selectedAnimalIds.includes(candidate.id),
   );
@@ -115,10 +116,12 @@ export function AnimalHeatFormScreen({
             candidate.earTag?.number
               ? `${candidate.earTag.number} - ${candidate.name}`
               : candidate.name
-          }${candidate.dateOfDeath ? " †" : ""}`,
+          }${candidate.dateOfDeath ? " †" : ""}${
+            candidate.external ? ` (${t("animals.external_animal")})` : ""
+          }`,
           value: candidate.id,
         })),
-    [animals, animalType, selectedAnimalIds, existingHeat?.sireId],
+    [animals, animalType, selectedAnimalIds, existingHeat?.sireId, t],
   );
 
   const gestationDays = gestationSettings?.find(

@@ -34,9 +34,11 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const { canWrite } = usePermissions();
-  const { animals, isLoading } = useAnimalsQuery();
+  // Animals of other farms too, shown with their filter chip
+  const { animals, isLoading } = useAnimalsQuery(false, undefined, true, true);
   const [searchText, setSearchText] = useState("");
   const [showDead, setShowDead] = useState(false);
+  const [showExternal, setShowExternal] = useState(false);
   const [unregisteredOnly, setUnregisteredOnly] = useState(false);
   const [onlyWithWaitingPeriod, setOnlyWithWaitingPeriod] = useState(false);
   const [selectedTypes, setSelectedTypes] = useState<Set<string>>(new Set());
@@ -46,13 +48,16 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
   // Count unregistered animals (only among living animals by default)
   const unregisteredCount = useMemo(() => {
     if (!animals) return 0;
-    return animals.filter((a) => !a.registered && !a.dateOfDeath).length;
+    return animals.filter((a) => !a.registered && !a.dateOfDeath && !a.external)
+      .length;
   }, [animals]);
 
   // Count animals with active waiting period (Absetzfrist)
   const waitingPeriodCount = useMemo(() => {
     if (!animals) return 0;
-    return animals.filter((a) => !a.milkAndMeatUsable && !a.dateOfDeath).length;
+    return animals.filter(
+      (a) => !a.milkAndMeatUsable && !a.dateOfDeath && !a.external,
+    ).length;
   }, [animals]);
 
   // Apply filters: dead, unregistered, type
@@ -64,9 +69,14 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
     if (!showDead) {
       result = result.filter((a) => !a.dateOfDeath);
     }
+    // Animals of other farms only with their filter
+    if (!showExternal) {
+      result = result.filter((a) => !a.external);
+    }
 
+    // TVD registration doesn't apply to animals of other farms
     if (unregisteredOnly) {
-      result = result.filter((a) => !a.registered);
+      result = result.filter((a) => !a.registered && !a.external);
     }
     if (onlyWithWaitingPeriod) {
       result = result.filter((a) => !a.milkAndMeatUsable);
@@ -92,6 +102,7 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
   }, [
     animals,
     showDead,
+    showExternal,
     unregisteredOnly,
     onlyWithWaitingPeriod,
     selectedTypes,
@@ -130,11 +141,13 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
       const birthdate = animal.dateOfBirth
         ? new Date(animal.dateOfBirth).toLocaleDateString()
         : null;
-      const stripeColor = !animal.registered
-        ? theme.colors.warning
-        : !animal.milkAndMeatUsable
-          ? theme.colors.blue
-          : undefined;
+      // TVD registration doesn't apply to animals of other farms
+      const stripeColor =
+        !animal.registered && !animal.external
+          ? theme.colors.warning
+          : !animal.milkAndMeatUsable
+            ? theme.colors.blue
+            : undefined;
       return (
         <ListItem
           key={animal.id}
@@ -149,9 +162,14 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
         >
           <ListItem.Content>
             <ListItem.Title numberOfLines={1}>{animal.name}</ListItem.Title>
-            {animal.earTag && (
+            {(animal.earTag || animal.external) && (
               <ListItem.Body numberOfLines={1}>
-                {animal.earTag.number}
+                {[
+                  animal.earTag?.number,
+                  animal.external && t("animals.external_animal"),
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
               </ListItem.Body>
             )}
           </ListItem.Content>
@@ -226,6 +244,12 @@ export function AnimalsScreen({ navigation }: AnimalsScreenProps) {
           label={t("animals.show_dead")}
           active={showDead}
           onPress={() => setShowDead(!showDead)}
+          theme={theme}
+        />
+        <FilterChip
+          label={t("animals.show_external")}
+          active={showExternal}
+          onPress={() => setShowExternal(!showExternal)}
           theme={theme}
         />
       </RNScrollView>

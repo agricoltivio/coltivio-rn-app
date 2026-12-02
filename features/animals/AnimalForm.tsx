@@ -15,6 +15,9 @@ import {
 } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { Text } from "@/components/text/Text";
+import { hexToRgba } from "@/theme/theme";
 import { useTheme } from "styled-components/native";
 import { useAnimalsQuery } from "./animals.hooks";
 import { useAvailableEarTagsQuery } from "./earTags.hooks";
@@ -75,14 +78,15 @@ export function AnimalForm({
   const animalType = useWatch({ control, name: "type" });
   const herdId = useWatch({ control, name: "herdId" });
   const dateOfBirth = useWatch({ control, name: "dateOfBirth" });
+  // An animal of another farm: no herd, weight, TVD registration or usage, but where it comes from
+  const external = useWatch({ control, name: "external" }) ?? false;
   const { dirtyFields } = useFormState({ control, name: "herdEffectiveDate" });
   const herdEffectiveDateTouched = dirtyFields.herdEffectiveDate === true;
 
   // The herd date only matters when the herd membership changes
   const isCreating = initialHerdId === undefined;
-  const showHerdEffectiveDate = isCreating
-    ? !!herdId
-    : (herdId ?? null) !== initialHerdId;
+  const showHerdEffectiveDate =
+    !external && (isCreating ? !!herdId : (herdId ?? null) !== initialHerdId);
 
   // A herd change can't take effect before the animal joined its current herd
   const { earliestEffectiveDate } = useEarliestHerdChangeDateQuery(
@@ -107,11 +111,12 @@ export function AnimalForm({
     setValue,
   ]);
 
-  // Only show parents of the same animal type
+  // Only show parents of the same animal type, animals of other farms included
   const { animals } = useAnimalsQuery(
     true,
     animalType ? [animalType] : undefined,
     !!animalType,
+    true,
   );
 
   // Clear parent selections when animal type changes (parent may not match new type)
@@ -171,7 +176,12 @@ export function AnimalForm({
   const toParentOption = (animal: (typeof parentCandidates)[number]) => ({
     label: animal.name,
     value: animal.id,
-    description: animal.earTag?.number,
+    // animals of other farms are marked
+    description: animal.external
+      ? [animal.earTag?.number, t("animals.external_animal")]
+          .filter(Boolean)
+          .join(" · ")
+      : animal.earTag?.number,
   });
   const femaleAnimals = parentCandidates
     .filter((animal) => animal.sex === "female")
@@ -203,6 +213,42 @@ export function AnimalForm({
         error={errors.type?.message}
         data={animalTypeData}
       />
+      <RHSwitch
+        style={{ marginTop: theme.spacing.s, marginBottom: theme.spacing.s }}
+        name="external"
+        control={control}
+        label={t("animals.external_animal")}
+      />
+      {external && (
+        <View
+          style={{
+            flexDirection: "row",
+            gap: theme.spacing.xs,
+            padding: theme.spacing.s,
+            borderRadius: 10,
+            backgroundColor: hexToRgba(theme.colors.primary, 0.08),
+            marginBottom: theme.spacing.s,
+          }}
+        >
+          <Ionicons
+            name="information-circle-outline"
+            size={20}
+            color={theme.colors.primary}
+          />
+          <Text style={{ flex: 1, color: theme.colors.primary }}>
+            {t("animals.external_animal_info")}
+          </Text>
+        </View>
+      )}
+      {external && (
+        <RHTextInput
+          name="originFarm"
+          control={control}
+          label={t("animals.origin_farm")}
+          optional
+          error={errors.originFarm?.message}
+        />
+      )}
       <RHSelect
         optional
         name="earTagId"
@@ -231,27 +277,38 @@ export function AnimalForm({
         mode="date"
         error={errors.dateOfBirth?.message}
       />
-      <AnimalWeightField
-        animalId={animalId}
-        currentWeight={currentWeight ?? null}
-        onPendingWeightChange={onPendingWeightChange}
-      />
-      <RHSwitch
-        style={{ marginTop: theme.spacing.m, marginBottom: theme.spacing.m }}
-        name="registered"
-        control={control}
-        label={t("animals.registered")}
-      />
-      <RHSelect
-        name="usage"
-        control={control}
-        label={t("animals.usage")}
-        rules={{
-          required: { value: true, message: t("forms.validation.required") },
-        }}
-        error={errors.usage?.message}
-        data={usageData}
-      />
+      {/* Weight, TVD registration and usage don't apply to an animal of another farm */}
+      {!external && (
+        <>
+          <AnimalWeightField
+            animalId={animalId}
+            currentWeight={currentWeight ?? null}
+            onPendingWeightChange={onPendingWeightChange}
+          />
+          <RHSwitch
+            style={{
+              marginTop: theme.spacing.m,
+              marginBottom: theme.spacing.m,
+            }}
+            name="registered"
+            control={control}
+            label={t("animals.registered")}
+          />
+          <RHSelect
+            name="usage"
+            control={control}
+            label={t("animals.usage")}
+            rules={{
+              required: {
+                value: true,
+                message: t("forms.validation.required"),
+              },
+            }}
+            error={errors.usage?.message}
+            data={usageData}
+          />
+        </>
+      )}
       <RHTextInput
         name="color"
         control={control}
@@ -259,34 +316,36 @@ export function AnimalForm({
         optional
         error={errors.color?.message}
       />
-      {/* Herd select with + button */}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: theme.spacing.xs,
-        }}
-      >
-        <View style={{ flex: 1 }}>
-          <RHSelect
-            optional
-            name="herdId"
-            control={control}
-            label={t("animals.herd")}
-            data={herdData}
-            error={errors.herdId?.message}
-          />
+      {/* Herd select with + button, not for an animal of another farm */}
+      {!external && (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: theme.spacing.xs,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <RHSelect
+              optional
+              name="herdId"
+              control={control}
+              label={t("animals.herd")}
+              data={herdData}
+              error={errors.herdId?.message}
+            />
+          </View>
+          {onNavigateToCreateHerd && (
+            <IonIconButton
+              icon="add"
+              color="black"
+              iconSize={25}
+              type="accent"
+              onPress={onNavigateToCreateHerd}
+            />
+          )}
         </View>
-        {onNavigateToCreateHerd && (
-          <IonIconButton
-            icon="add"
-            color="black"
-            iconSize={25}
-            type="accent"
-            onPress={onNavigateToCreateHerd}
-          />
-        )}
-      </View>
+      )}
       {showHerdEffectiveDate && (
         <RHDatePicker
           name="herdEffectiveDate"

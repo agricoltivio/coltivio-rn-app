@@ -17,14 +17,18 @@ export function useAnimalsQuery(
   onlyLiving: boolean = false,
   animalTypes?: AnimalType[],
   enabled: boolean = true,
+  // animals of other farms are left out unless asked for (e.g. as parents, or with the list's filter)
+  includeExternal: boolean = false,
 ) {
   const api = useApi();
-  const hasFilters = onlyLiving || !!animalTypes;
+  const hasFilters = onlyLiving || !!animalTypes || includeExternal;
   const { data, ...rest } = useQuery({
     queryKey: hasFilters
-      ? queryKeys.animals.filtered(onlyLiving, animalTypes).queryKey
+      ? queryKeys.animals.filtered(onlyLiving, animalTypes, includeExternal)
+          .queryKey
       : queryKeys.animals.all.queryKey,
-    queryFn: () => api.animals.getAnimals(onlyLiving, animalTypes),
+    queryFn: () =>
+      api.animals.getAnimals(onlyLiving, animalTypes, includeExternal),
     enabled,
   });
   return { animals: data, ...rest };
