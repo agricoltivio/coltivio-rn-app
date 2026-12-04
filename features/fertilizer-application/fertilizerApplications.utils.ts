@@ -2,12 +2,35 @@ import {
   FertilizerApplicationMethod,
   FertilizerApplicationSummary,
 } from "@/api/fertilizerApplications.api";
+import { Fertilizer } from "@/api/fertilizers.api";
+
+const slurryApplicationMethods: FertilizerApplicationMethod[] = [
+  "drag_hose",
+  "trailing_shoe",
+  "injection",
+  "splash_plate",
+];
 
 export const fertilizerApplicationMethods: FertilizerApplicationMethod[] = [
   "spread",
   "spray",
+  ...slurryApplicationMethods,
   "other",
 ];
+
+// Slurry techniques make no sense for mineral fertilizers. Saved or selected
+// methods stay selectable so editing never silently drops them.
+export function fertilizerApplicationMethodsFor(
+  fertilizerType: Fertilizer["type"] | undefined,
+  keepMethods: (FertilizerApplicationMethod | null | undefined)[] = [],
+): FertilizerApplicationMethod[] {
+  if (fertilizerType !== "mineral") return fertilizerApplicationMethods;
+  return fertilizerApplicationMethods.filter(
+    (method) =>
+      !slurryApplicationMethods.includes(method) ||
+      keepMethods.includes(method),
+  );
+}
 
 export type FertilizerChartData = Record<
   string,

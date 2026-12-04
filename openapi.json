@@ -23301,7 +23301,15 @@
                     },
                     "method": {
                       "type": ["string", "null"],
-                      "enum": ["spray", "spread", "other"]
+                      "enum": [
+                        "spray",
+                        "spread",
+                        "other",
+                        "drag_hose",
+                        "trailing_shoe",
+                        "splash_plate",
+                        "injection"
+                      ]
                     },
                     "amountPerUnit": { "type": "number" },
                     "numberOfUnits": { "type": "number" },
@@ -30676,7 +30684,15 @@
                     },
                     "method": {
                       "type": ["string", "null"],
-                      "enum": ["spray", "spread", "other"]
+                      "enum": [
+                        "spray",
+                        "spread",
+                        "other",
+                        "drag_hose",
+                        "trailing_shoe",
+                        "splash_plate",
+                        "injection"
+                      ]
                     },
                     "amountPerUnit": { "type": "number" },
                     "numberOfUnits": { "type": "number" },
@@ -30815,7 +30831,15 @@
                     },
                     "method": {
                       "type": ["string", "null"],
-                      "enum": ["spray", "spread", "other"]
+                      "enum": [
+                        "spray",
+                        "spread",
+                        "other",
+                        "drag_hose",
+                        "trailing_shoe",
+                        "splash_plate",
+                        "injection"
+                      ]
                     },
                     "amountPerUnit": { "type": "number" },
                     "numberOfUnits": { "type": "number" },
@@ -30933,7 +30957,18 @@
               "other"
             ]
           },
-          "method": { "type": "string", "enum": ["spray", "spread", "other"] },
+          "method": {
+            "type": "string",
+            "enum": [
+              "spray",
+              "spread",
+              "other",
+              "drag_hose",
+              "trailing_shoe",
+              "splash_plate",
+              "injection"
+            ]
+          },
           "amountPerUnit": { "type": "number" },
           "fertilizerId": { "type": "string" },
           "additionalNotes": { "type": "string" },
@@ -31010,7 +31045,15 @@
               },
               "method": {
                 "type": ["string", "null"],
-                "enum": ["spray", "spread", "other"]
+                "enum": [
+                  "spray",
+                  "spread",
+                  "other",
+                  "drag_hose",
+                  "trailing_shoe",
+                  "splash_plate",
+                  "injection"
+                ]
               },
               "amountPerUnit": { "type": "number" },
               "numberOfUnits": { "type": "number" },
@@ -31147,7 +31190,15 @@
               },
               "method": {
                 "type": ["string", "null"],
-                "enum": ["spray", "spread", "other"]
+                "enum": [
+                  "spray",
+                  "spread",
+                  "other",
+                  "drag_hose",
+                  "trailing_shoe",
+                  "splash_plate",
+                  "injection"
+                ]
               },
               "amountPerUnit": { "type": "number" },
               "numberOfUnits": { "type": "number" },
@@ -31258,7 +31309,15 @@
           },
           "method": {
             "type": ["string", "null"],
-            "enum": ["spray", "spread", "other"]
+            "enum": [
+              "spray",
+              "spread",
+              "other",
+              "drag_hose",
+              "trailing_shoe",
+              "splash_plate",
+              "injection"
+            ]
           },
           "amountPerUnit": { "type": "number" },
           "numberOfUnits": { "type": "number" },
@@ -31358,7 +31417,15 @@
                     },
                     "method": {
                       "type": ["string", "null"],
-                      "enum": ["spray", "spread", "other"]
+                      "enum": [
+                        "spray",
+                        "spread",
+                        "other",
+                        "drag_hose",
+                        "trailing_shoe",
+                        "splash_plate",
+                        "injection"
+                      ]
                     },
                     "amountPerUnit": { "type": "number" },
                     "fertilizer": {
@@ -31434,7 +31501,15 @@
               },
               "method": {
                 "type": ["string", "null"],
-                "enum": ["spray", "spread", "other"]
+                "enum": [
+                  "spray",
+                  "spread",
+                  "other",
+                  "drag_hose",
+                  "trailing_shoe",
+                  "splash_plate",
+                  "injection"
+                ]
               },
               "amountPerUnit": { "type": "number" },
               "fertilizer": {
@@ -31494,7 +31569,18 @@
               "other"
             ]
           },
-          "method": { "type": "string", "enum": ["spray", "spread", "other"] },
+          "method": {
+            "type": "string",
+            "enum": [
+              "spray",
+              "spread",
+              "other",
+              "drag_hose",
+              "trailing_shoe",
+              "splash_plate",
+              "injection"
+            ]
+          },
           "amountPerUnit": { "type": "number" }
         },
         "required": ["name", "fertilizerId", "unit", "amountPerUnit"]
@@ -31521,7 +31607,15 @@
               },
               "method": {
                 "type": ["string", "null"],
-                "enum": ["spray", "spread", "other"]
+                "enum": [
+                  "spray",
+                  "spread",
+                  "other",
+                  "drag_hose",
+                  "trailing_shoe",
+                  "splash_plate",
+                  "injection"
+                ]
               },
               "amountPerUnit": { "type": "number" },
               "fertilizer": {
@@ -31588,7 +31682,15 @@
               },
               "method": {
                 "type": ["string", "null"],
-                "enum": ["spray", "spread", "other"]
+                "enum": [
+                  "spray",
+                  "spread",
+                  "other",
+                  "drag_hose",
+                  "trailing_shoe",
+                  "splash_plate",
+                  "injection"
+                ]
               },
               "amountPerUnit": { "type": "number" },
               "fertilizer": {
@@ -31650,7 +31752,15 @@
           },
           "method": {
             "type": ["string", "null"],
-            "enum": ["spray", "spread", "other"]
+            "enum": [
+              "spray",
+              "spread",
+              "other",
+              "drag_hose",
+              "trailing_shoe",
+              "splash_plate",
+              "injection"
+            ]
           },
           "amountPerUnit": { "type": "number" }
         },

@@ -804,6 +804,10 @@
     "methods": {
       "spread": "Épandage",
       "spray": "Pulvérisation",
+      "drag_hose": "Pendillards (tuyaux souples)",
+      "trailing_shoe": "Tuyaux semi-rigides à socs",
+      "splash_plate": "Déflecteur",
+      "injection": "Enfouissement en sillons",
       "other": "Autre"
     },
     "edit_application": "Modifier la fertilisation"

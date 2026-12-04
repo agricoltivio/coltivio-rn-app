@@ -804,6 +804,10 @@
     "methods": {
       "spread": "Spread",
       "spray": "Spray",
+      "drag_hose": "Trailing hose",
+      "trailing_shoe": "Trailing shoe",
+      "splash_plate": "Broadcast spreader (splash plate)",
+      "injection": "Slot injection",
       "other": "Other"
     },
     "edit_application": "Edit fertilizer application"

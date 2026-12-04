@@ -804,6 +804,10 @@
     "methods": {
       "spread": "Spargimento",
       "spray": "Spruzzatura",
+      "drag_hose": "Tubi flessibili a strascico",
+      "trailing_shoe": "Tubi semirigidi con assolcatori",
+      "splash_plate": "Deflettore",
+      "injection": "Interramento in solchi",
       "other": "Altro"
     },
     "edit_application": "Modifica concimazione"

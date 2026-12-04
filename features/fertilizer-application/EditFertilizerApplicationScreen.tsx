@@ -14,6 +14,7 @@ import { RHTextAreaInput } from "@/components/inputs/RHTextAreaInput";
 import { RHSelect } from "@/components/select/RHSelect";
 import { ScrollView } from "@/components/views/ScrollView";
 import { useFertilizersQuery } from "@/features/fertilizers/fertilizers.hooks";
+import { Fertilizer } from "@/api/fertilizers.api";
 import { H2 } from "@/theme/Typography";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -23,7 +24,7 @@ import {
   useFertilizerApplicationQuery,
   useUpdateFertilizerApplicationMutation,
 } from "./fertilizerApplications.hooks";
-import { fertilizerApplicationMethods } from "./fertilizerApplications.utils";
+import { fertilizerApplicationMethodsFor } from "./fertilizerApplications.utils";
 import { EditFertilizerApplicationScreenProps } from "./navigation/fertilizer-application-routes";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 
@@ -37,7 +38,12 @@ type FormValues = {
   additionalNotes?: string;
 };
 
-type FertilizerOption = { label: string; value: string; unit: string };
+type FertilizerOption = {
+  label: string;
+  value: string;
+  unit: string;
+  type: Fertilizer["type"];
+};
 
 export function EditFertilizerApplicationScreen({
   route,
@@ -60,6 +66,7 @@ export function EditFertilizerApplicationScreen({
           label: fertilizer.name,
           value: fertilizer.id,
           unit: fertilizer.unit ?? "kg",
+          type: fertilizer.type,
         })) ?? []
       }
       onSaved={() => navigation.goBack()}
@@ -102,6 +109,7 @@ function EditFertilizerApplicationForm({
 
   const unit = watch("unit");
   const fertilizerId = watch("fertilizerId");
+  const selectedMethod = watch("method");
 
   const unitOptions: { label: string; value: FertilizerApplicationUnit }[] = [
     { label: t("units.long.load"), value: "load" },
@@ -115,7 +123,10 @@ function EditFertilizerApplicationForm({
   ];
 
   const methodOptions: { label: string; value: string }[] =
-    fertilizerApplicationMethods.map((method) => ({
+    fertilizerApplicationMethodsFor(
+      fertilizerOptions.find((option) => option.value === fertilizerId)?.type,
+      [fertilizerApplication.method, selectedMethod],
+    ).map((method) => ({
       label: t(`fertilizer_application.methods.${method}`) as string,
       value: method,
     }));
