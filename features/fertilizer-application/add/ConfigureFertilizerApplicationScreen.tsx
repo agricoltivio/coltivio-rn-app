@@ -129,9 +129,10 @@ export function ConfigureFertilizerApplicationScreen({
   ];
 
   const methodOptions: { label: string; value: string }[] =
-    fertilizerApplicationMethodsFor(selectedFertilizer?.type, [
+    fertilizerApplicationMethodsFor(
+      selectedFertilizer?.type,
       selectedMethod,
-    ]).map((method) => ({
+    ).map((method) => ({
       label: t(`fertilizer_application.methods.${method}`) as string,
       value: method,
     }));

@@ -5,7 +5,7 @@ import {
 import { Fertilizer } from "@/api/fertilizers.api";
 
 const slurryApplicationMethods: FertilizerApplicationMethod[] = [
-  "drag_hose",
+  "trailing_hose",
   "trailing_shoe",
   "injection",
   "splash_plate",
@@ -18,17 +18,27 @@ export const fertilizerApplicationMethods: FertilizerApplicationMethod[] = [
   "other",
 ];
 
-// Slurry techniques make no sense for mineral fertilizers. Saved or selected
-// methods stay selectable so editing never silently drops them.
+// Slurry techniques make no sense for mineral fertilizers. The current method
+// stays selectable so a saved value is never silently dropped on load.
 export function fertilizerApplicationMethodsFor(
   fertilizerType: Fertilizer["type"] | undefined,
-  keepMethods: (FertilizerApplicationMethod | null | undefined)[] = [],
+  currentMethod?: FertilizerApplicationMethod | null,
 ): FertilizerApplicationMethod[] {
   if (fertilizerType !== "mineral") return fertilizerApplicationMethods;
   return fertilizerApplicationMethods.filter(
     (method) =>
-      !slurryApplicationMethods.includes(method) ||
-      keepMethods.includes(method),
+      !slurryApplicationMethods.includes(method) || method === currentMethod,
+  );
+}
+
+// Checked when the user picks another fertilizer, so a slurry method is
+// cleared instead of kept on a mineral fertilizer.
+export function methodFitsFertilizer(
+  fertilizerType: Fertilizer["type"] | undefined,
+  method: FertilizerApplicationMethod,
+): boolean {
+  return !(
+    fertilizerType === "mineral" && slurryApplicationMethods.includes(method)
   );
 }
 

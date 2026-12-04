@@ -16,6 +16,7 @@ import { ScrollView } from "@/components/views/ScrollView";
 import { useFertilizersQuery } from "@/features/fertilizers/fertilizers.hooks";
 import { Fertilizer } from "@/api/fertilizers.api";
 import { H2 } from "@/theme/Typography";
+import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
@@ -24,7 +25,10 @@ import {
   useFertilizerApplicationQuery,
   useUpdateFertilizerApplicationMutation,
 } from "./fertilizerApplications.hooks";
-import { fertilizerApplicationMethodsFor } from "./fertilizerApplications.utils";
+import {
+  fertilizerApplicationMethodsFor,
+  methodFitsFertilizer,
+} from "./fertilizerApplications.utils";
 import { EditFertilizerApplicationScreenProps } from "./navigation/fertilizer-application-routes";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 
@@ -53,6 +57,16 @@ export function EditFertilizerApplicationScreen({
     route.params.fertilizerApplicationId,
   );
   const { fertilizers, isFetched: fertilizersLoaded } = useFertilizersQuery();
+  const fertilizerOptions = useMemo(
+    () =>
+      fertilizers?.map((fertilizer) => ({
+        label: fertilizer.name,
+        value: fertilizer.id,
+        unit: fertilizer.unit ?? "kg",
+        type: fertilizer.type,
+      })) ?? [],
+    [fertilizers],
+  );
 
   if (!fertilizerApplication || !fertilizersLoaded) {
     return null;
@@ -61,14 +75,7 @@ export function EditFertilizerApplicationScreen({
   return (
     <EditFertilizerApplicationForm
       fertilizerApplication={fertilizerApplication}
-      fertilizerOptions={
-        fertilizers?.map((fertilizer) => ({
-          label: fertilizer.name,
-          value: fertilizer.id,
-          unit: fertilizer.unit ?? "kg",
-          type: fertilizer.type,
-        })) ?? []
-      }
+      fertilizerOptions={fertilizerOptions}
       onSaved={() => navigation.goBack()}
     />
   );
@@ -92,6 +99,7 @@ function EditFertilizerApplicationForm({
     control,
     handleSubmit,
     watch,
+    setValue,
     formState: { isDirty, errors },
   } = useForm<FormValues>({
     defaultValues: {
@@ -111,6 +119,19 @@ function EditFertilizerApplicationForm({
   const fertilizerId = watch("fertilizerId");
   const selectedMethod = watch("method");
 
+  // Only a user change of the fertilizer clears the method, never loading.
+  useEffect(() => {
+    const subscription = watch((values, { name, type }) => {
+      if (name !== "fertilizerId" || type !== "change") return;
+      const fertilizerType = fertilizerOptions.find(
+        (option) => option.value === values.fertilizerId,
+      )?.type;
+      if (values.method && !methodFitsFertilizer(fertilizerType, values.method))
+        setValue("method", null);
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setValue, fertilizerOptions]);
+
   const unitOptions: { label: string; value: FertilizerApplicationUnit }[] = [
     { label: t("units.long.load"), value: "load" },
     { label: t("fertilizer_application.units.bag"), value: "bag" },
@@ -125,7 +146,7 @@ function EditFertilizerApplicationForm({
   const methodOptions: { label: string; value: string }[] =
     fertilizerApplicationMethodsFor(
       fertilizerOptions.find((option) => option.value === fertilizerId)?.type,
-      [fertilizerApplication.method, selectedMethod],
+      selectedMethod,
     ).map((method) => ({
       label: t(`fertilizer_application.methods.${method}`) as string,
       value: method,
