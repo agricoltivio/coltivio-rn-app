@@ -1256,8 +1256,10 @@
       "action_set_registered": "Mark as registered",
       "action_set_usage": "Set usage",
       "action_delete": "Delete",
-      "update_n_animals": "Update {{count}} animals",
-      "delete_n_animals": "Delete {{count}} animals",
+      "update_n_animals": "Update {{count}} animal",
+      "update_n_animals_plural": "Update {{count}} animals",
+      "delete_n_animals": "Delete {{count}} animal",
+      "delete_n_animals_plural": "Delete {{count}} animals",
       "select_action": "Select action"
     },
     "notes": "Notes",

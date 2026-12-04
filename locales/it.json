@@ -1256,8 +1256,10 @@
       "action_set_registered": "Segna come registrato",
       "action_set_usage": "Imposta l'utilizzo",
       "action_delete": "Elimina",
-      "update_n_animals": "Aggiorna {{count}} animali",
-      "delete_n_animals": "Elimina {{count}} animali",
+      "update_n_animals": "Aggiorna {{count}} animale",
+      "update_n_animals_plural": "Aggiorna {{count}} animali",
+      "delete_n_animals": "Elimina {{count}} animale",
+      "delete_n_animals_plural": "Elimina {{count}} animali",
       "select_action": "Seleziona l'azione"
     },
     "notes": "Note",

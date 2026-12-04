@@ -1256,8 +1256,10 @@
       "action_set_registered": "Marquer comme déclaré",
       "action_set_usage": "Définir l'utilisation",
       "action_delete": "Supprimer",
-      "update_n_animals": "{{count}} animaux mis à jour",
-      "delete_n_animals": "{{count}} animaux supprimés",
+      "update_n_animals": "{{count}} animal mis à jour",
+      "update_n_animals_plural": "{{count}} animaux mis à jour",
+      "delete_n_animals": "{{count}} animal supprimé",
+      "delete_n_animals_plural": "{{count}} animaux supprimés",
       "select_action": "Sélectionner l'action"
     },
     "notes": "Notes",
