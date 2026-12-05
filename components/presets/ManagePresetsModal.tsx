@@ -103,15 +103,18 @@ export const ManagePresetsModal = forwardRef<
         }}
         onPress={handleClose}
       >
-        <KeyboardAvoidingView behavior="padding">
+        {/* Size limits belong here: a percentage maxHeight on the card would
+            resolve against this auto-sized view, i.e. the card itself. */}
+        <KeyboardAvoidingView
+          behavior="padding"
+          style={{ width: "100%", maxWidth: 400, maxHeight: "80%" }}
+        >
           <Pressable
             style={{
               backgroundColor: theme.colors.white,
               borderRadius: 16,
               padding: theme.spacing.l,
-              width: "100%",
-              maxWidth: 400,
-              maxHeight: "80%",
+              flexShrink: 1,
             }}
             onPress={(e) => e.stopPropagation()}
           >
@@ -122,6 +125,7 @@ export const ManagePresetsModal = forwardRef<
             <ScrollView
               style={{ flexGrow: 0 }}
               showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
             >
               {presets.length === 0 ? (
                 <Body

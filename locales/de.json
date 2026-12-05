@@ -1217,8 +1217,10 @@
       "action_set_registered": "Als gemeldet markieren",
       "action_set_usage": "Nutzung setzen",
       "action_delete": "Löschen",
-      "update_n_animals": "{{count}} Tiere aktualisieren",
-      "delete_n_animals": "{{count}} Tiere löschen",
+      "update_n_animals": "{{count}} Tier aktualisieren",
+      "update_n_animals_plural": "{{count}} Tiere aktualisieren",
+      "delete_n_animals": "{{count}} Tier löschen",
+      "delete_n_animals_plural": "{{count}} Tiere löschen",
       "select_action": "Aktion auswählen"
     },
     "select_type_for_tree": "Tierart auswählen",
