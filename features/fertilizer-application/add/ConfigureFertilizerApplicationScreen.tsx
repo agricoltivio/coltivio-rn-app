@@ -28,7 +28,7 @@ import {
   useFertilizerApplicationPresetsQuery,
   useUpdateFertilizerApplicationPresetMutation,
 } from "../fertilizerApplicationPresets.hooks";
-import { fertilizerApplicationMethods } from "../fertilizerApplications.utils";
+import { fertilizerApplicationMethodsFor } from "../fertilizerApplications.utils";
 import { ConfigureFertilizerApplicationScreenProps } from "../navigation/fertilizer-application-routes";
 import { useCreateFertilizerApplicationStore } from "./fertilizerApplication.store";
 
@@ -97,6 +97,7 @@ export function ConfigureFertilizerApplicationScreen({
 
   const presetId = watch("presetId");
   const unit = watch("unit");
+  const selectedMethod = watch("method");
 
   // When preset is selected, populate fields; when cleared, reset them
   useEffect(() => {
@@ -128,7 +129,10 @@ export function ConfigureFertilizerApplicationScreen({
   ];
 
   const methodOptions: { label: string; value: string }[] =
-    fertilizerApplicationMethods.map((method) => ({
+    fertilizerApplicationMethodsFor(
+      selectedFertilizer?.type,
+      selectedMethod,
+    ).map((method) => ({
       label: t(`fertilizer_application.methods.${method}`) as string,
       value: method,
     }));
