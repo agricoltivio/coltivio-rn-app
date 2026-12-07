@@ -42,6 +42,7 @@ export function AddPlotSummaryScreen({
   const {
     control,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<AddPlotFormValues>({
     defaultValues: {
@@ -122,9 +123,11 @@ export function AddPlotSummaryScreen({
               optional
             />
             {/* the API gives the new plot a current-year crop rotation with the crop for this code */}
-            <Caption1 style={{ color: theme.colors.gray2 }}>
-              {t("plots.usage_creates_rotation")}
-            </Caption1>
+            {watch("usage") && (
+              <Caption1 style={{ color: theme.colors.gray2 }}>
+                {t("plots.usage_creates_rotation")}
+              </Caption1>
+            )}
           </View>
           <RHDatePicker
             name="cuttingDate"

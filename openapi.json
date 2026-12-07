@@ -22130,7 +22130,11 @@
         "properties": {
           "name": { "type": "string" },
           "localId": { "type": "string" },
-          "usage": { "type": "number" },
+          "usage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "additionalUsages": { "type": "string" },
           "cuttingDate": {
             "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -22349,7 +22353,11 @@
               "properties": {
                 "name": { "type": "string" },
                 "localId": { "type": "string" },
-                "usage": { "type": "number" },
+                "usage": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
                 "additionalUsages": { "type": "string" },
                 "cuttingDate": {
                   "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -24737,7 +24745,11 @@
                   "name": { "type": "string" },
                   "localId": { "type": "string" },
                   "primaryPlotId": { "type": "string" },
-                  "usage": { "type": "number" },
+                  "usage": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
                   "additionalUsages": { "type": "string" },
                   "cuttingDate": {
                     "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -24767,7 +24779,11 @@
                   "name": { "type": "string" },
                   "localId": { "type": "string" },
                   "primaryPlotId": { "type": "string" },
-                  "usage": { "type": "number" },
+                  "usage": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
                   "additionalUsages": { "type": "string" },
                   "cuttingDate": {
                     "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -24933,7 +24949,11 @@
             "enum": ["grass", "grain", "vegetable", "fruit", "other"]
           },
           "variety": { "type": "string" },
-          "usage": { "type": "number" },
+          "usage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "waitingTimeInYears": { "type": "number" },
           "familyId": { "type": "string" },
           "additionalNotes": { "type": "string" }
@@ -25071,7 +25091,11 @@
             "enum": ["grass", "grain", "vegetable", "fruit", "other"]
           },
           "variety": { "type": "string" },
-          "usage": { "type": ["number", "null"] },
+          "usage": {
+            "type": ["integer", "null"],
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "waitingTimeInYears": { "type": ["number", "null"] },
           "familyId": { "type": ["string", "null"] },
           "additionalNotes": { "type": "string" }
@@ -27741,7 +27765,11 @@
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
           },
-          "usage": { "type": "number" },
+          "usage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "recurrence": {
             "type": "object",
             "properties": {
@@ -27925,7 +27953,11 @@
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
                       },
-                      "usage": { "type": "number" },
+                      "usage": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
                       "recurrence": {
                         "type": "object",
                         "properties": {
@@ -28113,7 +28145,11 @@
                     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                   }
                 },
-                "usage": { "type": "number" },
+                "usage": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
                 "recurrence": {
                   "type": "object",
                   "properties": {
@@ -28296,7 +28332,11 @@
                     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                   }
                 },
-                "usage": { "type": "number" },
+                "usage": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
                 "recurrence": {
                   "type": "object",
                   "properties": {
@@ -28728,7 +28768,11 @@
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
           },
-          "usage": { "type": ["number", "null"] },
+          "usage": {
+            "type": ["integer", "null"],
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "recurrence": {
             "type": ["object", "null"],
             "properties": {
@@ -29052,7 +29096,11 @@
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
                       },
-                      "usage": { "type": "number" }
+                      "usage": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
                     },
                     "required": ["cropId", "fromDate", "toDate"]
                   }
@@ -29475,7 +29523,11 @@
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
                       },
-                      "usage": { "type": "number" }
+                      "usage": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      }
                     },
                     "required": ["cropId", "fromDate", "toDate"]
                   }

@@ -57,6 +57,13 @@ export function useUpdateCropMutation(
       queryClient.invalidateQueries({
         queryKey: queryKeys.crops._def,
       });
+      // plot.usage falls back to the crop's default usage code, rotations embed the crop
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.plots._def,
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.cropRotations._def,
+      });
       onSuccess && onSuccess(crop);
     },
     onError,

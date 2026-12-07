@@ -852,7 +852,7 @@
     "family": "Familie",
     "waiting_time_in_years": "Wartezeit (Jahre)",
     "usage": "Nutzungscode (Standard)",
-    "usage_hint": "Gilt für Parzellen mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
+    "usage_hint": "Gilt für Schläge mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
   },
   "crop_families": {
     "crop_families": "Pflanzenfamilien",

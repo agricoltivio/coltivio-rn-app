@@ -852,7 +852,7 @@
     "family": "Famiglia",
     "waiting_time_in_years": "Tempo di attesa (anni)",
     "usage": "Codice di utilizzo (predefinito)",
-    "usage_hint": "Vale per le particelle con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
+    "usage_hint": "Vale per i campi con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
   },
   "crop_families": {
     "crop_families": "Famiglie di colture",
