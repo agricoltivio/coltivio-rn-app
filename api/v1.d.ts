@@ -4333,7 +4333,13 @@ export interface components {
           byType: {
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             count: number;
           }[];
           bySex: {
@@ -4441,7 +4447,13 @@ export interface components {
           byType: {
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             count: number;
           }[];
         };
@@ -4714,7 +4726,10 @@ export interface components {
     };
     /** @enum {string} */
     PutV1FarmMembersByIdUserIdPermissionsByFeatureFeatureParameterFeature:
-      "animals" | "field_calendar" | "commerce" | "tasks";
+      | "animals"
+      | "field_calendar"
+      | "commerce"
+      | "tasks";
     PutV1FarmMembersByIdUserIdPermissionsByFeatureFeaturePositiveResponse: {
       data: Record<string, never>;
     };
@@ -5523,7 +5538,11 @@ export interface components {
             | null;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           amountPerUnit: number;
           numberOfUnits: number;
           additionalNotes: string | null;
@@ -5578,7 +5597,11 @@ export interface components {
           date: string;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           /** @enum {string|null} */
           method:
             | "spray"
@@ -5642,7 +5665,12 @@ export interface components {
           additionalNotes: string | null;
           /** @enum {string|null} */
           conservationMethod:
-            "dried" | "silage" | "haylage" | "other" | "none" | null;
+            | "dried"
+            | "silage"
+            | "haylage"
+            | "other"
+            | "none"
+            | null;
           /** @enum {string} */
           unit:
             | "load"
@@ -6498,7 +6526,12 @@ export interface components {
       size: number;
       /** @enum {string|null} */
       method?:
-        "spraying" | "misting" | "broadcasting" | "injecting" | "other" | null;
+        | "spraying"
+        | "misting"
+        | "broadcasting"
+        | "injecting"
+        | "other"
+        | null;
       amountPerUnit: number;
       numberOfUnits: number;
       /** @enum {string} */
@@ -6539,7 +6572,11 @@ export interface components {
             | null;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           amountPerUnit: number;
           numberOfUnits: number;
           additionalNotes: string | null;
@@ -6594,7 +6631,11 @@ export interface components {
             | null;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           amountPerUnit: number;
           numberOfUnits: number;
           additionalNotes: string | null;
@@ -6754,7 +6795,12 @@ export interface components {
       productId?: string;
       /** @enum {string|null} */
       method?:
-        "spraying" | "misting" | "broadcasting" | "injecting" | "other" | null;
+        | "spraying"
+        | "misting"
+        | "broadcasting"
+        | "injecting"
+        | "other"
+        | null;
       amountPerUnit?: number;
       numberOfUnits?: number;
       /** @enum {string} */
@@ -6798,7 +6844,11 @@ export interface components {
             | null;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           customUnit: string | null;
           amountPerUnit: number;
         }[];
@@ -6828,7 +6878,12 @@ export interface components {
       name: string;
       /** @enum {string|null} */
       method?:
-        "spraying" | "misting" | "broadcasting" | "injecting" | "other" | null;
+        | "spraying"
+        | "misting"
+        | "broadcasting"
+        | "injecting"
+        | "other"
+        | null;
       /** @enum {string} */
       unit: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
       customUnit?: string;
@@ -6876,7 +6931,12 @@ export interface components {
       name?: string;
       /** @enum {string|null} */
       method?:
-        "spraying" | "misting" | "broadcasting" | "injecting" | "other" | null;
+        | "spraying"
+        | "misting"
+        | "broadcasting"
+        | "injecting"
+        | "other"
+        | null;
       /** @enum {string} */
       unit?: "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
       customUnit?: string | null;
@@ -8207,7 +8267,12 @@ export interface components {
           additionalNotes: string | null;
           /** @enum {string|null} */
           conservationMethod:
-            "dried" | "silage" | "haylage" | "other" | "none" | null;
+            | "dried"
+            | "silage"
+            | "haylage"
+            | "other"
+            | "none"
+            | null;
           /** @enum {string} */
           unit:
             | "load"
@@ -8266,7 +8331,12 @@ export interface components {
           additionalNotes: string | null;
           /** @enum {string|null} */
           conservationMethod:
-            "dried" | "silage" | "haylage" | "other" | "none" | null;
+            | "dried"
+            | "silage"
+            | "haylage"
+            | "other"
+            | "none"
+            | null;
           /** @enum {string} */
           unit:
             | "load"
@@ -8321,7 +8391,12 @@ export interface components {
       cropId: string;
       /** @enum {string|null} */
       conservationMethod?:
-        "dried" | "silage" | "haylage" | "other" | "none" | null;
+        | "dried"
+        | "silage"
+        | "haylage"
+        | "other"
+        | "none"
+        | null;
       kilosPerUnit: number;
       harvestCount?: number;
       additionalNotes?: string;
@@ -8356,7 +8431,12 @@ export interface components {
         additionalNotes: string | null;
         /** @enum {string|null} */
         conservationMethod:
-          "dried" | "silage" | "haylage" | "other" | "none" | null;
+          | "dried"
+          | "silage"
+          | "haylage"
+          | "other"
+          | "none"
+          | null;
         /** @enum {string} */
         unit:
           | "load"
@@ -8415,7 +8495,12 @@ export interface components {
         additionalNotes: string | null;
         /** @enum {string|null} */
         conservationMethod:
-          "dried" | "silage" | "haylage" | "other" | "none" | null;
+          | "dried"
+          | "silage"
+          | "haylage"
+          | "other"
+          | "none"
+          | null;
         /** @enum {string} */
         unit:
           | "load"
@@ -8468,7 +8553,12 @@ export interface components {
       cropId?: string;
       /** @enum {string|null} */
       conservationMethod?:
-        "dried" | "silage" | "haylage" | "other" | "none" | null;
+        | "dried"
+        | "silage"
+        | "haylage"
+        | "other"
+        | "none"
+        | null;
       /** @enum {string} */
       unit?:
         | "load"
@@ -8523,7 +8613,12 @@ export interface components {
           kilosPerUnit: number;
           /** @enum {string|null} */
           conservationMethod:
-            "dried" | "silage" | "haylage" | "other" | "none" | null;
+            | "dried"
+            | "silage"
+            | "haylage"
+            | "other"
+            | "none"
+            | null;
         }[];
         count: number;
       };
@@ -8544,7 +8639,12 @@ export interface components {
         kilosPerUnit: number;
         /** @enum {string|null} */
         conservationMethod:
-          "dried" | "silage" | "haylage" | "other" | "none" | null;
+          | "dried"
+          | "silage"
+          | "haylage"
+          | "other"
+          | "none"
+          | null;
       };
     };
     PostV1HarvestsPresetsRequestBody: {
@@ -8560,7 +8660,12 @@ export interface components {
       kilosPerUnit: number;
       /** @enum {string|null} */
       conservationMethod?:
-        "dried" | "silage" | "haylage" | "other" | "none" | null;
+        | "dried"
+        | "silage"
+        | "haylage"
+        | "other"
+        | "none"
+        | null;
     };
     GetV1HarvestsPresetsByIdPresetIdPositiveResponse: {
       data: {
@@ -8578,7 +8683,12 @@ export interface components {
         kilosPerUnit: number;
         /** @enum {string|null} */
         conservationMethod:
-          "dried" | "silage" | "haylage" | "other" | "none" | null;
+          | "dried"
+          | "silage"
+          | "haylage"
+          | "other"
+          | "none"
+          | null;
       };
     };
     PatchV1HarvestsPresetsByIdPresetIdPositiveResponse: {
@@ -8597,7 +8707,12 @@ export interface components {
         kilosPerUnit: number;
         /** @enum {string|null} */
         conservationMethod:
-          "dried" | "silage" | "haylage" | "other" | "none" | null;
+          | "dried"
+          | "silage"
+          | "haylage"
+          | "other"
+          | "none"
+          | null;
       };
     };
     PatchV1HarvestsPresetsByIdPresetIdRequestBody: {
@@ -8613,7 +8728,12 @@ export interface components {
       kilosPerUnit?: number;
       /** @enum {string|null} */
       conservationMethod?:
-        "dried" | "silage" | "haylage" | "other" | "none" | null;
+        | "dried"
+        | "silage"
+        | "haylage"
+        | "other"
+        | "none"
+        | null;
     };
     DeleteV1HarvestsPresetsByIdPresetIdPositiveResponse: {
       data: Record<string, never>;
@@ -8637,7 +8757,11 @@ export interface components {
           date: string;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           /** @enum {string|null} */
           method:
             | "spray"
@@ -8696,7 +8820,11 @@ export interface components {
           date: string;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           /** @enum {string|null} */
           method:
             | "spray"
@@ -8933,7 +9061,11 @@ export interface components {
           fertilizerId: string;
           /** @enum {string} */
           unit:
-            "load" | "bag" | "total_amount" | "amount_per_hectare" | "other";
+            | "load"
+            | "bag"
+            | "total_amount"
+            | "amount_per_hectare"
+            | "other";
           /** @enum {string|null} */
           method:
             | "spray"
@@ -10140,7 +10272,13 @@ export interface components {
        */
       toDate: string;
       animalTypes?: (
-        "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer"
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
       )[];
     };
     PostV1ReportsOutdoorjournalDownloadPositiveResponse: {
@@ -10204,7 +10342,13 @@ export interface components {
       generateTreatments: boolean;
       generateOutdoorJournal: boolean;
       treatmentAnimalTypes?: (
-        "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer"
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
       )[];
     };
     /** Format: array (preprocessed) */
@@ -10402,7 +10546,13 @@ export interface components {
     };
     /** @enum {string} */
     GetV1AnimalsFamilyTreeParameterType:
-      "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+      | "goat"
+      | "sheep"
+      | "cow"
+      | "horse"
+      | "donkey"
+      | "pig"
+      | "deer";
     GetV1AnimalsFamilyTreePositiveResponse: {
       data: {
         nodes: {
@@ -11464,7 +11614,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             earTagNumber: string | null;
           };
           sire: {
@@ -11479,7 +11635,13 @@ export interface components {
         result: {
           /** @enum {string} */
           animalType:
-            "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer";
           gestationDays: number;
           isDefault: boolean;
         }[];
@@ -11490,7 +11652,13 @@ export interface components {
         result: {
           /** @enum {string} */
           animalType:
-            "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer";
           gestationDays: number;
           isDefault: boolean;
         }[];
@@ -11500,7 +11668,13 @@ export interface components {
       settings: {
         /** @enum {string} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer";
         gestationDays: number | null;
       }[];
     };
@@ -11721,7 +11895,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -11782,7 +11962,8 @@ export interface components {
               frequency: "weekly" | "monthly" | "yearly";
               interval: number;
               byWeekday:
-                ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[] | null;
+                | ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[]
+                | null;
               byMonthDay: number | null;
               until: string | null;
               count: number | null;
@@ -11942,7 +12123,8 @@ export interface components {
             frequency: "weekly" | "monthly" | "yearly";
             interval: number;
             byWeekday:
-              ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[] | null;
+              | ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[]
+              | null;
             byMonthDay: number | null;
             until: string | null;
             count: number | null;
@@ -12049,7 +12231,8 @@ export interface components {
             frequency: "weekly" | "monthly" | "yearly";
             interval: number;
             byWeekday:
-              ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[] | null;
+              | ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[]
+              | null;
             byMonthDay: number | null;
             until: string | null;
             count: number | null;
@@ -12373,7 +12556,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -12469,7 +12658,13 @@ export interface components {
             drugId: string;
             /** @enum {string} */
             animalType:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             doseUnit:
               | "tablet"
@@ -12506,7 +12701,13 @@ export interface components {
           drugId: string;
           /** @enum {string} */
           animalType:
-            "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -12537,7 +12738,13 @@ export interface components {
       drugTreatment: {
         /** @enum {string} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer";
         doseValue: number;
         /** @enum {string} */
         doseUnit:
@@ -12571,7 +12778,13 @@ export interface components {
           drugId: string;
           /** @enum {string} */
           animalType:
-            "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -12606,7 +12819,13 @@ export interface components {
           drugId: string;
           /** @enum {string} */
           animalType:
-            "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -12635,7 +12854,13 @@ export interface components {
       drugTreatment?: {
         /** @enum {string} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer";
         doseValue: number;
         /** @enum {string} */
         doseUnit:
@@ -12912,7 +13137,14 @@ export interface components {
         updatedAt: string;
         /** @enum {string|null} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer" | null;
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | null;
         treatment: {
           id: string;
           name: string;
@@ -13172,7 +13404,14 @@ export interface components {
         updatedAt: string;
         /** @enum {string|null} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer" | null;
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | null;
         treatment: {
           id: string;
           name: string;
@@ -13382,7 +13621,14 @@ export interface components {
         updatedAt: string;
         /** @enum {string|null} */
         animalType:
-          "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer" | null;
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | null;
         treatment: {
           id: string;
           name: string;
@@ -13676,7 +13922,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -13721,7 +13973,13 @@ export interface components {
               drugId: string;
               /** @enum {string} */
               animalType:
-                "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+                | "goat"
+                | "sheep"
+                | "cow"
+                | "horse"
+                | "donkey"
+                | "pig"
+                | "deer";
               /** @enum {string|null} */
               doseUnit:
                 | "tablet"
@@ -13976,7 +14234,13 @@ export interface components {
             drugId: string;
             /** @enum {string} */
             animalType:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string|null} */
             doseUnit:
               | "tablet"
@@ -14223,7 +14487,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -14337,7 +14607,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -15238,7 +15514,13 @@ export interface components {
             name: string;
             /** @enum {string} */
             type:
-              "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+              | "goat"
+              | "sheep"
+              | "cow"
+              | "horse"
+              | "donkey"
+              | "pig"
+              | "deer";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -15563,7 +15845,11 @@ export interface components {
           id: string;
           /** @enum {string} */
           status:
-            "draft" | "submitted" | "under_review" | "published" | "rejected";
+            | "draft"
+            | "submitted"
+            | "under_review"
+            | "published"
+            | "rejected";
           /** @enum {string} */
           visibility: "private" | "public";
           createdBy: string | null;
@@ -15648,7 +15934,11 @@ export interface components {
         id: string;
         /** @enum {string} */
         status:
-          "draft" | "submitted" | "under_review" | "published" | "rejected";
+          | "draft"
+          | "submitted"
+          | "under_review"
+          | "published"
+          | "rejected";
         /** @enum {string} */
         visibility: "private" | "public";
         createdBy: string | null;
@@ -15744,7 +16034,11 @@ export interface components {
           id: string;
           /** @enum {string} */
           status:
-            "draft" | "submitted" | "under_review" | "published" | "rejected";
+            | "draft"
+            | "submitted"
+            | "under_review"
+            | "published"
+            | "rejected";
           /** @enum {string} */
           visibility: "private" | "public";
           createdBy: string | null;
@@ -15956,7 +16250,11 @@ export interface components {
         id: string;
         /** @enum {string} */
         status:
-          "draft" | "submitted" | "under_review" | "published" | "rejected";
+          | "draft"
+          | "submitted"
+          | "under_review"
+          | "published"
+          | "rejected";
         /** @enum {string} */
         visibility: "private" | "public";
         createdBy: string | null;
@@ -16039,7 +16337,11 @@ export interface components {
         id: string;
         /** @enum {string} */
         status:
-          "draft" | "submitted" | "under_review" | "published" | "rejected";
+          | "draft"
+          | "submitted"
+          | "under_review"
+          | "published"
+          | "rejected";
         /** @enum {string} */
         visibility: "private" | "public";
         createdBy: string | null;
@@ -16292,7 +16594,11 @@ export interface components {
             id: string;
             /** @enum {string} */
             status:
-              "draft" | "submitted" | "under_review" | "published" | "rejected";
+              | "draft"
+              | "submitted"
+              | "under_review"
+              | "published"
+              | "rejected";
             /** @enum {string} */
             visibility: "private" | "public";
             createdBy: string | null;
@@ -16403,7 +16709,11 @@ export interface components {
           id: string;
           /** @enum {string} */
           status:
-            "draft" | "submitted" | "under_review" | "published" | "rejected";
+            | "draft"
+            | "submitted"
+            | "under_review"
+            | "published"
+            | "rejected";
           /** @enum {string} */
           visibility: "private" | "public";
           createdBy: string | null;
@@ -16575,7 +16885,8 @@ export interface components {
             frequency: "weekly" | "monthly" | "yearly";
             interval: number;
             byWeekday:
-              ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[] | null;
+              | ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[]
+              | null;
             byMonthDay: number | null;
             until: string | unknown;
             count: number | null;
@@ -16895,7 +17206,8 @@ export interface components {
             frequency: "weekly" | "monthly" | "yearly";
             interval: number;
             byWeekday:
-              ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[] | null;
+              | ("MO" | "TU" | "WE" | "TH" | "FR" | "SA" | "SU")[]
+              | null;
             byMonthDay: number | null;
             until: string | unknown;
             count: number | null;
@@ -17115,7 +17427,10 @@ export interface components {
     };
     /** @enum {string} */
     GetV1ForumThreadsParameterType:
-      "question" | "feature_request" | "bug_report" | "general";
+      | "question"
+      | "feature_request"
+      | "bug_report"
+      | "general";
     /** @enum {string} */
     GetV1ForumThreadsParameterStatus: "open" | "closed";
     /** @default 20 */
