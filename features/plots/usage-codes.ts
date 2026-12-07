@@ -28,3 +28,19 @@ export function getUsageCodeSelectData(
 export function isUsageCode(value: number): value is UsageCode {
   return usageCodes.some((code) => code === value);
 }
+
+// Hint under the usage code override of a crop rotation: empty uses the crop's default usage code
+export function rotationUsageHint(
+  t: TFunction,
+  cropDefaultUsage: number | null | undefined,
+): string {
+  if (cropDefaultUsage == null) {
+    return t("crop_rotations.usage_hint_no_crop_default");
+  }
+  const usageName = isUsageCode(cropDefaultUsage)
+    ? t(`plots.usage_codes.${cropDefaultUsage}`)
+    : String(cropDefaultUsage);
+  return t("crop_rotations.usage_hint_crop_default", {
+    usage: `${usageName} (${cropDefaultUsage})`,
+  });
+}

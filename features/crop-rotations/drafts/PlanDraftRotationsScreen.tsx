@@ -33,6 +33,7 @@ function draftRotationToPlotCropRotation(
     fromDate: rotation.fromDate,
     toDate: rotation.toDate,
     sowingDate: rotation.sowingDate,
+    usage: rotation.usage,
     recurrence: rotation.recurrence
       ? {
           id: rotation.recurrence.id,
@@ -142,6 +143,7 @@ export function PlanDraftRotationsScreen({
           fromDate: r.fromDate,
           toDate: r.toDate,
           sowingDate: r.sowingDate ?? undefined,
+          usage: r.usage ?? undefined,
           recurrenceInterval: r.recurrence?.interval,
           recurrenceUntil: r.recurrence?.until ?? undefined,
         })),
@@ -153,6 +155,10 @@ export function PlanDraftRotationsScreen({
         .filter((r) => !!r.cropId)
         .map((r) => ({
           cropId: r.cropId!,
+          usage: r.usage,
+          sowingDate: r.sowingDate
+            ? toLocalDateString(r.sowingDate)
+            : undefined,
           fromDate: toLocalDateString(r.fromDate),
           toDate: toLocalDateString(r.toDate),
           recurrenceInterval: r.recurrence?.interval,

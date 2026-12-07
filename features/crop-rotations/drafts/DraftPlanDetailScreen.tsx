@@ -91,6 +91,7 @@ export function DraftPlanDetailScreen({
         sowingDate: rotation.sowingDate,
         fromDate: rotation.fromDate,
         toDate: rotation.toDate,
+        usage: rotation.usage,
         crop: rotation.crop,
         plot: {
           id: plotData.plotId,

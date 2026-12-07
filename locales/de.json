@@ -655,7 +655,9 @@
       "self_intersecting": "Die Kanten des Schlags dürfen sich nicht kreuzen.",
       "invalid_geometry": "Der Schlag hat keine Fläche. Zeichne mindestens drei unterschiedliche Punkte.",
       "save_failed": "Der Schlag konnte nicht gespeichert werden."
-    }
+    },
+    "usage_from_crop_rotation": "Abgeleitet von der aktuellen Fruchtfolge.",
+    "usage_creates_rotation": "Legt für dieses Jahr eine Fruchtfolge mit der passenden Kultur an."
   },
   "field_calendar": {
     "field_calendar": "Feldkalender",
@@ -848,7 +850,9 @@
     "no_variety": "Keine Sorte",
     "crop_in_use_warning": "Diese Kultur wird verwendet und kann deshalb nicht gelöscht werden.",
     "family": "Familie",
-    "waiting_time_in_years": "Wartezeit (Jahre)"
+    "waiting_time_in_years": "Wartezeit (Jahre)",
+    "usage": "Nutzungscode (Standard)",
+    "usage_hint": "Gilt für Parzellen mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
   },
   "crop_families": {
     "crop_families": "Pflanzenfamilien",
@@ -930,7 +934,9 @@
       "updated_at": "Zuletzt geändert: {{date}}",
       "edit_plots": "Schläge bearbeiten",
       "select_plots_to_edit": "Schläge auswählen, die in diesem Entwurf enthalten sein sollen"
-    }
+    },
+    "usage_hint_crop_default": "Leer lassen für den Standard der Kultur: {{usage}}",
+    "usage_hint_no_crop_default": "Die Kultur hat keinen Standard-Nutzungscode."
   },
   "reports": {
     "field_calendar": {

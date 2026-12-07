@@ -13,6 +13,10 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
+  // usage code override, undefined = the crop's default
+  usage?: number;
+  // kept so saving (which replaces the rotations) doesn't drop it
+  sowingDate?: Date;
 };
 
 export type PlotRotationPlan = {
@@ -81,6 +85,8 @@ export const usePlanCropRotationsStore = create<PlanCropRotationsStore>(
             cropId: r.cropId,
             fromDate: new Date(r.fromDate),
             toDate: new Date(r.toDate),
+            usage: r.usage ?? undefined,
+            sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
             recurrence: apiRecurrence
               ? {
                   interval: apiRecurrence.interval,

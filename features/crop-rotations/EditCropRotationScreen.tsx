@@ -6,7 +6,11 @@ import { RHSelect } from "@/components/select/RHSelect";
 import { Switch } from "@/components/inputs/Switch";
 import { ScrollView } from "@/components/views/ScrollView";
 import { EditCropRotationScreenProps } from "./navigation/crop-rotations-routes";
-import { H2, H3 } from "@/theme/Typography";
+import { Caption1, H2, H3 } from "@/theme/Typography";
+import {
+  getUsageCodeSelectData,
+  rotationUsageHint,
+} from "@/features/plots/usage-codes";
 import { useForm } from "react-hook-form";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -26,6 +30,8 @@ type FormValues = {
   fromDate: Date;
   toDate?: Date | null;
   sowingDate?: Date | null;
+  // usage code override as select value, undefined = the crop's default
+  usage?: string;
 };
 
 export function EditCropRotationScreen({
@@ -62,6 +68,7 @@ export function EditCropRotationScreen({
           sowingDate: cropRotation.sowingDate
             ? new Date(cropRotation.sowingDate)
             : null,
+          usage: cropRotation.usage?.toString(),
         }
       : undefined,
   });
@@ -70,10 +77,17 @@ export function EditCropRotationScreen({
   const toDate = watch("toDate");
   const isPermanent = isInfiniteDate(toDate || new Date());
 
-  function onSubmit({ cropId, fromDate, toDate, sowingDate }: FormValues) {
+  function onSubmit({
+    cropId,
+    fromDate,
+    toDate,
+    sowingDate,
+    usage,
+  }: FormValues) {
     updatePlotCropRotationMutation.mutate({
       rotationId,
       cropId,
+      usage: usage ? Number(usage) : null,
       fromDate: toLocalDateString(fromDate),
       toDate: toDate ? toLocalDateString(toDate) : undefined,
       sowingDate: sowingDate ? toLocalDateString(sowingDate) : undefined,
@@ -149,6 +163,23 @@ export function EditCropRotationScreen({
               })) ?? []
             }
           />
+          <View>
+            <RHSelect
+              name="usage"
+              control={control}
+              label={t("forms.labels.usagecode")}
+              optional
+              enableSearch
+              clearable
+              data={getUsageCodeSelectData(t)}
+            />
+            <Caption1 style={{ color: theme.colors.gray2 }}>
+              {rotationUsageHint(
+                t,
+                crops?.find((crop) => crop.id === watch("cropId"))?.usage,
+              )}
+            </Caption1>
+          </View>
           <RHDatePicker
             name="fromDate"
             control={control}

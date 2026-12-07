@@ -12,9 +12,16 @@ import { Control, FieldErrors } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
+import { getUsageCodeSelectData } from "@/features/plots/usage-codes";
+import { Caption1 } from "@/theme/Typography";
 
-export type CropFormValues = Omit<CropCreateInput, "waitingTimeInYears"> & {
+export type CropFormValues = Omit<
+  CropCreateInput,
+  "waitingTimeInYears" | "usage"
+> & {
   waitingTimeInYears?: string;
+  // default usage code as select value, undefined = none
+  usage?: string;
 };
 
 type CropFormProps = {
@@ -100,6 +107,20 @@ export function CropForm({ control, errors }: CropFormProps) {
               style={{ marginBottom: 1 }}
             />
           )}
+        </View>
+        <View>
+          <RHSelect
+            name="usage"
+            control={control}
+            label={t("crops.usage")}
+            optional
+            enableSearch
+            clearable
+            data={getUsageCodeSelectData(t)}
+          />
+          <Caption1 style={{ color: theme.colors.gray2 }}>
+            {t("crops.usage_hint")}
+          </Caption1>
         </View>
         <RHNumberInput
           name="waitingTimeInYears"

@@ -655,7 +655,9 @@
       "self_intersecting": "Les bords du champ ne doivent pas se croiser.",
       "invalid_geometry": "Le champ n'a pas de surface. Dessine au moins trois points distincts.",
       "save_failed": "Le champ n'a pas pu être enregistré."
-    }
+    },
+    "usage_from_crop_rotation": "Dérivé de la rotation des cultures actuelle.",
+    "usage_creates_rotation": "Crée une rotation des cultures pour cette année avec la culture correspondante."
   },
   "field_calendar": {
     "field_calendar": "Calendrier cultural",
@@ -848,7 +850,9 @@
     "no_variety": "Aucune variété",
     "crop_in_use_warning": "Cette culture est utilisée et ne peut donc pas être supprimée.",
     "family": "Famille",
-    "waiting_time_in_years": "Temps d'attente (années)"
+    "waiting_time_in_years": "Temps d'attente (années)",
+    "usage": "Code d'utilisation (par défaut)",
+    "usage_hint": "S'applique aux parcelles avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
   },
   "crop_families": {
     "crop_families": "Familles de cultures",
@@ -930,7 +934,9 @@
       "updated_at": "Dernière modification: {{date}}",
       "edit_plots": "Modifier les champs",
       "select_plots_to_edit": "Sélectionner les champs à inclure dans ce brouillon"
-    }
+    },
+    "usage_hint_crop_default": "Laisser vide pour le code par défaut de la culture : {{usage}}",
+    "usage_hint_no_crop_default": "La culture n'a pas de code d'utilisation par défaut."
   },
   "reports": {
     "field_calendar": {

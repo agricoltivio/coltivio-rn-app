@@ -655,7 +655,9 @@
       "self_intersecting": "I bordi del campo non devono incrociarsi.",
       "invalid_geometry": "Il campo non ha superficie. Disegna almeno tre punti distinti.",
       "save_failed": "Non è stato possibile salvare il campo."
-    }
+    },
+    "usage_from_crop_rotation": "Derivato dalla rotazione colturale attuale.",
+    "usage_creates_rotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
   },
   "field_calendar": {
     "field_calendar": "Calendario dei campi",
@@ -848,7 +850,9 @@
     "no_variety": "Nessuna varietà",
     "crop_in_use_warning": "Questa coltura è in uso e quindi non può essere eliminata.",
     "family": "Famiglia",
-    "waiting_time_in_years": "Tempo di attesa (anni)"
+    "waiting_time_in_years": "Tempo di attesa (anni)",
+    "usage": "Codice di utilizzo (predefinito)",
+    "usage_hint": "Vale per le particelle con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
   },
   "crop_families": {
     "crop_families": "Famiglie di colture",
@@ -930,7 +934,9 @@
       "updated_at": "Ultima modifica: {{date}}",
       "edit_plots": "Modifica campi",
       "select_plots_to_edit": "Seleziona i campi da includere in questa bozza"
-    }
+    },
+    "usage_hint_crop_default": "Lasciare vuoto per il codice predefinito della coltura: {{usage}}",
+    "usage_hint_no_crop_default": "La coltura non ha un codice di utilizzo predefinito."
   },
   "reports": {
     "field_calendar": {

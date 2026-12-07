@@ -21856,6 +21856,7 @@
                             "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                           }
                         },
+                        "usage": { "type": ["number", "null"] },
                         "crop": {
                           "type": "object",
                           "properties": {
@@ -21874,10 +21875,7 @@
                             },
                             "familyId": { "type": ["string", "null"] },
                             "variety": { "type": ["string", "null"] },
-                            "usageCodes": {
-                              "type": "array",
-                              "items": { "type": "number" }
-                            },
+                            "usage": { "type": ["number", "null"] },
                             "waitingTimeInYears": {
                               "type": ["number", "null"]
                             },
@@ -21910,7 +21908,7 @@
                             "category",
                             "familyId",
                             "variety",
-                            "usageCodes",
+                            "usage",
                             "waitingTimeInYears",
                             "additionalNotes",
                             "family"
@@ -21926,6 +21924,7 @@
                         "sowingDate",
                         "fromDate",
                         "toDate",
+                        "usage",
                         "crop"
                       ],
                       "additionalProperties": false
@@ -22037,6 +22036,7 @@
                       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                     }
                   },
+                  "usage": { "type": ["number", "null"] },
                   "crop": {
                     "type": "object",
                     "properties": {
@@ -22055,10 +22055,7 @@
                       },
                       "familyId": { "type": ["string", "null"] },
                       "variety": { "type": ["string", "null"] },
-                      "usageCodes": {
-                        "type": "array",
-                        "items": { "type": "number" }
-                      },
+                      "usage": { "type": ["number", "null"] },
                       "waitingTimeInYears": { "type": ["number", "null"] },
                       "additionalNotes": { "type": ["string", "null"] },
                       "family": {
@@ -22087,7 +22084,7 @@
                       "category",
                       "familyId",
                       "variety",
-                      "usageCodes",
+                      "usage",
                       "waitingTimeInYears",
                       "additionalNotes",
                       "family"
@@ -22103,6 +22100,7 @@
                   "sowingDate",
                   "fromDate",
                   "toDate",
+                  "usage",
                   "crop"
                 ],
                 "additionalProperties": false
@@ -22516,6 +22514,7 @@
                       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                     }
                   },
+                  "usage": { "type": ["number", "null"] },
                   "crop": {
                     "type": "object",
                     "properties": {
@@ -22534,10 +22533,7 @@
                       },
                       "familyId": { "type": ["string", "null"] },
                       "variety": { "type": ["string", "null"] },
-                      "usageCodes": {
-                        "type": "array",
-                        "items": { "type": "number" }
-                      },
+                      "usage": { "type": ["number", "null"] },
                       "waitingTimeInYears": { "type": ["number", "null"] },
                       "additionalNotes": { "type": ["string", "null"] },
                       "family": {
@@ -22566,7 +22562,7 @@
                       "category",
                       "familyId",
                       "variety",
-                      "usageCodes",
+                      "usage",
                       "waitingTimeInYears",
                       "additionalNotes",
                       "family"
@@ -22582,6 +22578,7 @@
                   "sowingDate",
                   "fromDate",
                   "toDate",
+                  "usage",
                   "crop"
                 ],
                 "additionalProperties": false
@@ -22699,6 +22696,7 @@
                       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                     }
                   },
+                  "usage": { "type": ["number", "null"] },
                   "crop": {
                     "type": "object",
                     "properties": {
@@ -22717,10 +22715,7 @@
                       },
                       "familyId": { "type": ["string", "null"] },
                       "variety": { "type": ["string", "null"] },
-                      "usageCodes": {
-                        "type": "array",
-                        "items": { "type": "number" }
-                      },
+                      "usage": { "type": ["number", "null"] },
                       "waitingTimeInYears": { "type": ["number", "null"] },
                       "additionalNotes": { "type": ["string", "null"] },
                       "family": {
@@ -22749,7 +22744,7 @@
                       "category",
                       "familyId",
                       "variety",
-                      "usageCodes",
+                      "usage",
                       "waitingTimeInYears",
                       "additionalNotes",
                       "family"
@@ -22765,6 +22760,7 @@
                   "sowingDate",
                   "fromDate",
                   "toDate",
+                  "usage",
                   "crop"
                 ],
                 "additionalProperties": false
@@ -22867,6 +22863,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -22885,10 +22882,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -22917,7 +22911,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -22950,6 +22944,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop",
                     "recurrence"
                   ],
@@ -23523,10 +23518,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -23537,7 +23529,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -23695,10 +23687,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -23709,7 +23698,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -23975,6 +23964,7 @@
                             "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                           }
                         },
+                        "usage": { "type": ["number", "null"] },
                         "crop": {
                           "type": "object",
                           "properties": {
@@ -23993,10 +23983,7 @@
                             },
                             "familyId": { "type": ["string", "null"] },
                             "variety": { "type": ["string", "null"] },
-                            "usageCodes": {
-                              "type": "array",
-                              "items": { "type": "number" }
-                            },
+                            "usage": { "type": ["number", "null"] },
                             "waitingTimeInYears": {
                               "type": ["number", "null"]
                             },
@@ -24029,7 +24016,7 @@
                             "category",
                             "familyId",
                             "variety",
-                            "usageCodes",
+                            "usage",
                             "waitingTimeInYears",
                             "additionalNotes",
                             "family"
@@ -24045,6 +24032,7 @@
                         "sowingDate",
                         "fromDate",
                         "toDate",
+                        "usage",
                         "crop"
                       ],
                       "additionalProperties": false
@@ -24639,6 +24627,7 @@
                       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                     }
                   },
+                  "usage": { "type": ["number", "null"] },
                   "crop": {
                     "type": "object",
                     "properties": {
@@ -24657,10 +24646,7 @@
                       },
                       "familyId": { "type": ["string", "null"] },
                       "variety": { "type": ["string", "null"] },
-                      "usageCodes": {
-                        "type": "array",
-                        "items": { "type": "number" }
-                      },
+                      "usage": { "type": ["number", "null"] },
                       "waitingTimeInYears": { "type": ["number", "null"] },
                       "additionalNotes": { "type": ["string", "null"] },
                       "family": {
@@ -24689,7 +24675,7 @@
                       "category",
                       "familyId",
                       "variety",
-                      "usageCodes",
+                      "usage",
                       "waitingTimeInYears",
                       "additionalNotes",
                       "family"
@@ -24705,6 +24691,7 @@
                   "sowingDate",
                   "fromDate",
                   "toDate",
+                  "usage",
                   "crop"
                 ],
                 "additionalProperties": false
@@ -24749,6 +24736,7 @@
                   },
                   "name": { "type": "string" },
                   "localId": { "type": "string" },
+                  "primaryPlotId": { "type": "string" },
                   "usage": { "type": "number" },
                   "additionalUsages": { "type": "string" },
                   "cuttingDate": {
@@ -24778,6 +24766,7 @@
                   },
                   "name": { "type": "string" },
                   "localId": { "type": "string" },
+                  "primaryPlotId": { "type": "string" },
                   "usage": { "type": "number" },
                   "additionalUsages": { "type": "string" },
                   "cuttingDate": {
@@ -24834,10 +24823,7 @@
                     },
                     "familyId": { "type": ["string", "null"] },
                     "variety": { "type": ["string", "null"] },
-                    "usageCodes": {
-                      "type": "array",
-                      "items": { "type": "number" }
-                    },
+                    "usage": { "type": ["number", "null"] },
                     "waitingTimeInYears": { "type": ["number", "null"] },
                     "additionalNotes": { "type": ["string", "null"] },
                     "family": {
@@ -24866,7 +24852,7 @@
                     "category",
                     "familyId",
                     "variety",
-                    "usageCodes",
+                    "usage",
                     "waitingTimeInYears",
                     "additionalNotes",
                     "family"
@@ -24898,7 +24884,7 @@
               },
               "familyId": { "type": ["string", "null"] },
               "variety": { "type": ["string", "null"] },
-              "usageCodes": { "type": "array", "items": { "type": "number" } },
+              "usage": { "type": ["number", "null"] },
               "waitingTimeInYears": { "type": ["number", "null"] },
               "additionalNotes": { "type": ["string", "null"] },
               "family": {
@@ -24927,7 +24913,7 @@
               "category",
               "familyId",
               "variety",
-              "usageCodes",
+              "usage",
               "waitingTimeInYears",
               "additionalNotes",
               "family"
@@ -24947,11 +24933,7 @@
             "enum": ["grass", "grain", "vegetable", "fruit", "other"]
           },
           "variety": { "type": "string" },
-          "usageCodes": {
-            "default": [],
-            "type": "array",
-            "items": { "type": "number" }
-          },
+          "usage": { "type": "number" },
           "waitingTimeInYears": { "type": "number" },
           "familyId": { "type": "string" },
           "additionalNotes": { "type": "string" }
@@ -24973,7 +24955,7 @@
               },
               "familyId": { "type": ["string", "null"] },
               "variety": { "type": ["string", "null"] },
-              "usageCodes": { "type": "array", "items": { "type": "number" } },
+              "usage": { "type": ["number", "null"] },
               "waitingTimeInYears": { "type": ["number", "null"] },
               "additionalNotes": { "type": ["string", "null"] },
               "family": {
@@ -25002,7 +24984,7 @@
               "category",
               "familyId",
               "variety",
-              "usageCodes",
+              "usage",
               "waitingTimeInYears",
               "additionalNotes",
               "family"
@@ -25040,7 +25022,7 @@
               },
               "familyId": { "type": ["string", "null"] },
               "variety": { "type": ["string", "null"] },
-              "usageCodes": { "type": "array", "items": { "type": "number" } },
+              "usage": { "type": ["number", "null"] },
               "waitingTimeInYears": { "type": ["number", "null"] },
               "additionalNotes": { "type": ["string", "null"] },
               "family": {
@@ -25069,7 +25051,7 @@
               "category",
               "familyId",
               "variety",
-              "usageCodes",
+              "usage",
               "waitingTimeInYears",
               "additionalNotes",
               "family"
@@ -25089,11 +25071,7 @@
             "enum": ["grass", "grain", "vegetable", "fruit", "other"]
           },
           "variety": { "type": "string" },
-          "usageCodes": {
-            "default": [],
-            "type": "array",
-            "items": { "type": "number" }
-          },
+          "usage": { "type": ["number", "null"] },
           "waitingTimeInYears": { "type": ["number", "null"] },
           "familyId": { "type": ["string", "null"] },
           "additionalNotes": { "type": "string" }
@@ -27526,6 +27504,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -27544,10 +27523,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -27576,7 +27552,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -27615,6 +27591,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop",
                     "recurrence",
                     "plot"
@@ -27665,6 +27642,7 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                 }
               },
+              "usage": { "type": ["number", "null"] },
               "crop": {
                 "type": "object",
                 "properties": {
@@ -27677,10 +27655,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] },
                   "family": {
@@ -27709,7 +27684,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes",
                   "family"
@@ -27725,6 +27700,7 @@
               "sowingDate",
               "fromDate",
               "toDate",
+              "usage",
               "crop"
             ],
             "additionalProperties": false
@@ -27765,6 +27741,7 @@
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
           },
+          "usage": { "type": "number" },
           "recurrence": {
             "type": "object",
             "properties": {
@@ -27827,6 +27804,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -27845,10 +27823,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -27877,7 +27852,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -27893,6 +27868,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop"
                   ],
                   "additionalProperties": false
@@ -27949,6 +27925,7 @@
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
                       },
+                      "usage": { "type": "number" },
                       "recurrence": {
                         "type": "object",
                         "properties": {
@@ -28019,6 +27996,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -28037,10 +28015,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -28069,7 +28044,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -28085,6 +28060,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop"
                   ],
                   "additionalProperties": false
@@ -28137,6 +28113,7 @@
                     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                   }
                 },
+                "usage": { "type": "number" },
                 "recurrence": {
                   "type": "object",
                   "properties": {
@@ -28203,6 +28180,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -28221,10 +28199,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -28253,7 +28228,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -28269,6 +28244,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop"
                   ],
                   "additionalProperties": false
@@ -28320,6 +28296,7 @@
                     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                   }
                 },
+                "usage": { "type": "number" },
                 "recurrence": {
                   "type": "object",
                   "properties": {
@@ -28391,6 +28368,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -28409,10 +28387,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -28441,7 +28416,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -28474,6 +28449,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop",
                     "recurrence"
                   ],
@@ -28523,6 +28499,7 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                 }
               },
+              "usage": { "type": ["number", "null"] },
               "crop": {
                 "type": "object",
                 "properties": {
@@ -28535,10 +28512,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] },
                   "family": {
@@ -28567,7 +28541,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes",
                   "family"
@@ -28600,6 +28574,7 @@
               "sowingDate",
               "fromDate",
               "toDate",
+              "usage",
               "crop",
               "recurrence"
             ],
@@ -28655,6 +28630,7 @@
                   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                 }
               },
+              "usage": { "type": ["number", "null"] },
               "crop": {
                 "type": "object",
                 "properties": {
@@ -28667,10 +28643,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] },
                   "family": {
@@ -28699,7 +28672,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes",
                   "family"
@@ -28715,6 +28688,7 @@
               "sowingDate",
               "fromDate",
               "toDate",
+              "usage",
               "crop"
             ],
             "additionalProperties": false
@@ -28754,6 +28728,7 @@
               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
             }
           },
+          "usage": { "type": ["number", "null"] },
           "recurrence": {
             "type": ["object", "null"],
             "properties": {
@@ -28908,6 +28883,7 @@
                               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                             }
                           },
+                          "usage": { "type": ["number", "null"] },
                           "crop": {
                             "type": "object",
                             "properties": {
@@ -28926,10 +28902,7 @@
                               },
                               "familyId": { "type": ["string", "null"] },
                               "variety": { "type": ["string", "null"] },
-                              "usageCodes": {
-                                "type": "array",
-                                "items": { "type": "number" }
-                              },
+                              "usage": { "type": ["number", "null"] },
                               "waitingTimeInYears": {
                                 "type": ["number", "null"]
                               },
@@ -28962,7 +28935,7 @@
                               "category",
                               "familyId",
                               "variety",
-                              "usageCodes",
+                              "usage",
                               "waitingTimeInYears",
                               "additionalNotes",
                               "family"
@@ -28995,6 +28968,7 @@
                           "sowingDate",
                           "fromDate",
                           "toDate",
+                          "usage",
                           "crop",
                           "recurrence"
                         ],
@@ -29077,7 +29051,8 @@
                         "externalDocs": {
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
-                      }
+                      },
+                      "usage": { "type": "number" }
                     },
                     "required": ["cropId", "fromDate", "toDate"]
                   }
@@ -29154,6 +29129,7 @@
                               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                             }
                           },
+                          "usage": { "type": ["number", "null"] },
                           "crop": {
                             "type": "object",
                             "properties": {
@@ -29172,10 +29148,7 @@
                               },
                               "familyId": { "type": ["string", "null"] },
                               "variety": { "type": ["string", "null"] },
-                              "usageCodes": {
-                                "type": "array",
-                                "items": { "type": "number" }
-                              },
+                              "usage": { "type": ["number", "null"] },
                               "waitingTimeInYears": {
                                 "type": ["number", "null"]
                               },
@@ -29208,7 +29181,7 @@
                               "category",
                               "familyId",
                               "variety",
-                              "usageCodes",
+                              "usage",
                               "waitingTimeInYears",
                               "additionalNotes",
                               "family"
@@ -29241,6 +29214,7 @@
                           "sowingDate",
                           "fromDate",
                           "toDate",
+                          "usage",
                           "crop",
                           "recurrence"
                         ],
@@ -29332,6 +29306,7 @@
                               "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                             }
                           },
+                          "usage": { "type": ["number", "null"] },
                           "crop": {
                             "type": "object",
                             "properties": {
@@ -29350,10 +29325,7 @@
                               },
                               "familyId": { "type": ["string", "null"] },
                               "variety": { "type": ["string", "null"] },
-                              "usageCodes": {
-                                "type": "array",
-                                "items": { "type": "number" }
-                              },
+                              "usage": { "type": ["number", "null"] },
                               "waitingTimeInYears": {
                                 "type": ["number", "null"]
                               },
@@ -29386,7 +29358,7 @@
                               "category",
                               "familyId",
                               "variety",
-                              "usageCodes",
+                              "usage",
                               "waitingTimeInYears",
                               "additionalNotes",
                               "family"
@@ -29419,6 +29391,7 @@
                           "sowingDate",
                           "fromDate",
                           "toDate",
+                          "usage",
                           "crop",
                           "recurrence"
                         ],
@@ -29501,7 +29474,8 @@
                         "externalDocs": {
                           "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                         }
-                      }
+                      },
+                      "usage": { "type": "number" }
                     },
                     "required": ["cropId", "fromDate", "toDate"]
                   }
@@ -29564,6 +29538,7 @@
                         "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
                       }
                     },
+                    "usage": { "type": ["number", "null"] },
                     "crop": {
                       "type": "object",
                       "properties": {
@@ -29582,10 +29557,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] },
                         "family": {
@@ -29614,7 +29586,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes",
                         "family"
@@ -29630,6 +29602,7 @@
                     "sowingDate",
                     "fromDate",
                     "toDate",
+                    "usage",
                     "crop"
                   ],
                   "additionalProperties": false
@@ -29729,10 +29702,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -29743,7 +29713,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -29881,10 +29851,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -29895,7 +29862,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -30088,10 +30055,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -30102,7 +30066,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -30235,10 +30199,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -30249,7 +30210,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -32003,10 +31964,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -32017,7 +31975,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -32090,10 +32048,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -32104,7 +32059,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -32194,10 +32149,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -32208,7 +32160,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -32272,10 +32224,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -32286,7 +32235,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -32430,10 +32379,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -32444,7 +32390,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -32625,10 +32571,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -32639,7 +32582,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -32875,10 +32818,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -32889,7 +32829,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -33065,10 +33005,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -33079,7 +33016,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -33379,10 +33316,7 @@
                         },
                         "familyId": { "type": ["string", "null"] },
                         "variety": { "type": ["string", "null"] },
-                        "usageCodes": {
-                          "type": "array",
-                          "items": { "type": "number" }
-                        },
+                        "usage": { "type": ["number", "null"] },
                         "waitingTimeInYears": { "type": ["number", "null"] },
                         "additionalNotes": { "type": ["string", "null"] }
                       },
@@ -33393,7 +33327,7 @@
                         "category",
                         "familyId",
                         "variety",
-                        "usageCodes",
+                        "usage",
                         "waitingTimeInYears",
                         "additionalNotes"
                       ],
@@ -33503,10 +33437,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -33517,7 +33448,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -33646,10 +33577,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -33660,7 +33588,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],
@@ -33764,10 +33692,7 @@
                   },
                   "familyId": { "type": ["string", "null"] },
                   "variety": { "type": ["string", "null"] },
-                  "usageCodes": {
-                    "type": "array",
-                    "items": { "type": "number" }
-                  },
+                  "usage": { "type": ["number", "null"] },
                   "waitingTimeInYears": { "type": ["number", "null"] },
                   "additionalNotes": { "type": ["string", "null"] }
                 },
@@ -33778,7 +33703,7 @@
                   "category",
                   "familyId",
                   "variety",
-                  "usageCodes",
+                  "usage",
                   "waitingTimeInYears",
                   "additionalNotes"
                 ],

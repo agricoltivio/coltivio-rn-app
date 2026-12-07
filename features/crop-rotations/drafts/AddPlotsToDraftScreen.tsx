@@ -119,6 +119,8 @@ export function AddPlotsToDraftScreen({
         cropId: string;
         fromDate: string;
         toDate: string;
+        sowingDate?: string;
+        usage?: number;
         recurrenceInterval?: number;
         recurrenceUntil?: string;
       }[]
@@ -132,6 +134,8 @@ export function AddPlotsToDraftScreen({
         cropId: r.cropId,
         fromDate: r.fromDate,
         toDate: r.toDate,
+        sowingDate: r.sowingDate ?? undefined,
+        usage: r.usage ?? undefined,
         recurrenceInterval: r.recurrence?.interval,
         recurrenceUntil: r.recurrence?.until ?? undefined,
       });
@@ -148,6 +152,7 @@ export function AddPlotsToDraftScreen({
             fromDate: r.fromDate,
             toDate: r.toDate,
             sowingDate: r.sowingDate ?? undefined,
+            usage: r.usage ?? undefined,
             recurrenceInterval: r.recurrence?.interval,
             recurrenceUntil: r.recurrence?.until ?? undefined,
           })),

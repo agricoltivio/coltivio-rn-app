@@ -12,9 +12,13 @@ import { NumberInput } from "@/components/inputs/NumberInput";
 import { Switch } from "@/components/inputs/Switch";
 import { Select } from "@/components/select/Select";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2, H3 } from "@/theme/Typography";
+import { Caption1, H2, H3 } from "@/theme/Typography";
 import { useCropsQuery } from "@/features/crops/crops.hooks";
 import { useFarmPlotsQuery } from "@/features/plots/plots.hooks";
+import {
+  getUsageCodeSelectData,
+  rotationUsageHint,
+} from "@/features/plots/usage-codes";
 import { usePermissions } from "@/features/user/users.hooks";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 import { confirmDelete } from "@/utils/confirmDelete";
@@ -52,6 +56,8 @@ export function EditPlanRotationScreen({
     null;
 
   const [cropId, setCropId] = useState(rotation?.cropId ?? "");
+  // usage code override as select value, "" = the crop's default
+  const [usage, setUsage] = useState(rotation?.usage?.toString() ?? "");
   const [fromDate, setFromDate] = useState(rotation?.fromDate ?? new Date());
   const [toDate, setToDate] = useState(rotation?.toDate ?? new Date());
   const [hasRecurrence, setHasRecurrence] = useState(!!rotation?.recurrence);
@@ -115,6 +121,8 @@ export function EditPlanRotationScreen({
       entryId: rotation?.entryId ?? `new-${Date.now()}`,
       rotationId: rotation?.rotationId,
       cropId,
+      usage: usage ? Number(usage) : undefined,
+      sowingDate: rotation?.sowingDate,
       fromDate,
       toDate,
       recurrence,
@@ -202,6 +210,23 @@ export function EditPlanRotationScreen({
               type="accent"
               onPress={() => navigation.navigate("CreateCrop")}
             />
+          </View>
+          <View>
+            <Select
+              label={t("forms.labels.usagecode")}
+              value={usage}
+              data={getUsageCodeSelectData(t)}
+              onChange={withChange(setUsage)}
+              onClear={usage ? withChange(() => setUsage("")) : undefined}
+              enableSearch
+              optional
+            />
+            <Caption1 style={{ color: theme.colors.gray2 }}>
+              {rotationUsageHint(
+                t,
+                crops?.find((crop) => crop.id === cropId)?.usage,
+              )}
+            </Caption1>
           </View>
           <DatePicker
             mode="date"
