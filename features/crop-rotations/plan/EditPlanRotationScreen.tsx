@@ -118,7 +118,7 @@ export function EditPlanRotationScreen({
       entryId: rotation?.entryId ?? `new-${Date.now()}`,
       rotationId: rotation?.rotationId,
       cropId,
-      usage: usage ? Number(usage) : undefined,
+      usage: usage ? Number(usage) : null,
       sowingDate: rotation?.sowingDate,
       fromDate,
       toDate,

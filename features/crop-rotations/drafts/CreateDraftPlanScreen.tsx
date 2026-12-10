@@ -102,7 +102,7 @@ export function CreateDraftPlanScreen({
         fromDate: string;
         toDate: string;
         sowingDate?: string;
-        usage?: number;
+        usage?: number | null;
         recurrenceInterval?: number;
         recurrenceUntil?: string;
       }[]
@@ -115,7 +115,7 @@ export function CreateDraftPlanScreen({
         fromDate: r.fromDate,
         toDate: r.toDate,
         sowingDate: r.sowingDate ?? undefined,
-        usage: r.usage ?? undefined,
+        usage: r.usage,
         recurrenceInterval: r.recurrence?.interval,
         recurrenceUntil: r.recurrence?.until ?? undefined,
       });

@@ -143,7 +143,7 @@ export function PlanDraftRotationsScreen({
           fromDate: r.fromDate,
           toDate: r.toDate,
           sowingDate: r.sowingDate ?? undefined,
-          usage: r.usage ?? undefined,
+          usage: r.usage,
           recurrenceInterval: r.recurrence?.interval,
           recurrenceUntil: r.recurrence?.until ?? undefined,
         })),

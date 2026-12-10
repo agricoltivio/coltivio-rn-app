@@ -15911,6 +15911,104 @@
         }
       }
     },
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods": {
+      "post": {
+        "operationId": "PostV1SponsorshipsByIdSponsorshipIdPaidPeriods",
+        "parameters": [
+          {
+            "name": "sponsorshipId",
+            "in": "path",
+            "required": true,
+            "description": "POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Request body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "POST /v1/sponsorships/byId/:sponsorshipId/paidPeriods Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sponsorships/byId/{sponsorshipId}/paidPeriods/byId/{paidPeriodId}": {
+      "delete": {
+        "operationId": "DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodId",
+        "parameters": [
+          {
+            "name": "sponsorshipId",
+            "in": "path",
+            "required": true,
+            "description": "DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          },
+          {
+            "name": "paidPeriodId",
+            "in": "path",
+            "required": true,
+            "description": "DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DELETE /v1/sponsorships/byId/:sponsorshipId/paidPeriods/byId/:paidPeriodId Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/wiki": {
       "get": {
         "operationId": "GetV1Wiki",
@@ -27766,7 +27864,7 @@
             }
           },
           "usage": {
-            "type": "integer",
+            "type": ["integer", "null"],
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
@@ -27954,7 +28052,7 @@
                         }
                       },
                       "usage": {
-                        "type": "integer",
+                        "type": ["integer", "null"],
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       },
@@ -28146,7 +28244,7 @@
                   }
                 },
                 "usage": {
-                  "type": "integer",
+                  "type": ["integer", "null"],
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991
                 },
@@ -28333,7 +28431,7 @@
                   }
                 },
                 "usage": {
-                  "type": "integer",
+                  "type": ["integer", "null"],
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991
                 },
@@ -29097,7 +29195,7 @@
                         }
                       },
                       "usage": {
-                        "type": "integer",
+                        "type": ["integer", "null"],
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       }
@@ -29524,7 +29622,7 @@
                         }
                       },
                       "usage": {
-                        "type": "integer",
+                        "type": ["integer", "null"],
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       }
@@ -35894,7 +35992,15 @@
                               "other"
                             ]
                           },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": ["string", "null"],
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
                         },
                         "required": [
                           "id",
@@ -35906,7 +36012,8 @@
                           "amount",
                           "currency",
                           "method",
-                          "notes"
+                          "notes",
+                          "periodStart"
                         ],
                         "additionalProperties": false
                       }
@@ -35928,6 +36035,69 @@
                         "yearlyCost"
                       ],
                       "additionalProperties": false
+                    },
+                    "paidPeriods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "farmId": { "type": "string" },
+                          "sponsorshipId": { "type": "string" },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          },
+                          "notes": { "type": ["string", "null"] },
+                          "createdAt": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "farmId",
+                          "sponsorshipId",
+                          "periodStart",
+                          "notes",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Sponsorship years marked as paid by hand"
+                    },
+                    "currentPeriodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodEnd": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodPaidAmount": {
+                      "type": "number",
+                      "description": "Sum of payments for the current period, compared against the current program's yearlyCost"
+                    },
+                    "paidCurrentPeriod": { "type": "boolean" },
+                    "paidThisYear": {
+                      "type": "boolean",
+                      "description": "Deprecated: same value as paidCurrentPeriod"
                     }
                   },
                   "required": [
@@ -35942,7 +36112,13 @@
                     "preferredCommunication",
                     "contact",
                     "payments",
-                    "sponsorshipProgram"
+                    "sponsorshipProgram",
+                    "paidPeriods",
+                    "currentPeriodStart",
+                    "currentPeriodEnd",
+                    "currentPeriodPaidAmount",
+                    "paidCurrentPeriod",
+                    "paidThisYear"
                   ],
                   "additionalProperties": false
                 }
@@ -43230,7 +43406,15 @@
                         "other"
                       ]
                     },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "periodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    }
                   },
                   "required": [
                     "id",
@@ -43242,7 +43426,8 @@
                     "amount",
                     "currency",
                     "method",
-                    "notes"
+                    "notes",
+                    "periodStart"
                   ],
                   "additionalProperties": false
                 }
@@ -43669,7 +43854,15 @@
                               "other"
                             ]
                           },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": ["string", "null"],
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
                         },
                         "required": [
                           "id",
@@ -43681,7 +43874,8 @@
                           "amount",
                           "currency",
                           "method",
-                          "notes"
+                          "notes",
+                          "periodStart"
                         ],
                         "additionalProperties": false
                       }
@@ -43703,6 +43897,69 @@
                         "yearlyCost"
                       ],
                       "additionalProperties": false
+                    },
+                    "paidPeriods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "farmId": { "type": "string" },
+                          "sponsorshipId": { "type": "string" },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          },
+                          "notes": { "type": ["string", "null"] },
+                          "createdAt": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "farmId",
+                          "sponsorshipId",
+                          "periodStart",
+                          "notes",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Sponsorship years marked as paid by hand"
+                    },
+                    "currentPeriodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodEnd": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodPaidAmount": {
+                      "type": "number",
+                      "description": "Sum of payments for the current period, compared against the current program's yearlyCost"
+                    },
+                    "paidCurrentPeriod": { "type": "boolean" },
+                    "paidThisYear": {
+                      "type": "boolean",
+                      "description": "Deprecated: same value as paidCurrentPeriod"
                     }
                   },
                   "required": [
@@ -43717,7 +43974,13 @@
                     "preferredCommunication",
                     "animal",
                     "payments",
-                    "sponsorshipProgram"
+                    "sponsorshipProgram",
+                    "paidPeriods",
+                    "currentPeriodStart",
+                    "currentPeriodEnd",
+                    "currentPeriodPaidAmount",
+                    "paidCurrentPeriod",
+                    "paidThisYear"
                   ],
                   "additionalProperties": false
                 }
@@ -44204,7 +44467,15 @@
                               "other"
                             ]
                           },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": ["string", "null"],
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
                         },
                         "required": [
                           "id",
@@ -44216,7 +44487,8 @@
                           "amount",
                           "currency",
                           "method",
-                          "notes"
+                          "notes",
+                          "periodStart"
                         ],
                         "additionalProperties": false
                       }
@@ -44401,7 +44673,15 @@
                         "other"
                       ]
                     },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "periodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    }
                   },
                   "required": [
                     "id",
@@ -44413,7 +44693,8 @@
                     "amount",
                     "currency",
                     "method",
-                    "notes"
+                    "notes",
+                    "periodStart"
                   ],
                   "additionalProperties": false
                 }
@@ -44950,7 +45231,15 @@
                         "other"
                       ]
                     },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "periodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    }
                   },
                   "required": [
                     "id",
@@ -44962,7 +45251,8 @@
                     "amount",
                     "currency",
                     "method",
-                    "notes"
+                    "notes",
+                    "periodStart"
                   ],
                   "additionalProperties": false
                 }
@@ -45400,7 +45690,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -45412,7 +45710,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -45467,7 +45766,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -45479,7 +45786,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -45512,7 +45820,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -45524,7 +45840,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -45867,7 +46184,15 @@
                               "other"
                             ]
                           },
-                          "notes": { "type": ["string", "null"] }
+                          "notes": { "type": ["string", "null"] },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": ["string", "null"],
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
                         },
                         "required": [
                           "id",
@@ -45879,7 +46204,8 @@
                           "amount",
                           "currency",
                           "method",
-                          "notes"
+                          "notes",
+                          "periodStart"
                         ],
                         "additionalProperties": false
                       }
@@ -45902,7 +46228,69 @@
                       ],
                       "additionalProperties": false
                     },
-                    "paidThisYear": { "type": "boolean" }
+                    "paidPeriods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "farmId": { "type": "string" },
+                          "sponsorshipId": { "type": "string" },
+                          "periodStart": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          },
+                          "notes": { "type": ["string", "null"] },
+                          "createdAt": {
+                            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                            "type": "string",
+                            "format": "date-time",
+                            "externalDocs": {
+                              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                            }
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "farmId",
+                          "sponsorshipId",
+                          "periodStart",
+                          "notes",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Sponsorship years marked as paid by hand"
+                    },
+                    "currentPeriodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodEnd": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "currentPeriodPaidAmount": {
+                      "type": "number",
+                      "description": "Sum of payments for the current period, compared against the current program's yearlyCost"
+                    },
+                    "paidCurrentPeriod": { "type": "boolean" },
+                    "paidThisYear": {
+                      "type": "boolean",
+                      "description": "Deprecated: same value as paidCurrentPeriod"
+                    }
                   },
                   "required": [
                     "id",
@@ -45918,6 +46306,11 @@
                     "animal",
                     "payments",
                     "sponsorshipProgram",
+                    "paidPeriods",
+                    "currentPeriodStart",
+                    "currentPeriodEnd",
+                    "currentPeriodPaidAmount",
+                    "paidCurrentPeriod",
                     "paidThisYear"
                   ],
                   "additionalProperties": false
@@ -46186,7 +46579,15 @@
                         "other"
                       ]
                     },
-                    "notes": { "type": ["string", "null"] }
+                    "notes": { "type": ["string", "null"] },
+                    "periodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": ["string", "null"],
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    }
                   },
                   "required": [
                     "id",
@@ -46198,7 +46599,8 @@
                     "amount",
                     "currency",
                     "method",
-                    "notes"
+                    "notes",
+                    "periodStart"
                   ],
                   "additionalProperties": false
                 }
@@ -46220,6 +46622,69 @@
                   "yearlyCost"
                 ],
                 "additionalProperties": false
+              },
+              "paidPeriods": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "farmId": { "type": "string" },
+                    "sponsorshipId": { "type": "string" },
+                    "periodStart": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": "string",
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "notes": { "type": ["string", "null"] },
+                    "createdAt": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": "string",
+                      "format": "date-time",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "farmId",
+                    "sponsorshipId",
+                    "periodStart",
+                    "notes",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Sponsorship years marked as paid by hand"
+              },
+              "currentPeriodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              },
+              "currentPeriodEnd": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              },
+              "currentPeriodPaidAmount": {
+                "type": "number",
+                "description": "Sum of payments for the current period, compared against the current program's yearlyCost"
+              },
+              "paidCurrentPeriod": { "type": "boolean" },
+              "paidThisYear": {
+                "type": "boolean",
+                "description": "Deprecated: same value as paidCurrentPeriod"
               }
             },
             "required": [
@@ -46235,7 +46700,13 @@
               "contact",
               "animal",
               "payments",
-              "sponsorshipProgram"
+              "sponsorshipProgram",
+              "paidPeriods",
+              "currentPeriodStart",
+              "currentPeriodEnd",
+              "currentPeriodPaidAmount",
+              "paidCurrentPeriod",
+              "paidThisYear"
             ],
             "additionalProperties": false
           }
@@ -46362,7 +46833,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -46374,7 +46853,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -46400,7 +46880,16 @@
             "type": "string",
             "enum": ["cash", "bank_transfer", "twint", "card", "other"]
           },
-          "notes": { "type": "string" }
+          "notes": { "type": "string" },
+          "periodStart": {
+            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+            "externalDocs": {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+            }
+          }
         },
         "required": ["date", "amount", "method"]
       },
@@ -46429,7 +46918,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -46441,7 +46938,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -46474,7 +46972,15 @@
                 "type": "string",
                 "enum": ["cash", "bank_transfer", "twint", "card", "other"]
               },
-              "notes": { "type": ["string", "null"] }
+              "notes": { "type": ["string", "null"] },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": ["string", "null"],
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
             },
             "required": [
               "id",
@@ -46486,7 +46992,8 @@
               "amount",
               "currency",
               "method",
-              "notes"
+              "notes",
+              "periodStart"
             ],
             "additionalProperties": false
           }
@@ -46512,11 +47019,89 @@
             "type": "string",
             "enum": ["cash", "bank_transfer", "twint", "card", "other"]
           },
-          "notes": { "type": "string" }
+          "notes": { "type": "string" },
+          "periodStart": {
+            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+            "externalDocs": {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+            }
+          }
         },
         "required": []
       },
       "DeleteV1SponsorshipsByIdSponsorshipIdPaymentsByIdPaymentIdPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "farmId": { "type": "string" },
+              "sponsorshipId": { "type": "string" },
+              "periodStart": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": "string",
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              },
+              "notes": { "type": ["string", "null"] },
+              "createdAt": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": "string",
+                "format": "date-time",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "farmId",
+              "sponsorshipId",
+              "periodStart",
+              "notes",
+              "createdAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1SponsorshipsByIdSponsorshipIdPaidPeriodsRequestBody": {
+        "type": "object",
+        "properties": {
+          "periodStart": {
+            "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+            "externalDocs": {
+              "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+            }
+          },
+          "notes": { "type": "string" }
+        },
+        "required": ["periodStart"]
+      },
+      "DeleteV1SponsorshipsByIdSponsorshipIdPaidPeriodsByIdPaidPeriodIdPositiveResponse": {
         "type": "object",
         "properties": {
           "data": {
