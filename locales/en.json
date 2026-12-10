@@ -852,7 +852,7 @@
     "family": "Family",
     "waiting_time_in_years": "Waiting time (years)",
     "usage": "Usage code (default)",
-    "usage_hint": "Applies to plots growing this crop in the crop rotation, unless the rotation has its own usage code."
+    "usage_hint": "Preselected for new crop rotations with this crop."
   },
   "crop_families": {
     "crop_families": "Crop families",
@@ -934,9 +934,7 @@
       "updated_at": "Last modified: {{date}}",
       "edit_plots": "Edit plots",
       "select_plots_to_edit": "Select which plots are included in this draft"
-    },
-    "usage_hint_crop_default": "Leave empty for the crop's default: {{usage}}",
-    "usage_hint_no_crop_default": "The crop has no default usage code."
+    }
   },
   "reports": {
     "field_calendar": {

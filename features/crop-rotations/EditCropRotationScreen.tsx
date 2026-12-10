@@ -6,11 +6,9 @@ import { RHSelect } from "@/components/select/RHSelect";
 import { Switch } from "@/components/inputs/Switch";
 import { ScrollView } from "@/components/views/ScrollView";
 import { EditCropRotationScreenProps } from "./navigation/crop-rotations-routes";
-import { Caption1, H2, H3 } from "@/theme/Typography";
-import {
-  getUsageCodeSelectData,
-  rotationUsageHint,
-} from "@/features/plots/usage-codes";
+import { H2, H3 } from "@/theme/Typography";
+import { getUsageCodeSelectData } from "@/features/plots/usage-codes";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -30,7 +28,7 @@ type FormValues = {
   fromDate: Date;
   toDate?: Date | null;
   sowingDate?: Date | null;
-  // usage code override as select value, undefined = the crop's default
+  // usage code as select value, preselected from the crop's default
   usage?: string;
 };
 
@@ -72,6 +70,15 @@ export function EditCropRotationScreen({
         }
       : undefined,
   });
+  // Picking another crop preselects its default usage code, the rotation always stores its own code
+  useEffect(() => {
+    const subscription = watch((formValues, { name, type }) => {
+      if (name !== "cropId" || type !== "change") return;
+      const selectedCrop = crops?.find((crop) => crop.id === formValues.cropId);
+      setValue("usage", selectedCrop?.usage?.toString(), { shouldDirty: true });
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setValue, crops]);
   // Asks before leaving with unsaved changes
   useDiscardChangesPrompt(isDirty);
   const toDate = watch("toDate");
@@ -173,12 +180,6 @@ export function EditCropRotationScreen({
               clearable
               data={getUsageCodeSelectData(t)}
             />
-            <Caption1 style={{ color: theme.colors.gray2 }}>
-              {rotationUsageHint(
-                t,
-                crops?.find((crop) => crop.id === watch("cropId"))?.usage,
-              )}
-            </Caption1>
           </View>
           <RHDatePicker
             name="fromDate"

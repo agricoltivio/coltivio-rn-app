@@ -852,7 +852,7 @@
     "family": "Familie",
     "waiting_time_in_years": "Wartezeit (Jahre)",
     "usage": "Nutzungscode (Standard)",
-    "usage_hint": "Gilt für Schläge mit dieser Kultur in der Fruchtfolge, falls die Fruchtfolge keinen eigenen Nutzungscode hat."
+    "usage_hint": "Wird bei neuen Fruchtfolgen mit dieser Kultur vorausgewählt."
   },
   "crop_families": {
     "crop_families": "Pflanzenfamilien",
@@ -934,9 +934,7 @@
       "updated_at": "Zuletzt geändert: {{date}}",
       "edit_plots": "Schläge bearbeiten",
       "select_plots_to_edit": "Schläge auswählen, die in diesem Entwurf enthalten sein sollen"
-    },
-    "usage_hint_crop_default": "Leer lassen für den Standard der Kultur: {{usage}}",
-    "usage_hint_no_crop_default": "Die Kultur hat keinen Standard-Nutzungscode."
+    }
   },
   "reports": {
     "field_calendar": {

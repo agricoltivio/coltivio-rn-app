@@ -13,7 +13,7 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
-  // usage code override, undefined = the crop's default
+  // usage code, preselected from the crop's default
   usage?: number;
   // kept so saving (which replaces the rotations) doesn't drop it
   sowingDate?: Date;

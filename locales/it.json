@@ -852,7 +852,7 @@
     "family": "Famiglia",
     "waiting_time_in_years": "Tempo di attesa (anni)",
     "usage": "Codice di utilizzo (predefinito)",
-    "usage_hint": "Vale per i campi con questa coltura nella rotazione, se la rotazione non ha un proprio codice di utilizzo."
+    "usage_hint": "Preselezionato per le nuove rotazioni con questa coltura."
   },
   "crop_families": {
     "crop_families": "Famiglie di colture",
@@ -934,9 +934,7 @@
       "updated_at": "Ultima modifica: {{date}}",
       "edit_plots": "Modifica campi",
       "select_plots_to_edit": "Seleziona i campi da includere in questa bozza"
-    },
-    "usage_hint_crop_default": "Lasciare vuoto per il codice predefinito della coltura: {{usage}}",
-    "usage_hint_no_crop_default": "La coltura non ha un codice di utilizzo predefinito."
+    }
   },
   "reports": {
     "field_calendar": {

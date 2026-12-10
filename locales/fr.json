@@ -852,7 +852,7 @@
     "family": "Famille",
     "waiting_time_in_years": "Temps d'attente (années)",
     "usage": "Code d'utilisation (par défaut)",
-    "usage_hint": "S'applique aux champs avec cette culture dans la rotation, sauf si la rotation a son propre code d'utilisation."
+    "usage_hint": "Présélectionné pour les nouvelles rotations avec cette culture."
   },
   "crop_families": {
     "crop_families": "Familles de cultures",
@@ -934,9 +934,7 @@
       "updated_at": "Dernière modification: {{date}}",
       "edit_plots": "Modifier les champs",
       "select_plots_to_edit": "Sélectionner les champs à inclure dans ce brouillon"
-    },
-    "usage_hint_crop_default": "Laisser vide pour le code par défaut de la culture : {{usage}}",
-    "usage_hint_no_crop_default": "La culture n'a pas de code d'utilisation par défaut."
+    }
   },
   "reports": {
     "field_calendar": {
