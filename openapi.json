@@ -22896,7 +22896,11 @@
         "properties": {
           "name": { "type": "string" },
           "localId": { "type": "string" },
-          "usage": { "type": "number" },
+          "usage": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
           "additionalUsages": { "type": "string" },
           "cuttingDate": {
             "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
