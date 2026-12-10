@@ -40,6 +40,7 @@ export function EditCropScreen({ route, navigation }: EditCropScreenProps) {
           additionalNotes: crop.additionalNotes ?? undefined,
           familyId: crop.familyId ?? undefined,
           waitingTimeInYears: crop.waitingTimeInYears?.toString() ?? undefined,
+          usage: crop.usage?.toString(),
         }
       : undefined,
   });
@@ -49,10 +50,11 @@ export function EditCropScreen({ route, navigation }: EditCropScreenProps) {
   const updateCropMutation = useUpdateCropMutation(() => navigation.goBack());
   const deleteCropMutation = useDeleteCropMutation(() => navigation.goBack());
 
-  function onSubmit({ waitingTimeInYears, ...data }: CropFormValues) {
+  function onSubmit({ waitingTimeInYears, usage, ...data }: CropFormValues) {
     updateCropMutation.mutate({
       id: cropId,
       ...data,
+      usage: usage ? Number(usage) : null,
       waitingTimeInYears: waitingTimeInYears
         ? Number(waitingTimeInYears)
         : null,

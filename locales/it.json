@@ -655,7 +655,9 @@
       "self_intersecting": "I bordi del campo non devono incrociarsi.",
       "invalid_geometry": "Il campo non ha superficie. Disegna almeno tre punti distinti.",
       "save_failed": "Non è stato possibile salvare il campo."
-    }
+    },
+    "usage_from_crop_rotation": "Derivato dalla rotazione colturale attuale.",
+    "usage_creates_rotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
   },
   "field_calendar": {
     "field_calendar": "Calendario dei campi",
@@ -848,7 +850,9 @@
     "no_variety": "Nessuna varietà",
     "crop_in_use_warning": "Questa coltura è in uso e quindi non può essere eliminata.",
     "family": "Famiglia",
-    "waiting_time_in_years": "Tempo di attesa (anni)"
+    "waiting_time_in_years": "Tempo di attesa (anni)",
+    "usage": "Codice di utilizzo (predefinito)",
+    "usage_hint": "Preselezionato per le nuove rotazioni con questa coltura."
   },
   "crop_families": {
     "crop_families": "Famiglie di colture",

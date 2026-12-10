@@ -4,7 +4,7 @@ import { Button } from "@/components/buttons/Button";
 import { Card } from "@/components/card/Card";
 import { ListItem } from "@/components/list/ListItem";
 import { usePermissions } from "@/features/user/users.hooks";
-import { Body, H3, Label } from "@/theme/Typography";
+import { Body, Caption1, H3, Label } from "@/theme/Typography";
 import { formatLocalizedDate } from "@/utils/date";
 import { Ionicons } from "@expo/vector-icons";
 import { NavigationProp } from "@react-navigation/native";
@@ -101,9 +101,7 @@ export function PlotDetailsContent({
           <SummaryItem
             label={t("forms.labels.usagecode")}
             value={plot.usage}
-            onInfoPress={
-              usageName ? () => setUsageInfoVisible(true) : undefined
-            }
+            onInfoPress={() => setUsageInfoVisible(true)}
           />
         )}
         {plot.cuttingDate ? (
@@ -307,7 +305,14 @@ export function PlotDetailsContent({
             <H3>
               {t("forms.labels.usagecode")} {plot.usage}
             </H3>
-            <Body style={{ marginTop: theme.spacing.s }}>{usageName}</Body>
+            {usageName && (
+              <Body style={{ marginTop: theme.spacing.s }}>{usageName}</Body>
+            )}
+            <Caption1
+              style={{ marginTop: theme.spacing.s, color: theme.colors.gray2 }}
+            >
+              {t("plots.usage_from_crop_rotation")}
+            </Caption1>
             <Button
               style={{ marginTop: theme.spacing.l }}
               title={t("buttons.close")}

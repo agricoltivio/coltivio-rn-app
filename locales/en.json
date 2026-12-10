@@ -655,7 +655,9 @@
       "self_intersecting": "The edges of the plot must not cross.",
       "invalid_geometry": "The plot has no area. Draw at least three distinct points.",
       "save_failed": "The plot could not be saved."
-    }
+    },
+    "usage_from_crop_rotation": "Derived from the current crop rotation.",
+    "usage_creates_rotation": "Adds a crop rotation for this year with the matching crop."
   },
   "field_calendar": {
     "field_calendar": "Field calendar",
@@ -848,7 +850,9 @@
     "no_variety": "No variety",
     "crop_in_use_warning": "This crop is in use and therefore cannot be deleted.",
     "family": "Family",
-    "waiting_time_in_years": "Waiting time (years)"
+    "waiting_time_in_years": "Waiting time (years)",
+    "usage": "Usage code (default)",
+    "usage_hint": "Preselected for new crop rotations with this crop."
   },
   "crop_families": {
     "crop_families": "Crop families",

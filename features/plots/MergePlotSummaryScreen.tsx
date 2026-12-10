@@ -22,14 +22,12 @@ import { useTheme } from "styled-components/native";
 import { MergePlotSummaryScreenProps } from "./navigation/plots-routes";
 import { plotSaveErrorMessage } from "./plot-geometry";
 import { useFarmPlotsQuery, useMergePlotsMutation } from "./plots.hooks";
-import { getUsageCodeSelectData } from "./usage-codes";
 
 type Strategy = "keep_reference" | "delete_and_migrate";
 
 type MergeFormValues = {
   name: string;
   localId?: string;
-  usage?: string;
   cuttingDate?: Date;
   size: string;
   additionalNotes?: string;
@@ -91,7 +89,6 @@ export function MergePlotSummaryScreen({
       size: mergedSize.toString(),
       strategy: "keep_reference",
       archiveReference: false,
-      usage: primaryPlot?.usage?.toString(),
       cuttingDate: primaryPlot?.cuttingDate
         ? new Date(primaryPlot.cuttingDate)
         : undefined,
@@ -109,7 +106,6 @@ export function MergePlotSummaryScreen({
 
   function onSubmit({
     size,
-    usage,
     cuttingDate,
     strategy,
     archiveReference,
@@ -117,8 +113,9 @@ export function MergePlotSummaryScreen({
   }: MergeFormValues) {
     const base = {
       plotIds,
+      // the merged plot takes over the active crop rotation (and so the usage code) of the primary plot
+      primaryPlotId,
       ...rest,
-      usage: usage ? Number(usage) : undefined,
       cuttingDate: cuttingDate ? toLocalDateString(cuttingDate) : undefined,
       geometry: mergedGeometry,
     };
@@ -212,14 +209,6 @@ export function MergePlotSummaryScreen({
             name="localId"
             control={control}
             label={t("forms.labels.local_id")}
-            optional
-          />
-          <RHSelect
-            name="usage"
-            data={getUsageCodeSelectData(t)}
-            enableSearch
-            control={control}
-            label={t("forms.labels.usage")}
             optional
           />
           <RHDatePicker

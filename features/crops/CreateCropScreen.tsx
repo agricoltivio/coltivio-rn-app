@@ -36,9 +36,14 @@ export function CreateCropScreen({ navigation }: CreateCropScreenProps) {
     }
   });
 
-  function onCreateCrop({ waitingTimeInYears, ...data }: CropFormValues) {
+  function onCreateCrop({
+    waitingTimeInYears,
+    usage,
+    ...data
+  }: CropFormValues) {
     createForageMutation.mutate({
       ...data,
+      usage: usage ? Number(usage) : undefined,
       waitingTimeInYears: waitingTimeInYears
         ? Number(waitingTimeInYears)
         : undefined,

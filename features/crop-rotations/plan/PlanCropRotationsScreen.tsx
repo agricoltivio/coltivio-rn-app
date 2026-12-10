@@ -124,6 +124,10 @@ export function PlanCropRotationsScreen({
         rotations: plan.rotations.map((rotation) => ({
           id: rotation.rotationId,
           cropId: rotation.cropId,
+          usage: rotation.usage,
+          sowingDate: rotation.sowingDate
+            ? toLocalDateString(rotation.sowingDate)
+            : undefined,
           fromDate: toLocalDateString(rotation.fromDate),
           toDate: toLocalDateString(rotation.toDate),
           recurrence: rotation.recurrence

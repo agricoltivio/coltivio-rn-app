@@ -8,7 +8,7 @@ import { RHTextAreaInput } from "@/components/inputs/RHTextAreaInput";
 import { RHTextInput } from "@/components/inputs/RHTextnput";
 import { RHSelect } from "@/components/select/RHSelect";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2 } from "@/theme/Typography";
+import { Caption1, H2 } from "@/theme/Typography";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Alert, View } from "react-native";
@@ -42,6 +42,7 @@ export function AddPlotSummaryScreen({
   const {
     control,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<AddPlotFormValues>({
     defaultValues: {
@@ -111,14 +112,23 @@ export function AddPlotSummaryScreen({
             label={t("forms.labels.local_id")}
             optional
           />
-          <RHSelect
-            name="usage"
-            data={getUsageCodeSelectData(t)}
-            enableSearch
-            control={control}
-            label={t("forms.labels.usage")}
-            optional
-          />
+          <View>
+            <RHSelect
+              name="usage"
+              data={getUsageCodeSelectData(t)}
+              enableSearch
+              clearable
+              control={control}
+              label={t("forms.labels.usage")}
+              optional
+            />
+            {/* the API gives the new plot a current-year crop rotation with the crop for this code */}
+            {watch("usage") && (
+              <Caption1 style={{ color: theme.colors.gray2 }}>
+                {t("plots.usage_creates_rotation")}
+              </Caption1>
+            )}
+          </View>
           <RHDatePicker
             name="cuttingDate"
             control={control}
