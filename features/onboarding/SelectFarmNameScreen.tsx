@@ -24,6 +24,7 @@ export function SelectFarmNameScreen({
   return (
     <ContentView headerVisible={false}>
       <ScrollView
+        keyboardAware
         contentContainerStyle={{ justifyContent: "center", flexGrow: 1 }}
       >
         <FarmNamePage
