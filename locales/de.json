@@ -1798,6 +1798,7 @@
     "n_heats_plural": "{{count}} Einträge"
   },
   "journal": {
+    "photos": "Fotos",
     "title": "Tagebuch",
     "tab_entries": "Einträge",
     "tab_precipitation": "Niederschlag",

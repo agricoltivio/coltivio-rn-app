@@ -3,7 +3,8 @@ import { BottomActionContainer } from "@/components/containers/BottomActionConta
 import { CloseButton } from "@/components/buttons/CloseButton";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2, H3, Subtitle } from "@/theme/Typography";
+import { Body, H2, Subtitle } from "@/theme/Typography";
+import { Ionicons } from "@expo/vector-icons";
 import { useAnimalByIdQuery } from "./animals.hooks";
 import { formatLocalizedDate } from "@/utils/date";
 import Constants from "expo-constants";
@@ -12,6 +13,7 @@ import {
   Dimensions,
   Modal,
   StatusBar,
+  StyleSheet,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -64,6 +66,7 @@ export function AnimalJournalEntryScreen({
     ]);
   }
   const insets = useSafeAreaInsets();
+  const metaTextStyle = { fontSize: 15, color: theme.colors.gray2 };
 
   const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
   // Two columns with gap and horizontal padding
@@ -125,44 +128,69 @@ export function AnimalJournalEntryScreen({
             </View>
           )}
         </View>
-        {animal && <H3>{animal.name}</H3>}
 
+        {/* Date and the animal/plot the entry belongs to */}
         <View
           style={{
-            alignSelf: "flex-start",
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: theme.spacing.xs,
             marginTop: theme.spacing.s,
-            paddingHorizontal: 10,
-            paddingVertical: 4,
-            borderRadius: 20,
-            backgroundColor: theme.colors.gray4,
           }}
         >
-          <Subtitle style={{ color: theme.colors.gray1, fontSize: 13 }}>
+          <Ionicons
+            name="calendar-outline"
+            size={15}
+            color={theme.colors.gray2}
+          />
+          <Body style={metaTextStyle}>
             {formatLocalizedDate(new Date(entry.date), locale)}
-          </Subtitle>
+          </Body>
+          {animal && (
+            <>
+              <Body style={metaTextStyle}>·</Body>
+              <Ionicons
+                name="paw-outline"
+                size={15}
+                color={theme.colors.gray2}
+              />
+              <Body style={metaTextStyle}>{animal.name}</Body>
+            </>
+          )}
         </View>
+        <View
+          style={{
+            height: StyleSheet.hairlineWidth,
+            backgroundColor: theme.colors.gray4,
+            marginVertical: theme.spacing.m,
+          }}
+        />
 
         {entry.content ? (
-          <View
-            style={{
-              marginTop: theme.spacing.m,
-              backgroundColor: theme.colors.white,
-              borderRadius: theme.radii.m,
-              padding: theme.spacing.m,
-              borderWidth: 1,
-              borderColor: theme.colors.gray3,
-            }}
+          <Body
+            selectable
+            style={{ color: theme.colors.gray0, lineHeight: 26 }}
           >
-            <Subtitle style={{ color: theme.colors.gray1, lineHeight: 22 }}>
-              {entry.content}
-            </Subtitle>
-          </View>
+            {entry.content}
+          </Body>
         ) : null}
 
         {entry.images.length > 0 && (
+          <Subtitle
+            style={{
+              fontSize: 13,
+              color: theme.colors.gray2,
+              marginTop: theme.spacing.l,
+            }}
+          >
+            {t("journal.photos")}
+          </Subtitle>
+        )}
+        {entry.images.length > 0 && (
           <View
             style={{
-              marginTop: theme.spacing.l,
+              marginTop: theme.spacing.s,
               flexDirection: "row",
               flexWrap: "wrap",
               gap,

@@ -1798,6 +1798,7 @@
     "n_heats_plural": "{{count}} entrées"
   },
   "journal": {
+    "photos": "Photos",
     "title": "Carnet",
     "tab_entries": "Entrées",
     "tab_precipitation": "Précipitations",
