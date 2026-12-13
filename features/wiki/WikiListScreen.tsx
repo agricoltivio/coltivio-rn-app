@@ -41,6 +41,7 @@ function stripMarkdown(markdown: string): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links keep their text
     .replace(/^\s{0,3}#{1,6}\s.*$/gm, "") // headings, they often repeat the title
+    .replace(/^\s*\|.*$/gm, "") // table rows
     .replace(/^\s{0,3}(>|[-*+]|\d+\.)\s+/gm, "") // quotes, list markers
     .replace(/[*_`~|]/g, "")
     .replace(/\s+/g, " ")
@@ -103,7 +104,8 @@ export function WikiListScreen({ navigation }: WikiListScreenProps) {
 
     for (const entry of publicEntries ?? []) {
       seenIds.add(entry.id);
-      merged.push({ ...entry, isPrivate: false });
+      // The public list also contains the farm's own private entries
+      merged.push({ ...entry, isPrivate: entry.visibility === "private" });
     }
     for (const entry of myEntries ?? []) {
       if (!seenIds.has(entry.id)) {
@@ -116,13 +118,18 @@ export function WikiListScreen({ navigation }: WikiListScreenProps) {
       ? merged.filter((e) => e.isPrivate)
       : merged;
 
-    // Client-side search filter by title
+    // Client-side search filter by title and tag names
+    const lowerSearchText = searchText.toLowerCase();
     const searchFiltered = searchText
       ? visibilityFiltered.filter((entry) => {
           const translation = findTranslation(entry.translations, locale);
-          return translation?.title
+          const titleMatches = translation?.title
             .toLowerCase()
-            .includes(searchText.toLowerCase());
+            .includes(lowerSearchText);
+          const tagMatches = entry.tags.some((entryTag) =>
+            entryTag.tag.name.toLowerCase().includes(lowerSearchText),
+          );
+          return titleMatches || tagMatches;
         })
       : visibilityFiltered;
 

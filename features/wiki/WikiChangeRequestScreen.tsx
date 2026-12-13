@@ -2,14 +2,18 @@ import { AppLocale, isAppLocale } from "@/locales/i18n";
 import { WikiTranslationInput } from "@/api/wiki.api";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H3 } from "@/theme/Typography";
+import { H2 } from "@/theme/Typography";
+import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import React, { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { TouchableOpacity, View } from "react-native";
-import styled, { useTheme } from "styled-components/native";
+import { View } from "react-native";
+import { useTheme } from "styled-components/native";
 import { TextInput } from "@/components/inputs/TextInput";
 import { MarkdownEditor } from "./components/MarkdownEditor";
+import { WikiLocaleTabs } from "./components/WikiLocaleTabs";
+import { Button } from "@/components/buttons/Button";
+import { Text } from "@/components/text/Text";
 import {
   useCreateChangeRequestMutation,
   useWikiDetailQuery,
@@ -50,6 +54,7 @@ export function WikiChangeRequestScreen({
     control,
     handleSubmit,
     setValue,
+    watch,
   } = useForm<FormValues>({
     defaultValues: {
       de_title: "",
@@ -104,27 +109,42 @@ export function WikiChangeRequestScreen({
   }
 
   const isPending = createChangeRequestMutation.isPending;
+  // Locales with a title or body, marked in the tabs
+  const formValues = watch();
+  const filledLocales = LOCALES.filter(
+    (loc) =>
+      formValues[`${loc}_title`]?.trim() || formValues[`${loc}_body`]?.trim(),
+  );
 
   return (
-    <ContentView headerVisible>
+    <ContentView
+      headerVisible
+      footerComponent={
+        <BottomActionContainer>
+          <Button
+            title={t("wiki.propose_changes")}
+            onPress={handleSubmit(onSubmit)}
+            disabled={isPending}
+            loading={isPending}
+          />
+        </BottomActionContainer>
+      }
+    >
       <ScrollView keyboardAware>
+        <H2>{t("wiki.propose_changes")}</H2>
         <View
-          style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
+          style={{
+            gap: theme.spacing.m,
+            marginTop: theme.spacing.m,
+            paddingBottom: theme.spacing.xxl,
+          }}
         >
-          {/* Locale tab switcher */}
-          <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
-            {LOCALES.map((loc) => (
-              <LocaleTab
-                key={loc}
-                active={activeLocale === loc}
-                onPress={() => setActiveLocale(loc)}
-              >
-                <LocaleTabLabel active={activeLocale === loc}>
-                  {loc.toUpperCase()}
-                </LocaleTabLabel>
-              </LocaleTab>
-            ))}
-          </View>
+          <WikiLocaleTabs
+            locales={LOCALES}
+            activeLocale={activeLocale}
+            onChange={setActiveLocale}
+            filledLocales={filledLocales}
+          />
 
           {LOCALES.map((loc) => (
             <View
@@ -135,9 +155,9 @@ export function WikiChangeRequestScreen({
               }}
             >
               {loc === "de" && (
-                <H3 style={{ color: theme.colors.gray2, fontSize: 12 }}>
+                <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
                   {t("wiki.required_locale_hint")}
-                </H3>
+                </Text>
               )}
               <Controller
                 control={control}
@@ -175,44 +195,8 @@ export function WikiChangeRequestScreen({
               />
             </View>
           ))}
-
-          <TouchableOpacity
-            onPress={() => handleSubmit(onSubmit)()}
-            disabled={isPending}
-            style={{
-              backgroundColor: theme.colors.buttonPrimary,
-              borderRadius: theme.radii.m,
-              paddingVertical: theme.spacing.m,
-              alignItems: "center",
-              opacity: isPending ? 0.6 : 1,
-            }}
-          >
-            <SubmitLabel>{t("wiki.propose_changes")}</SubmitLabel>
-          </TouchableOpacity>
         </View>
       </ScrollView>
     </ContentView>
   );
 }
-
-const LocaleTab = styled(TouchableOpacity)<{ active: boolean }>`
-  flex: 1;
-  padding-vertical: ${({ theme }) => theme.spacing.s}px;
-  align-items: center;
-  border-radius: ${({ theme }) => theme.radii.s}px;
-  background-color: ${({ theme, active }) =>
-    active ? theme.colors.buttonPrimary : theme.colors.gray5};
-`;
-
-const LocaleTabLabel = styled.Text<{ active: boolean }>`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme, active }) =>
-    active ? theme.colors.white : theme.colors.gray1};
-`;
-
-const SubmitLabel = styled.Text`
-  color: ${({ theme }) => theme.colors.white};
-  font-size: 16px;
-  font-weight: 600;
-`;

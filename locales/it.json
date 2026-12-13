@@ -1553,7 +1553,12 @@
       "step3_body": "Condividi le tue voci con la community. Passano attraverso un processo di revisione prima di essere pubblicate.",
       "step4_heading": "Proposte e impostazioni",
       "step4_body": "L'icona del documento mostra le tue proposte e il loro stato. L'icona delle impostazioni ti permette di mostrare solo le voci private."
-    }
+    },
+    "new_entry": "Nuova voce",
+    "edit_entry": "Modifica voce",
+    "type_new_entry": "Nuova voce",
+    "type_change_request": "Modifica",
+    "your_change_request": "La tua proposta"
   },
   "membership": {
     "title": "Iscrizione all'associazione",

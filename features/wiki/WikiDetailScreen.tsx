@@ -5,12 +5,20 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { IonIconButton } from "@/components/buttons/IconButton";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
-import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useUserQuery } from "@/features/user/users.hooks";
 import { Ionicons } from "@expo/vector-icons";
 import { formatLocalizedDate } from "@/utils/date";
 import { Text } from "@/components/text/Text";
 import { WikiMarkdown } from "@/features/wiki/components/WikiMarkdown";
-import styled, { useTheme } from "styled-components/native";
+import { useTheme } from "styled-components/native";
+import { Button } from "@/components/buttons/Button";
 import {
   useDeleteWikiEntryMutation,
   useSubmitWikiEntryMutation,
@@ -32,6 +40,7 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
   const theme = useTheme();
+  const { user } = useUserQuery();
   const { entryId } = route.params;
   const { entry, isLoading } = useWikiDetailQuery(entryId);
 
@@ -73,6 +82,26 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
     typeof updatedAtValue === "string" ? new Date(updatedAtValue) : null;
   const metaTextStyle = { fontSize: 15, color: theme.colors.gray2 };
 
+  // Status of the caller's own open proposal for this entry (new entry submission or edit)
+  const ownActiveCR =
+    activeCR && user && activeCR.submittedBy === user.id ? activeCR : null;
+  const ownCRStatusLabel =
+    ownActiveCR?.status === "changes_requested"
+      ? t("wiki.changes_requested")
+      : ownActiveCR?.status === "under_review"
+        ? t("wiki.status.under_review")
+        : t("wiki.status.draft");
+  const ownCRColor =
+    ownActiveCR?.status === "changes_requested"
+      ? theme.colors.amber
+      : theme.colors.blue;
+  const ownCRIcon =
+    ownActiveCR?.status === "changes_requested"
+      ? "alert-circle-outline"
+      : ownActiveCR?.status === "under_review"
+        ? "hourglass-outline"
+        : "create-outline";
+
   function onPublishPress() {
     Alert.alert(t("wiki.share"), t("wiki.share_confirm"), [
       { text: t("buttons.cancel"), style: "cancel" },
@@ -97,13 +126,12 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
       footerComponent={
         showShareButton ? (
           <BottomActionContainer>
-            <FooterButton
+            <Button
+              title={t("wiki.share")}
               onPress={onPublishPress}
               disabled={submitMutation.isPending}
-              style={{ opacity: submitMutation.isPending ? 0.6 : 1 }}
-            >
-              <ActionLabel>{t("wiki.share")}</ActionLabel>
-            </FooterButton>
+              loading={submitMutation.isPending}
+            />
           </BottomActionContainer>
         ) : undefined
       }
@@ -212,6 +240,33 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
               </>
             )}
           </View>
+
+          {entry.tags.length > 0 && (
+            <View
+              style={{
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap: theme.spacing.xs,
+                marginTop: theme.spacing.s,
+              }}
+            >
+              {entry.tags.map((entryTag) => (
+                <View
+                  key={entryTag.id}
+                  style={{
+                    backgroundColor: "rgba(0, 0, 0, 0.05)",
+                    borderRadius: theme.radii.xxl,
+                    paddingHorizontal: 10,
+                    paddingVertical: 4,
+                  }}
+                >
+                  <Text style={{ fontSize: 13, color: theme.colors.gray1 }}>
+                    #{entryTag.tag.name}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
         </View>
         <View
           style={{
@@ -221,21 +276,47 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
           }}
         />
 
+        {ownActiveCR && (
+          <TouchableOpacity
+            activeOpacity={0.7}
+            onPress={() =>
+              navigation.navigate("WikiChangeRequestDraft", {
+                changeRequestId: ownActiveCR.id,
+              })
+            }
+            style={{
+              // 1A = ~10% opacity of the status color
+              backgroundColor: `${ownCRColor}1A`,
+              borderRadius: theme.radii.m,
+              paddingVertical: theme.spacing.s,
+              paddingHorizontal: theme.spacing.m,
+              marginBottom: theme.spacing.m,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: theme.spacing.s,
+            }}
+          >
+            <Ionicons name={ownCRIcon} size={20} color={ownCRColor} />
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 15,
+                fontWeight: "500",
+                color: theme.colors.gray0,
+              }}
+            >
+              {`${t("wiki.your_change_request")}: ${ownCRStatusLabel}`}
+            </Text>
+            <Ionicons
+              name="chevron-forward"
+              size={18}
+              color={theme.colors.gray2}
+            />
+          </TouchableOpacity>
+        )}
+
         <WikiMarkdown>{entryTranslation?.body ?? ""}</WikiMarkdown>
       </ScrollView>
     </ContentView>
   );
 }
-
-const FooterButton = styled.TouchableOpacity`
-  background-color: ${({ theme }) => theme.colors.buttonPrimary};
-  border-radius: ${({ theme }) => theme.radii.m}px;
-  padding-vertical: ${({ theme }) => theme.spacing.m}px;
-  align-items: center;
-`;
-
-const ActionLabel = styled.Text`
-  color: ${({ theme }) => theme.colors.white};
-  font-size: 16px;
-  font-weight: 600;
-`;

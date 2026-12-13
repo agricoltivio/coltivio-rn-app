@@ -1553,7 +1553,12 @@
       "step3_body": "Partage tes entrées avec la communauté. Elles passent par une révision avant d'être publiées.",
       "step4_heading": "Soumissions et paramètres",
       "step4_body": "L'icône document affiche tes soumissions et leur statut. L'icône paramètres permet d'afficher uniquement tes entrées privées."
-    }
+    },
+    "new_entry": "Nouvelle entrée",
+    "edit_entry": "Modifier l'entrée",
+    "type_new_entry": "Nouvelle entrée",
+    "type_change_request": "Modification",
+    "your_change_request": "Ta proposition"
   },
   "membership": {
     "title": "Adhésion à l'association",
