@@ -110,7 +110,11 @@ export function EditFertilizerScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView showHeaderOnScroll headerTitleOnScroll={fertilizer.name}>
+      <ScrollView
+        keyboardAware
+        showHeaderOnScroll
+        headerTitleOnScroll={fertilizer.name}
+      >
         <H2>{fertilizer.name}</H2>
         {inUse ? (
           <Card

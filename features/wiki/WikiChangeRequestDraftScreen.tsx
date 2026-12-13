@@ -171,7 +171,7 @@ export function WikiChangeRequestDraftScreen({
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <ScrollView>
+        <ScrollView keyboardAware>
           <View
             style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
           >

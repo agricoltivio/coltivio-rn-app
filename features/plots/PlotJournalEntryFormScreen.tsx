@@ -256,7 +256,7 @@ export function PlotJournalEntryFormScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView>
+      <ScrollView keyboardAware>
         <H2>
           {isEditMode
             ? t("animals.edit_journal_entry")

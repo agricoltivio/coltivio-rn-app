@@ -114,7 +114,11 @@ export function EditCropScreen({ route, navigation }: EditCropScreenProps) {
         </BottomActionContainer>
       }
     >
-      <ScrollView showHeaderOnScroll headerTitleOnScroll={crop.name}>
+      <ScrollView
+        keyboardAware
+        showHeaderOnScroll
+        headerTitleOnScroll={crop.name}
+      >
         <H2>{crop.name}</H2>
         {inUse ? (
           <Card

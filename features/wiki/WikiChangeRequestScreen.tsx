@@ -107,7 +107,7 @@ export function WikiChangeRequestScreen({
 
   return (
     <ContentView headerVisible>
-      <ScrollView>
+      <ScrollView keyboardAware>
         <View
           style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
         >

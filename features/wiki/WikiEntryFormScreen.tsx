@@ -169,7 +169,7 @@ export function WikiEntryFormScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView>
+      <ScrollView keyboardAware>
         <View
           style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
         >

@@ -62,6 +62,7 @@ export function CreateCropFamilyScreen({
       }
     >
       <ScrollView
+        keyboardAware
         showHeaderOnScroll
         headerTitleOnScroll={t("crop_families.new_crop_family")}
       >

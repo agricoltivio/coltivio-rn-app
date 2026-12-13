@@ -102,6 +102,7 @@ export function InviteUserScreen() {
   return (
     <ContentView>
       <ScrollView
+        keyboardAware
         headerTitleOnScroll={t("farm.invite_user")}
         showHeaderOnScroll
       >

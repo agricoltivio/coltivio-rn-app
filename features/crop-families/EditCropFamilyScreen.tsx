@@ -115,7 +115,11 @@ export function EditCropFamilyScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView showHeaderOnScroll headerTitleOnScroll={cropFamily.name}>
+      <ScrollView
+        keyboardAware
+        showHeaderOnScroll
+        headerTitleOnScroll={cropFamily.name}
+      >
         <H2>{cropFamily.name}</H2>
         {inUse ? (
           <Card
