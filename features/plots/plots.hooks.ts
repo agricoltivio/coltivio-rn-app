@@ -50,6 +50,10 @@ export function useCreatePlotMutation(
       queryClient.invalidateQueries({
         queryKey: queryKeys.plots._def,
       });
+      // the API creates (usage code) or copies (split, merge) crop rotations
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.cropRotations._def,
+      });
       onSuccess && onSuccess(plot);
     },
     onError,
@@ -106,6 +110,10 @@ export function useSplitPlotMutation(
       queryClient.invalidateQueries({
         queryKey: queryKeys.plots._def,
       });
+      // the API creates (usage code) or copies (split, merge) crop rotations
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.cropRotations._def,
+      });
       onSuccess && onSuccess(result);
     },
     onError,
@@ -123,6 +131,10 @@ export function useMergePlotsMutation(
     onSuccess: (plot) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.plots._def,
+      });
+      // the API creates (usage code) or copies (split, merge) crop rotations
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.cropRotations._def,
       });
       onSuccess && onSuccess(plot);
     },

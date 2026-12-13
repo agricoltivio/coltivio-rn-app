@@ -13,6 +13,11 @@ export type RotationEntry = {
   fromDate: Date;
   toDate: Date;
   recurrence?: RecurrenceRule;
+  // usage code, preselected from the crop's default. null = none, sent as null so the API doesn't fill in the
+  // crop's default (it does for an omitted field, for older app versions)
+  usage?: number | null;
+  // kept so saving (which replaces the rotations) doesn't drop it
+  sowingDate?: Date;
 };
 
 export type PlotRotationPlan = {
@@ -81,6 +86,8 @@ export const usePlanCropRotationsStore = create<PlanCropRotationsStore>(
             cropId: r.cropId,
             fromDate: new Date(r.fromDate),
             toDate: new Date(r.toDate),
+            usage: r.usage,
+            sowingDate: r.sowingDate ? new Date(r.sowingDate) : undefined,
             recurrence: apiRecurrence
               ? {
                   interval: apiRecurrence.interval,

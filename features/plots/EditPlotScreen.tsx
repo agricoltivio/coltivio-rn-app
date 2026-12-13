@@ -12,8 +12,6 @@ import { BottomActionContainer } from "@/components/containers/BottomActionConta
 import { Button } from "@/components/buttons/Button";
 import { useTranslation } from "react-i18next";
 import { RHDatePicker } from "@/components/inputs/RHDatePicker";
-import { RHSelect } from "@/components/select/RHSelect";
-import { getUsageCodeSelectData } from "./usage-codes";
 import { RHTextAreaInput } from "@/components/inputs/RHTextAreaInput";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 
@@ -21,7 +19,6 @@ type EditPlotFormValues = {
   name: string;
   additionalNotes?: string;
   localId?: string;
-  usage?: string;
   cuttingDate?: Date;
   size: string;
 };
@@ -55,7 +52,6 @@ export function EditPlotScreen({
           name: plot.name,
           additionalNotes: plot.additionalNotes ?? undefined,
           size: plot.size.toString(),
-          usage: plot.usage?.toString(),
           localId: plot.localId ?? undefined,
           cuttingDate: plot.cuttingDate
             ? new Date(plot.cuttingDate)
@@ -103,14 +99,12 @@ export function EditPlotScreen({
     );
   }
 
-  function onSubmit({ size, usage, ...rest }: EditPlotFormValues) {
+  function onSubmit({ size, ...rest }: EditPlotFormValues) {
     updatePlotMutation.mutate({
       plotId,
       data: {
         ...rest,
         size: Number(size),
-        // No usage code set: leave it out, Number(undefined) is NaN and is sent as null
-        usage: usage ? Number(usage) : undefined,
         cuttingDate: rest.cuttingDate
           ? toLocalDateString(rest.cuttingDate)
           : null,
@@ -187,14 +181,6 @@ export function EditPlotScreen({
             name="localId"
             control={control}
             label={t("forms.labels.local_id")}
-            optional
-          />
-          <RHSelect
-            name="usage"
-            data={getUsageCodeSelectData(t)}
-            enableSearch
-            control={control}
-            label={t("forms.labels.usage")}
             optional
           />
           <RHDatePicker

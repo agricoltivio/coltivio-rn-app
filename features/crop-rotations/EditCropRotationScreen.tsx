@@ -7,6 +7,8 @@ import { Switch } from "@/components/inputs/Switch";
 import { ScrollView } from "@/components/views/ScrollView";
 import { EditCropRotationScreenProps } from "./navigation/crop-rotations-routes";
 import { H2, H3 } from "@/theme/Typography";
+import { getUsageCodeSelectData } from "@/features/plots/usage-codes";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -26,6 +28,8 @@ type FormValues = {
   fromDate: Date;
   toDate?: Date | null;
   sowingDate?: Date | null;
+  // usage code as select value, preselected from the crop's default
+  usage?: string;
 };
 
 export function EditCropRotationScreen({
@@ -62,18 +66,35 @@ export function EditCropRotationScreen({
           sowingDate: cropRotation.sowingDate
             ? new Date(cropRotation.sowingDate)
             : null,
+          usage: cropRotation.usage?.toString(),
         }
       : undefined,
   });
+  // Picking another crop preselects its default usage code, the rotation always stores its own code
+  useEffect(() => {
+    const subscription = watch((formValues, { name, type }) => {
+      if (name !== "cropId" || type !== "change") return;
+      const selectedCrop = crops?.find((crop) => crop.id === formValues.cropId);
+      setValue("usage", selectedCrop?.usage?.toString(), { shouldDirty: true });
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setValue, crops]);
   // Asks before leaving with unsaved changes
   useDiscardChangesPrompt(isDirty);
   const toDate = watch("toDate");
   const isPermanent = isInfiniteDate(toDate || new Date());
 
-  function onSubmit({ cropId, fromDate, toDate, sowingDate }: FormValues) {
+  function onSubmit({
+    cropId,
+    fromDate,
+    toDate,
+    sowingDate,
+    usage,
+  }: FormValues) {
     updatePlotCropRotationMutation.mutate({
       rotationId,
       cropId,
+      usage: usage ? Number(usage) : null,
       fromDate: toLocalDateString(fromDate),
       toDate: toDate ? toLocalDateString(toDate) : undefined,
       sowingDate: sowingDate ? toLocalDateString(sowingDate) : undefined,
@@ -149,6 +170,17 @@ export function EditCropRotationScreen({
               })) ?? []
             }
           />
+          <View>
+            <RHSelect
+              name="usage"
+              control={control}
+              label={t("forms.labels.usagecode")}
+              optional
+              enableSearch
+              clearable
+              data={getUsageCodeSelectData(t)}
+            />
+          </View>
           <RHDatePicker
             name="fromDate"
             control={control}

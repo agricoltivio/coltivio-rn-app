@@ -15,6 +15,7 @@ import { ScrollView } from "@/components/views/ScrollView";
 import { H2, H3 } from "@/theme/Typography";
 import { useCropsQuery } from "@/features/crops/crops.hooks";
 import { useFarmPlotsQuery } from "@/features/plots/plots.hooks";
+import { getUsageCodeSelectData } from "@/features/plots/usage-codes";
 import { usePermissions } from "@/features/user/users.hooks";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 import { confirmDelete } from "@/utils/confirmDelete";
@@ -52,6 +53,8 @@ export function EditPlanRotationScreen({
     null;
 
   const [cropId, setCropId] = useState(rotation?.cropId ?? "");
+  // usage code as select value, preselected from the crop's default when picking a crop
+  const [usage, setUsage] = useState(rotation?.usage?.toString() ?? "");
   const [fromDate, setFromDate] = useState(rotation?.fromDate ?? new Date());
   const [toDate, setToDate] = useState(rotation?.toDate ?? new Date());
   const [hasRecurrence, setHasRecurrence] = useState(!!rotation?.recurrence);
@@ -115,6 +118,8 @@ export function EditPlanRotationScreen({
       entryId: rotation?.entryId ?? `new-${Date.now()}`,
       rotationId: rotation?.rotationId,
       cropId,
+      usage: usage ? Number(usage) : null,
+      sowingDate: rotation?.sowingDate,
       fromDate,
       toDate,
       recurrence,
@@ -191,7 +196,13 @@ export function EditPlanRotationScreen({
                 label={t("crops.crop")}
                 value={cropId}
                 data={cropOptions}
-                onChange={withChange(setCropId)}
+                onChange={withChange((selectedCropId: string) => {
+                  setCropId(selectedCropId);
+                  const selectedCrop = crops?.find(
+                    (crop) => crop.id === selectedCropId,
+                  );
+                  setUsage(selectedCrop?.usage?.toString() ?? "");
+                })}
                 enableSearch
               />
             </View>
@@ -201,6 +212,17 @@ export function EditPlanRotationScreen({
               iconSize={25}
               type="accent"
               onPress={() => navigation.navigate("CreateCrop")}
+            />
+          </View>
+          <View>
+            <Select
+              label={t("forms.labels.usagecode")}
+              value={usage}
+              data={getUsageCodeSelectData(t)}
+              onChange={withChange(setUsage)}
+              onClear={usage ? withChange(() => setUsage("")) : undefined}
+              enableSearch
+              optional
             />
           </View>
           <DatePicker
