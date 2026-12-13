@@ -129,7 +129,7 @@ export function AnimalJournalEntryScreen({
           )}
         </View>
 
-        {/* Date and the animal/plot the entry belongs to */}
+        {/* Date and the animal the entry belongs to */}
         <View
           style={{
             flexDirection: "row",
@@ -159,13 +159,15 @@ export function AnimalJournalEntryScreen({
             </>
           )}
         </View>
-        <View
-          style={{
-            height: StyleSheet.hairlineWidth,
-            backgroundColor: theme.colors.gray4,
-            marginVertical: theme.spacing.m,
-          }}
-        />
+        {(entry.content || entry.images.length > 0) && (
+          <View
+            style={{
+              height: StyleSheet.hairlineWidth,
+              backgroundColor: theme.colors.gray4,
+              marginVertical: theme.spacing.m,
+            }}
+          />
+        )}
 
         {entry.content ? (
           <Body
@@ -177,50 +179,50 @@ export function AnimalJournalEntryScreen({
         ) : null}
 
         {entry.images.length > 0 && (
-          <Subtitle
-            style={{
-              fontSize: 13,
-              color: theme.colors.gray2,
-              marginTop: theme.spacing.l,
-            }}
-          >
-            {t("journal.photos")}
-          </Subtitle>
-        )}
-        {entry.images.length > 0 && (
-          <View
-            style={{
-              marginTop: theme.spacing.s,
-              flexDirection: "row",
-              flexWrap: "wrap",
-              gap,
-            }}
-          >
-            {entry.images.map((item: AnimalJournalImage) => {
-              const resolvedUri = resolveLocalUrl(item.signedUrl);
-              return (
-                <TouchableOpacity
-                  key={item.id}
-                  onPress={() => setFullscreenImage(resolvedUri)}
-                  activeOpacity={0.85}
-                >
-                  <Image
-                    source={{ uri: resolvedUri }}
-                    style={{
-                      width: thumbSize,
-                      height: thumbSize,
-                      borderRadius: theme.radii.m,
-                    }}
-                    contentFit="cover"
-                    // Decode at physical pixel size for sharp rendering on high-DPI screens
-                    contentPosition="center"
-                    transition={150}
-                    cachePolicy="memory-disk"
-                  />
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+          <>
+            <Subtitle
+              style={{
+                fontSize: 13,
+                color: theme.colors.gray2,
+                marginTop: entry.content ? theme.spacing.l : 0,
+              }}
+            >
+              {t("journal.photos")}
+            </Subtitle>
+            <View
+              style={{
+                marginTop: theme.spacing.s,
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap,
+              }}
+            >
+              {entry.images.map((item: AnimalJournalImage) => {
+                const resolvedUri = resolveLocalUrl(item.signedUrl);
+                return (
+                  <TouchableOpacity
+                    key={item.id}
+                    onPress={() => setFullscreenImage(resolvedUri)}
+                    activeOpacity={0.85}
+                  >
+                    <Image
+                      source={{ uri: resolvedUri }}
+                      style={{
+                        width: thumbSize,
+                        height: thumbSize,
+                        borderRadius: theme.radii.m,
+                      }}
+                      contentFit="cover"
+                      // Decode at physical pixel size for sharp rendering on high-DPI screens
+                      contentPosition="center"
+                      transition={150}
+                      cachePolicy="memory-disk"
+                    />
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </>
         )}
       </ScrollView>
 
