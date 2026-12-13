@@ -4,12 +4,14 @@ import {
   Image,
   PixelRatio,
   ScrollView,
+  StyleSheet,
   View,
   useWindowDimensions,
 } from "react-native";
 import { Text } from "@/components/text/Text";
 import Markdown, { type MarkdownProps } from "react-native-markdown-display";
 import type { PropsWithChildren } from "react";
+import { useTheme } from "styled-components/native";
 
 // Replace localhost/127.0.0.1 with the LAN IP so images load on a physical device
 function resolveLocalUrl(url: string): string {
@@ -54,6 +56,8 @@ function MarkdownImage({
           width: maxWidth,
           height: maxWidth * (9 / 16),
           alignSelf: "flex-start",
+          borderRadius: 8,
+          marginVertical: 8,
         }}
         resizeMode="contain"
       />
@@ -75,6 +79,8 @@ function MarkdownImage({
         width: displayWidth,
         height: displayHeight,
         alignSelf: "flex-start",
+        borderRadius: 8,
+        marginVertical: 8,
       }}
       resizeMode="contain"
       accessible={!!alt}
@@ -132,7 +138,76 @@ export function WikiMarkdown({
   style,
   ...props
 }: PropsWithChildren<MarkdownProps>) {
-  const mergedStyle = { ...defaultTableStyle, ...style };
+  const theme = useTheme();
+  // Reading styles shared by the detail screen and the editor preview
+  const defaultReadingStyle: MarkdownProps["style"] = {
+    body: { color: theme.colors.gray0, fontSize: 17, lineHeight: 26 },
+    heading1: {
+      color: theme.colors.gray0,
+      fontSize: 26,
+      lineHeight: 32,
+      fontWeight: "700",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    heading2: {
+      color: theme.colors.gray0,
+      fontSize: 22,
+      lineHeight: 28,
+      fontWeight: "700",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    heading3: {
+      color: theme.colors.gray0,
+      fontSize: 19,
+      lineHeight: 25,
+      fontWeight: "600",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    paragraph: { marginTop: 0, marginBottom: 12 },
+    bullet_list: { marginBottom: 12 },
+    ordered_list: { marginBottom: 12 },
+    list_item: { marginBottom: 4 },
+    blockquote: {
+      backgroundColor: theme.colors.gray5,
+      borderLeftWidth: 3,
+      borderLeftColor: theme.colors.amber,
+      borderRadius: 6,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      marginVertical: 8,
+    },
+    code_inline: {
+      backgroundColor: theme.colors.gray5,
+      borderRadius: 4,
+      borderWidth: 0,
+    },
+    code_block: {
+      backgroundColor: theme.colors.gray5,
+      borderRadius: 8,
+      borderWidth: 0,
+      padding: 12,
+    },
+    fence: {
+      backgroundColor: theme.colors.gray5,
+      borderRadius: 8,
+      borderWidth: 0,
+      padding: 12,
+    },
+    hr: {
+      backgroundColor: theme.colors.gray4,
+      height: StyleSheet.hairlineWidth,
+      marginVertical: 16,
+    },
+    link: { color: theme.colors.amber },
+  };
+  const mergedStyle = {
+    ...defaultReadingStyle,
+    ...defaultTableStyle,
+    ...style,
+  };
   return (
     <Markdown
       rules={{ ...imageRule, ...tableRule, ...rules }}

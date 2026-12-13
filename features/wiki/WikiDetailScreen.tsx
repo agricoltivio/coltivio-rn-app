@@ -5,13 +5,9 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { IonIconButton } from "@/components/buttons/IconButton";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  View,
-} from "react-native";
+import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { formatLocalizedDate } from "@/utils/date";
 import { Text } from "@/components/text/Text";
 import { WikiMarkdown } from "@/features/wiki/components/WikiMarkdown";
 import styled, { useTheme } from "styled-components/native";
@@ -71,6 +67,11 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
   // Share button only shown for private drafts with no active CR — once a CR exists, the revision
   // cycle happens entirely in WikiChangeRequestDraftScreen.
   const showShareButton = isEditable && !activeCR;
+  // The translation's own timestamp, falling back to the entry's
+  const updatedAtValue = entryTranslation?.updatedAt ?? entry.updatedAt;
+  const updatedAt =
+    typeof updatedAtValue === "string" ? new Date(updatedAtValue) : null;
+  const metaTextStyle = { fontSize: 15, color: theme.colors.gray2 };
 
   function onPublishPress() {
     Alert.alert(t("wiki.share"), t("wiki.share_confirm"), [
@@ -107,122 +108,124 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
         ) : undefined
       }
     >
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <ScrollView
+        showHeaderOnScroll
+        headerTitleOnScroll={entryTranslation?.title ?? ""}
       >
-        <ScrollView
-          showHeaderOnScroll
-          headerTitleOnScroll={entryTranslation?.title ?? ""}
-        >
-          <View style={{ marginBottom: theme.spacing.m }}>
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-              }}
-            >
-              <H2 style={{ flex: 1, marginRight: theme.spacing.s }}>
-                {entryTranslation?.title ?? ""}
-              </H2>
-              {isEditable && (
-                <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
-                  <IonIconButton
-                    icon="create-outline"
-                    type="accent"
-                    iconSize={24}
-                    color={theme.colors.primary}
-                    onPress={() =>
-                      navigation.navigate("WikiEntryForm", { entryId })
-                    }
-                  />
-                  <IonIconButton
-                    icon="trash-outline"
-                    type="danger"
-                    iconSize={24}
-                    onPress={onDeletePress}
-                  />
-                </View>
-              )}
-              {isPublished && (
+        <View style={{ marginBottom: theme.spacing.m }}>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+            }}
+          >
+            <H2 style={{ flex: 1, marginRight: theme.spacing.s }}>
+              {entryTranslation?.title ?? ""}
+            </H2>
+            {isEditable && (
+              <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
                 <IonIconButton
                   icon="create-outline"
                   type="accent"
                   iconSize={24}
                   color={theme.colors.primary}
-                  onPress={() => {
-                    // Flow B: if there's already a changes_requested CR, edit its proposed translations
-                    if (
-                      activeCR?.type === "change_request" &&
-                      activeCR?.status === "changes_requested"
-                    ) {
-                      navigation.navigate("WikiChangeRequestDraft", {
-                        changeRequestId: activeCR.id,
-                      });
-                    } else {
-                      navigation.navigate("WikiChangeRequest", { entryId });
-                    }
-                  }}
+                  onPress={() =>
+                    navigation.navigate("WikiEntryForm", { entryId })
+                  }
                 />
-              )}
-            </View>
-
-            <View
-              style={{
-                flexDirection: "row",
-                gap: theme.spacing.xs,
-                marginTop: theme.spacing.xs,
-                flexWrap: "wrap",
-              }}
-            >
-              {categoryTranslation && (
-                <Chip>
-                  <Text style={chipTextStyle}>{categoryTranslation.name}</Text>
-                </Chip>
-              )}
-              {isPrivate && (
-                <Chip>
-                  <Text style={chipTextStyle}>{t("wiki.private")}</Text>
-                </Chip>
-              )}
-            </View>
+                <IonIconButton
+                  icon="trash-outline"
+                  type="danger"
+                  iconSize={24}
+                  onPress={onDeletePress}
+                />
+              </View>
+            )}
+            {isPublished && (
+              <IonIconButton
+                icon="create-outline"
+                type="accent"
+                iconSize={24}
+                color={theme.colors.primary}
+                onPress={() => {
+                  // Flow B: if there's already a changes_requested CR, edit its proposed translations
+                  if (
+                    activeCR?.type === "change_request" &&
+                    activeCR?.status === "changes_requested"
+                  ) {
+                    navigation.navigate("WikiChangeRequestDraft", {
+                      changeRequestId: activeCR.id,
+                    });
+                  } else {
+                    navigation.navigate("WikiChangeRequest", { entryId });
+                  }
+                }}
+              />
+            )}
           </View>
 
-          <WikiMarkdown
+          {/* Category, last update and visibility */}
+          <View
             style={{
-              body: {
-                color: theme.colors.primary,
-                fontSize: 16,
-                lineHeight: 24,
-              },
-              heading1: { color: theme.colors.primary, lineHeight: 40 },
-              heading2: { color: theme.colors.primary, lineHeight: 32 },
-              heading3: { color: theme.colors.primary, lineHeight: 28 },
-              link: { color: theme.colors.amber },
+              flexDirection: "row",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: theme.spacing.xs,
+              marginTop: theme.spacing.s,
             }}
           >
-            {entryTranslation?.body ?? ""}
-          </WikiMarkdown>
-        </ScrollView>
-      </KeyboardAvoidingView>
+            {categoryTranslation && (
+              <>
+                <Ionicons
+                  name="folder-outline"
+                  size={15}
+                  color={theme.colors.gray2}
+                />
+                <Text style={metaTextStyle}>{categoryTranslation.name}</Text>
+              </>
+            )}
+            {updatedAt && (
+              <>
+                {categoryTranslation && <Text style={metaTextStyle}>·</Text>}
+                <Ionicons
+                  name="time-outline"
+                  size={15}
+                  color={theme.colors.gray2}
+                />
+                <Text style={metaTextStyle}>
+                  {formatLocalizedDate(updatedAt, locale)}
+                </Text>
+              </>
+            )}
+            {isPrivate && (
+              <>
+                {(categoryTranslation || updatedAt) && (
+                  <Text style={metaTextStyle}>·</Text>
+                )}
+                <Ionicons
+                  name="lock-closed-outline"
+                  size={15}
+                  color={theme.colors.gray2}
+                />
+                <Text style={metaTextStyle}>{t("wiki.private")}</Text>
+              </>
+            )}
+          </View>
+        </View>
+        <View
+          style={{
+            height: StyleSheet.hairlineWidth,
+            backgroundColor: theme.colors.gray4,
+            marginBottom: theme.spacing.m,
+          }}
+        />
+
+        <WikiMarkdown>{entryTranslation?.body ?? ""}</WikiMarkdown>
+      </ScrollView>
     </ContentView>
   );
 }
-
-const Chip = styled(View)`
-  border-radius: ${({ theme }) => theme.radii.xxl}px;
-  padding-horizontal: 12px;
-  padding-vertical: 6px;
-  border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray3};
-  background-color: ${({ theme }) => theme.colors.white};
-`;
-
-const chipTextStyle = {
-  fontSize: 13,
-  fontWeight: "500" as const,
-};
 
 const FooterButton = styled.TouchableOpacity`
   background-color: ${({ theme }) => theme.colors.buttonPrimary};
