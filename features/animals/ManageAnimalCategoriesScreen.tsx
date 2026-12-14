@@ -3,7 +3,7 @@ import { BottomActionContainer } from "@/components/containers/BottomActionConta
 import { ContentView } from "@/components/containers/ContentView";
 import { InlineDatePicker } from "@/components/datepicker/InlineDatePicker";
 import { FormDrawer } from "@/components/bottom-drawer/FormDrawer";
-import { Select } from "@/components/select/Select";
+import { Chip } from "@/components/chips/Chip";
 import { ScrollView } from "@/components/views/ScrollView";
 import { H2, Subtitle } from "@/theme/Typography";
 import { Ionicons } from "@expo/vector-icons";
@@ -309,12 +309,23 @@ export function ManageAnimalCategoriesScreen({
         }
       >
         {openCalendar === null && (
-          <Select
-            label={t("animals.category")}
-            value={modalCategory}
-            data={CATEGORY_OPTIONS}
-            onChange={setModalCategory}
-          />
+          // Chips instead of a select: a select's list would open on top of this drawer
+          <View style={{ gap: theme.spacing.xs }}>
+            <Subtitle style={{ color: theme.colors.gray1 }}>
+              {t("animals.category")}
+            </Subtitle>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {CATEGORY_OPTIONS.map((option) => (
+                <Chip
+                  key={option.value}
+                  label={option.label}
+                  width={52}
+                  active={option.value === modalCategory}
+                  onPress={() => setModalCategory(option.value)}
+                />
+              ))}
+            </View>
+          </View>
         )}
         {openCalendar !== "end" && (
           <InlineDatePicker
