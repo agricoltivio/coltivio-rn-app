@@ -36,6 +36,41 @@ describe("plural translations", () => {
     expect(instance.t("animals.herd_animal_count", { count: 0 })).toBe(zero);
   });
 
+  // Hermes lacks Intl.PluralRules: with the intl-pluralrules polyfill (imported in i18n.ts) the lookup stays the same
+  it("works without a native Intl.PluralRules (Hermes) through the polyfill", async () => {
+    const nativePluralRules = Intl.PluralRules;
+    try {
+      // @ts-expect-error simulating a runtime without Intl.PluralRules
+      delete Intl.PluralRules;
+      jest.isolateModules(() => {
+        require("intl-pluralrules");
+      });
+      for (const [lng, zero, one, three] of [
+        ["fr", "0 animal", "1 animal", "3 animaux"],
+        ["de", "0 Tiere", "1 Tier", "3 Tiere"],
+        ["it", "0 animali", "1 animale", "3 animali"],
+      ]) {
+        const instance = await createInstance(lng);
+        expect(instance.t("animals.herd_animal_count", { count: 0 })).toBe(
+          zero,
+        );
+        expect(instance.t("animals.herd_animal_count", { count: 1 })).toBe(one);
+        expect(instance.t("animals.herd_animal_count", { count: 3 })).toBe(
+          three,
+        );
+      }
+    } finally {
+      Intl.PluralRules = nativePluralRules;
+    }
+  });
+
+  it("it: many uses the plural text", async () => {
+    const instance = await createInstance("it");
+    expect(instance.t("animals.herd_animal_count", { count: 1000000 })).toBe(
+      "1000000 animali",
+    );
+  });
+
   it("fr: many uses the plural text", async () => {
     const instance = await createInstance("fr");
     expect(instance.t("animals.herd_animal_count", { count: 1000000 })).toBe(

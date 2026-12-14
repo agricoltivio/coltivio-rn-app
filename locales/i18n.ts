@@ -1,3 +1,6 @@
+// Hermes has no Intl.PluralRules, which i18next uses for plurals: without it only 1 counts as singular, so French
+// "0 animal" would become plural. Applies only when the runtime lacks it.
+import "intl-pluralrules";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import * as Localization from "expo-localization";
