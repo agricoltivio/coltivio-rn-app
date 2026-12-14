@@ -815,6 +815,7 @@
     "edit_application": "Düngung bearbeiten"
   },
   "tillages": {
+    "number_of_tillages": "Anzahl Bearbeitungen",
     "tillages": "Bodenbearbeitungen",
     "tillage": "Bodenbearbeitung",
     "tillage_configuration": "Bodenbearbeitung konfigurieren",

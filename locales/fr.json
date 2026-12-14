@@ -815,6 +815,7 @@
     "edit_application": "Modifier la fertilisation"
   },
   "tillages": {
+    "number_of_tillages": "Nombre de travaux du sol",
     "tillages": "Travaux du sol",
     "tillage": "Travail du sol",
     "tillage_configuration": "Configuration du travail du sol",

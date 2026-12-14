@@ -815,6 +815,7 @@
     "edit_application": "Edit fertilizer application"
   },
   "tillages": {
+    "number_of_tillages": "Number of tillages",
     "tillages": "Tillage operations",
     "tillage": "Tillage",
     "tillage_configuration": "Tillage configuration",
