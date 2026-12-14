@@ -167,23 +167,29 @@ const authMiddleware = (token: string): Middleware => ({
   },
 });
 
-// The active farm id lives here, outside React state, on purpose. It's read by
-// farmMiddleware at the moment each request is actually sent — not by any hook at render
-// time — so it can never be a stale value captured by a component that hasn't re-rendered
-// yet. ActiveFarmContext (features/farms/ActiveFarmContext.tsx) is the sole writer, via
-// setActiveFarmIdForRequests, whenever the selection changes.
-let currentActiveFarmId: string | null = null;
+// The active farm id lives outside React state, on purpose. It's read by farmMiddleware at
+// the moment each request is actually sent — not by any hook at render time — so it can never
+// be a stale value captured by a component that hasn't re-rendered yet. ActiveFarmContext
+// (features/farms/ActiveFarmContext.tsx) is the sole writer, via setActiveFarmIdForRequests,
+// whenever the selection changes.
+// Kept on globalThis, not in a module variable: a hot reload re-runs this module, which reset
+// a module variable to null while ActiveFarmContext (its state kept by Fast Refresh) never set
+// it again, so every request went out without x-farm-id (#228).
+declare global {
+  var coltivioActiveFarmIdForRequests: string | null | undefined;
+}
 
 export function setActiveFarmIdForRequests(farmId: string | null) {
-  currentActiveFarmId = farmId;
+  globalThis.coltivioActiveFarmIdForRequests = farmId;
 }
 
 // x-farm-id is not part of the OpenAPI spec (the backend reads it manually in its auth
 // middleware), so it's attached by hand here rather than via generated request typing.
 const farmMiddleware: Middleware = {
   async onRequest({ request, options }) {
-    if (currentActiveFarmId) {
-      request.headers.set("x-farm-id", currentActiveFarmId);
+    const activeFarmId = globalThis.coltivioActiveFarmIdForRequests;
+    if (activeFarmId) {
+      request.headers.set("x-farm-id", activeFarmId);
     }
     return request;
   },
