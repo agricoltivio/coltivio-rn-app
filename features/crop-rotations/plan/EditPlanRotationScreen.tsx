@@ -272,7 +272,7 @@ export function EditPlanRotationScreen({
                   !intervalValid
                     ? t("forms.validation.required")
                     : overlapsOwnRepeat
-                      ? t("crop_rotations.plan.repeat_longer_than_interval")
+                      ? t("crop_rotations.plan.repeat_overlaps")
                       : undefined
                 }
               />

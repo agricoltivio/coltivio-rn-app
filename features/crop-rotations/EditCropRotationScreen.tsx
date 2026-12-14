@@ -238,7 +238,7 @@ export function EditCropRotationScreen({
           />
           {overlapsOwnRepeat && (
             <Text style={{ color: theme.colors.danger }}>
-              {t("crop_rotations.plan.repeat_longer_than_interval")}
+              {t("crop_rotations.plan.repeat_overlaps")}
             </Text>
           )}
         </View>
