@@ -1553,7 +1553,12 @@
       "step3_body": "Share your entries with the community. They go through a review process before being published.",
       "step4_heading": "Submissions & settings",
       "step4_body": "The document icon shows your submissions and their status. The settings icon lets you show only private entries."
-    }
+    },
+    "new_entry": "New entry",
+    "edit_entry": "Edit entry",
+    "type_new_entry": "New entry",
+    "type_change_request": "Edit",
+    "your_change_request": "Your proposal"
   },
   "membership": {
     "title": "Association membership",

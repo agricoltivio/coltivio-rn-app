@@ -1,4 +1,4 @@
-import { Subtitle } from "@/theme/Typography";
+import { Text } from "@/components/text/Text";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { useTheme } from "styled-components/native";
@@ -11,7 +11,7 @@ export function WikiStatusBadge({ status }: WikiStatusBadgeProps) {
   const { t } = useTranslation();
   const theme = useTheme();
 
-  const bgColor =
+  const statusColor =
     status === "submitted" || status === "under_review"
       ? theme.colors.blue
       : status === "draft" || status === "changes_requested"
@@ -20,7 +20,7 @@ export function WikiStatusBadge({ status }: WikiStatusBadgeProps) {
           ? theme.colors.success
           : status === "rejected"
             ? theme.colors.danger
-            : theme.colors.gray4;
+            : theme.colors.gray2;
 
   const statusLabels: Record<string, string> = {
     draft: t("wiki.status.draft"),
@@ -34,18 +34,18 @@ export function WikiStatusBadge({ status }: WikiStatusBadgeProps) {
   const label = statusLabels[status] ?? status;
 
   return (
+    // Soft pill: status color at ~12% opacity, label in the full color
     <View
       style={{
-        backgroundColor: bgColor,
-        borderRadius: theme.radii.s,
-        paddingHorizontal: theme.spacing.s,
-        paddingVertical: theme.spacing.xxs,
-        marginRight: theme.spacing.xs,
+        backgroundColor: `${statusColor}1F`,
+        borderRadius: theme.radii.xxl,
+        paddingHorizontal: 10,
+        paddingVertical: 3,
       }}
     >
-      <Subtitle style={{ color: theme.colors.white, fontSize: 11 }}>
+      <Text style={{ color: statusColor, fontSize: 12, fontWeight: "600" }}>
         {label}
-      </Subtitle>
+      </Text>
     </View>
   );
 }

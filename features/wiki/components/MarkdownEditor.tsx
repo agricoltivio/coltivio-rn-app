@@ -28,7 +28,7 @@ import {
 } from "react-native";
 import { WikiMarkdown } from "@/features/wiki/components/WikiMarkdown";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import styled from "styled-components/native";
+import styled, { useTheme } from "styled-components/native";
 
 const nhm = new NodeHtmlMarkdown();
 
@@ -63,12 +63,22 @@ export function MarkdownEditor({
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const theme = useTheme();
+  // Same box as TextInput: white, gray border, label inside at the top
+  const previewBoxStyle = [
+    styles.preview,
+    {
+      backgroundColor: theme.colors.white,
+      borderColor: theme.colors.gray2,
+      borderRadius: theme.radii.l,
+    },
+  ];
 
   if (readOnly) {
     return (
-      <View>
-        {label && <Label>{label}</Label>}
-        <View style={styles.preview}>
+      <View style={previewBoxStyle}>
+        <View style={styles.previewContent}>
+          {label && <Label>{label}</Label>}
           {value ? (
             <WikiMarkdown>{value}</WikiMarkdown>
           ) : (
@@ -81,16 +91,16 @@ export function MarkdownEditor({
 
   return (
     <View>
-      {label && <Label>{label}</Label>}
-      <TouchableOpacity style={styles.preview} onPress={() => setIsOpen(true)}>
+      <TouchableOpacity style={previewBoxStyle} onPress={() => setIsOpen(true)}>
         <View style={styles.previewContent}>
+          {label && <Label>{label}</Label>}
           {value ? (
             <WikiMarkdown>{value}</WikiMarkdown>
           ) : (
             <PreviewText>…</PreviewText>
           )}
         </View>
-        <Ionicons name="pencil-outline" size={18} color="#666" />
+        <Ionicons name="pencil-outline" size={18} color={theme.colors.gray2} />
       </TouchableOpacity>
 
       <Modal visible={isOpen} animationType="slide">
@@ -313,10 +323,8 @@ const styles = StyleSheet.create({
   },
   preview: {
     borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 10,
-    padding: 12,
-    minHeight: 80,
+    padding: 10,
+    minHeight: 120,
     flexDirection: "row",
     alignItems: "flex-start",
     justifyContent: "space-between",
@@ -330,7 +338,7 @@ const styles = StyleSheet.create({
 const Label = styled.Text`
   font-size: 16px;
   color: ${({ theme }) => theme.colors.gray2};
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 `;
 
 const PreviewText = styled.Text`

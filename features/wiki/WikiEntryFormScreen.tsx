@@ -8,9 +8,12 @@ import * as Crypto from "expo-crypto";
 import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { TouchableOpacity, View } from "react-native";
-import styled, { useTheme } from "styled-components/native";
+import { View } from "react-native";
+import { H2 } from "@/theme/Typography";
+import { useTheme } from "styled-components/native";
 import { MarkdownEditor } from "./components/MarkdownEditor";
+import { WikiLocaleTabs } from "./components/WikiLocaleTabs";
+import { Button } from "@/components/buttons/Button";
 import {
   useCreateWikiEntryMutation,
   useMyWikiEntriesQuery,
@@ -147,31 +150,35 @@ export function WikiEntryFormScreen({
   const titles = watch(["de_title", "en_title", "it_title", "fr_title"]);
   const hasAnyTitle = titles.some((title) => title?.trim().length > 0);
   const isSaveDisabled = isPending || !categoryId || !hasAnyTitle;
+  // Locales with a title or body, marked in the tabs
+  const formValues = watch();
+  const filledLocales = LOCALES.filter(
+    (loc) =>
+      formValues[`${loc}_title`]?.trim() || formValues[`${loc}_body`]?.trim(),
+  );
 
   return (
     <ContentView
       headerVisible
       footerComponent={
         <BottomActionContainer>
-          <TouchableOpacity
-            onPress={() => handleSubmit(onSubmit)()}
+          <Button
+            title={t("buttons.save")}
+            onPress={handleSubmit(onSubmit)}
             disabled={isSaveDisabled}
-            style={{
-              backgroundColor: theme.colors.buttonPrimary,
-              borderRadius: theme.radii.m,
-              paddingVertical: theme.spacing.m,
-              alignItems: "center",
-              opacity: isSaveDisabled ? 0.6 : 1,
-            }}
-          >
-            <SaveLabel>{t("buttons.save")}</SaveLabel>
-          </TouchableOpacity>
+            loading={isPending}
+          />
         </BottomActionContainer>
       }
     >
       <ScrollView keyboardAware>
+        <H2>{isEdit ? t("wiki.edit_entry") : t("wiki.new_entry")}</H2>
         <View
-          style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
+          style={{
+            gap: theme.spacing.m,
+            marginTop: theme.spacing.m,
+            paddingBottom: theme.spacing.xxl,
+          }}
         >
           <RHSelect
             control={control}
@@ -182,20 +189,12 @@ export function WikiEntryFormScreen({
             rules={{ required: true }}
           />
 
-          {/* Locale tab switcher */}
-          <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
-            {LOCALES.map((loc) => (
-              <LocaleTab
-                key={loc}
-                active={activeLocale === loc}
-                onPress={() => setActiveLocale(loc)}
-              >
-                <LocaleTabLabel active={activeLocale === loc}>
-                  {loc.toUpperCase()}
-                </LocaleTabLabel>
-              </LocaleTab>
-            ))}
-          </View>
+          <WikiLocaleTabs
+            locales={LOCALES}
+            activeLocale={activeLocale}
+            onChange={setActiveLocale}
+            filledLocales={filledLocales}
+          />
 
           {/* Per-locale title and body fields */}
           {LOCALES.map((loc) => (
@@ -237,25 +236,3 @@ export function WikiEntryFormScreen({
     </ContentView>
   );
 }
-
-const LocaleTab = styled(TouchableOpacity)<{ active: boolean }>`
-  flex: 1;
-  padding-vertical: ${({ theme }) => theme.spacing.s}px;
-  align-items: center;
-  border-radius: ${({ theme }) => theme.radii.s}px;
-  background-color: ${({ theme, active }) =>
-    active ? theme.colors.buttonPrimary : theme.colors.gray5};
-`;
-
-const LocaleTabLabel = styled.Text<{ active: boolean }>`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme, active }) =>
-    active ? theme.colors.white : theme.colors.gray1};
-`;
-
-const SaveLabel = styled.Text`
-  color: ${({ theme }) => theme.colors.white};
-  font-size: 16px;
-  font-weight: 600;
-`;

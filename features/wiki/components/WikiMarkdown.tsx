@@ -4,12 +4,14 @@ import {
   Image,
   PixelRatio,
   ScrollView,
+  StyleSheet,
   View,
   useWindowDimensions,
 } from "react-native";
 import { Text } from "@/components/text/Text";
 import Markdown, { type MarkdownProps } from "react-native-markdown-display";
 import type { PropsWithChildren } from "react";
+import { useTheme } from "styled-components/native";
 
 // Replace localhost/127.0.0.1 with the LAN IP so images load on a physical device
 function resolveLocalUrl(url: string): string {
@@ -54,6 +56,8 @@ function MarkdownImage({
           width: maxWidth,
           height: maxWidth * (9 / 16),
           alignSelf: "flex-start",
+          borderRadius: 8,
+          marginVertical: 8,
         }}
         resizeMode="contain"
       />
@@ -75,6 +79,8 @@ function MarkdownImage({
         width: displayWidth,
         height: displayHeight,
         alignSelf: "flex-start",
+        borderRadius: 8,
+        marginVertical: 8,
       }}
       resizeMode="contain"
       accessible={!!alt}
@@ -83,33 +89,18 @@ function MarkdownImage({
   );
 }
 
-// Default table styles applied to every WikiMarkdown instance so all usages
-// (detail screen, editor preview) get consistent table rendering.
-// gray4 = #dddddd from the app theme.
-const defaultTableStyle: MarkdownProps["style"] = {
-  table: { borderWidth: 1, borderColor: "#dddddd", borderRadius: 4 },
-  tr: { borderBottomWidth: 1, borderColor: "#dddddd", flexDirection: "row" },
-  th: { width: 120, padding: 6, borderRightWidth: 1, borderColor: "#dddddd" },
-  td: { width: 120, padding: 6, borderRightWidth: 1, borderColor: "#dddddd" },
-};
-
 // Wrap tables in a horizontal ScrollView so many-column tables don't get squeezed.
 // Bold th text via a Text wrapper (fontWeight is stripped from _VIEW_SAFE_th so
 // it can't be applied on the View directly).
 const tableRule: MarkdownProps["rules"] = {
   table: (node, children, _parent, styles) => (
-    <ScrollView
-      key={node.key}
-      horizontal
-      showsHorizontalScrollIndicator
-      style={{ marginVertical: 4 }}
-    >
+    <ScrollView key={node.key} horizontal showsHorizontalScrollIndicator>
       <View style={styles._VIEW_SAFE_table}>{children}</View>
     </ScrollView>
   ),
   th: (node, children, _parent, styles) => (
     <View key={node.key} style={styles._VIEW_SAFE_th}>
-      <Text style={{ fontWeight: "bold" }}>{children}</Text>
+      <Text style={{ fontWeight: "600" }}>{children}</Text>
     </View>
   ),
 };
@@ -132,7 +123,114 @@ export function WikiMarkdown({
   style,
   ...props
 }: PropsWithChildren<MarkdownProps>) {
-  const mergedStyle = { ...defaultTableStyle, ...style };
+  const theme = useTheme();
+  // Translucent tint so blocks stand out both on the page background and in the white editor preview
+  const blockTint = "rgba(0, 0, 0, 0.05)";
+  // Reading styles shared by the detail screen and the editor preview
+  const defaultReadingStyle: MarkdownProps["style"] = {
+    body: { color: theme.colors.gray0, fontSize: 17, lineHeight: 26 },
+    heading1: {
+      color: theme.colors.gray0,
+      fontSize: 26,
+      lineHeight: 32,
+      fontWeight: "700",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    heading2: {
+      color: theme.colors.gray0,
+      fontSize: 22,
+      lineHeight: 28,
+      fontWeight: "700",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    heading3: {
+      color: theme.colors.gray0,
+      fontSize: 19,
+      lineHeight: 25,
+      fontWeight: "600",
+      marginTop: 20,
+      marginBottom: 8,
+    },
+    paragraph: { marginTop: 0, marginBottom: 12 },
+    bullet_list: { marginBottom: 12 },
+    ordered_list: { marginBottom: 12 },
+    list_item: { marginBottom: 4 },
+    blockquote: {
+      // 14 = ~8% opacity of the wiki accent
+      backgroundColor: `${theme.colors.amber}14`,
+      borderLeftWidth: 3,
+      borderLeftColor: theme.colors.amber,
+      borderTopRightRadius: 6,
+      borderBottomRightRadius: 6,
+      paddingHorizontal: 12,
+      // The quoted paragraph brings its own 12 bottom margin
+      paddingTop: 12,
+      paddingBottom: 0,
+      marginVertical: 8,
+    },
+    code_inline: {
+      backgroundColor: blockTint,
+      borderRadius: 4,
+      borderWidth: 0,
+    },
+    code_block: {
+      backgroundColor: blockTint,
+      borderRadius: 8,
+      borderWidth: 0,
+      padding: 12,
+    },
+    fence: {
+      backgroundColor: blockTint,
+      borderRadius: 8,
+      borderWidth: 0,
+      padding: 12,
+    },
+    hr: {
+      backgroundColor: theme.colors.gray4,
+      height: StyleSheet.hairlineWidth,
+      marginVertical: 16,
+    },
+    link: { color: theme.colors.amber },
+  };
+  // Light grid: hairline dividers, tinted header row. Fixed column width so the
+  // rows line up inside the horizontal ScrollView.
+  const defaultTableStyle: MarkdownProps["style"] = {
+    table: {
+      borderWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.gray4,
+      borderRadius: 8,
+      overflow: "hidden",
+      marginVertical: 8,
+      backgroundColor: theme.colors.white,
+    },
+    thead: { backgroundColor: blockTint },
+    tr: {
+      borderBottomWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.gray4,
+      flexDirection: "row",
+    },
+    th: {
+      width: 140,
+      paddingHorizontal: 10,
+      paddingVertical: 8,
+      borderRightWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.gray4,
+    },
+    td: {
+      width: 140,
+      paddingHorizontal: 10,
+      paddingVertical: 8,
+      borderRightWidth: StyleSheet.hairlineWidth,
+      borderColor: theme.colors.gray4,
+    },
+  };
+  const mergedStyle = {
+    ...defaultReadingStyle,
+    ...defaultTableStyle,
+    ...style,
+  };
   return (
     <Markdown
       rules={{ ...imageRule, ...tableRule, ...rules }}

@@ -1553,7 +1553,12 @@
       "step3_body": "Teile deine Einträge mit der Community. Sie durchlaufen einen Prüfprozess, bevor sie veröffentlicht werden.",
       "step4_heading": "Deine Einreichungen & Einstellungen",
       "step4_body": "Mit dem Dokument-Symbol siehst du deine Einreichungen und ihren Status. Mit dem Einstellungen-Symbol kannst du nur private Einträge anzeigen."
-    }
+    },
+    "new_entry": "Neuer Eintrag",
+    "edit_entry": "Eintrag bearbeiten",
+    "type_new_entry": "Neuer Eintrag",
+    "type_change_request": "Änderung",
+    "your_change_request": "Dein Vorschlag"
   },
   "membership": {
     "title": "Vereinsmitgliedschaft",

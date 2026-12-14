@@ -3,21 +3,19 @@ import { WikiTranslationInput } from "@/api/wiki.api";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H3 } from "@/theme/Typography";
+import { H2 } from "@/theme/Typography";
+import { Ionicons } from "@expo/vector-icons";
 import * as Crypto from "expo-crypto";
 import React, { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import styled, { useTheme } from "styled-components/native";
+import { Alert, KeyboardAvoidingView, Platform, View } from "react-native";
+import { useTheme } from "styled-components/native";
 import { TextInput } from "@/components/inputs/TextInput";
 import { MarkdownEditor } from "./components/MarkdownEditor";
+import { WikiLocaleTabs } from "./components/WikiLocaleTabs";
+import { Button } from "@/components/buttons/Button";
+import { Text } from "@/components/text/Text";
 import { CommentsSection } from "./components/CommentsSection";
 import {
   useMyChangeRequestsQuery,
@@ -67,6 +65,7 @@ export function WikiChangeRequestDraftScreen({
     handleSubmit,
     setValue,
     getValues,
+    watch,
     formState: { isDirty },
   } = useForm<FormValues>({
     defaultValues: {
@@ -147,6 +146,12 @@ export function WikiChangeRequestDraftScreen({
   }
 
   const isPending = updateMutation.isPending || submitMutation.isPending;
+  // Locales with a title or body, marked in the tabs
+  const formValues = watch();
+  const filledLocales = LOCALES.filter(
+    (loc) =>
+      formValues[`${loc}_title`]?.trim() || formValues[`${loc}_body`]?.trim(),
+  );
 
   return (
     <ContentView
@@ -154,15 +159,12 @@ export function WikiChangeRequestDraftScreen({
       footerComponent={
         isEditable ? (
           <BottomActionContainer>
-            <FooterButton
+            <Button
+              title={t("wiki.submit")}
               onPress={onSubmitPress}
               disabled={isPending}
-              style={{ opacity: isPending ? 0.6 : 1 }}
-            >
-              <ButtonLabel style={{ color: theme.colors.white }}>
-                {t("wiki.submit")}
-              </ButtonLabel>
-            </FooterButton>
+              loading={submitMutation.isPending}
+            />
           </BottomActionContainer>
         ) : undefined
       }
@@ -172,38 +174,52 @@ export function WikiChangeRequestDraftScreen({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView keyboardAware>
+          <H2>{t("wiki.your_change_request")}</H2>
           <View
-            style={{ gap: theme.spacing.m, paddingBottom: theme.spacing.xxl }}
+            style={{
+              gap: theme.spacing.m,
+              marginTop: theme.spacing.m,
+              paddingBottom: theme.spacing.xxl,
+            }}
           >
             {/* "Changes requested" notice — shown when reviewer sent the CR back */}
             {changeRequest?.status === "changes_requested" && (
               <View
                 style={{
-                  backgroundColor: "#FEF3C7",
+                  // 1A = ~10% opacity of the status color
+                  backgroundColor: `${theme.colors.amber}1A`,
                   borderRadius: theme.radii.m,
-                  padding: theme.spacing.s,
+                  paddingVertical: theme.spacing.s,
+                  paddingHorizontal: theme.spacing.m,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: theme.spacing.s,
                 }}
               >
-                <H3 style={{ color: "#92400E" }}>
+                <Ionicons
+                  name="alert-circle-outline"
+                  size={20}
+                  color={theme.colors.amber}
+                />
+                <Text
+                  style={{
+                    flex: 1,
+                    fontSize: 15,
+                    fontWeight: "500",
+                    color: theme.colors.gray0,
+                  }}
+                >
                   {t("wiki.changes_requested")}
-                </H3>
+                </Text>
               </View>
             )}
 
-            {/* Locale tabs */}
-            <View style={{ flexDirection: "row", gap: theme.spacing.xs }}>
-              {LOCALES.map((loc) => (
-                <LocaleTab
-                  key={loc}
-                  active={activeLocale === loc}
-                  onPress={() => setActiveLocale(loc)}
-                >
-                  <LocaleTabLabel active={activeLocale === loc}>
-                    {loc.toUpperCase()}
-                  </LocaleTabLabel>
-                </LocaleTab>
-              ))}
-            </View>
+            <WikiLocaleTabs
+              locales={LOCALES}
+              activeLocale={activeLocale}
+              onChange={setActiveLocale}
+              filledLocales={filledLocales}
+            />
 
             {LOCALES.map((loc) => (
               <View
@@ -214,9 +230,9 @@ export function WikiChangeRequestDraftScreen({
                 }}
               >
                 {loc === "de" && (
-                  <H3 style={{ color: theme.colors.gray2, fontSize: 12 }}>
+                  <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
                     {t("wiki.required_locale_hint")}
-                  </H3>
+                  </Text>
                 )}
                 <Controller
                   control={control}
@@ -261,21 +277,13 @@ export function WikiChangeRequestDraftScreen({
 
             {/* Save button — only shown when CR is in draft (editable) state */}
             {isEditable && (
-              <TouchableOpacity
-                onPress={() => handleSubmit(onSave)()}
+              <Button
+                type="secondary"
+                title={t("buttons.save")}
+                onPress={handleSubmit(onSave)}
                 disabled={isPending}
-                style={{
-                  backgroundColor: theme.colors.secondary,
-                  borderRadius: theme.radii.m,
-                  paddingVertical: theme.spacing.m,
-                  alignItems: "center",
-                  opacity: isPending ? 0.6 : 1,
-                }}
-              >
-                <ButtonLabel style={{ color: theme.colors.white }}>
-                  {t("buttons.save")}
-                </ButtonLabel>
-              </TouchableOpacity>
+                loading={updateMutation.isPending}
+              />
             )}
 
             <CommentsSection
@@ -291,31 +299,3 @@ export function WikiChangeRequestDraftScreen({
     </ContentView>
   );
 }
-
-const LocaleTab = styled(TouchableOpacity)<{ active: boolean }>`
-  flex: 1;
-  padding-vertical: ${({ theme }) => theme.spacing.s}px;
-  align-items: center;
-  border-radius: ${({ theme }) => theme.radii.s}px;
-  background-color: ${({ theme, active }) =>
-    active ? theme.colors.buttonPrimary : theme.colors.gray5};
-`;
-
-const LocaleTabLabel = styled.Text<{ active: boolean }>`
-  font-size: 13px;
-  font-weight: 600;
-  color: ${({ theme, active }) =>
-    active ? theme.colors.white : theme.colors.gray1};
-`;
-
-const FooterButton = styled.TouchableOpacity`
-  background-color: ${({ theme }) => theme.colors.buttonPrimary};
-  border-radius: ${({ theme }) => theme.radii.m}px;
-  padding-vertical: ${({ theme }) => theme.spacing.m}px;
-  align-items: center;
-`;
-
-const ButtonLabel = styled.Text`
-  font-size: 16px;
-  font-weight: 600;
-`;
