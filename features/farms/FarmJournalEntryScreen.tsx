@@ -1,7 +1,8 @@
 import { CloseButton } from "@/components/buttons/CloseButton";
 import { ContentView } from "@/components/containers/ContentView";
 import { ScrollView } from "@/components/views/ScrollView";
-import { H2, Subtitle } from "@/theme/Typography";
+import { Body, H2, Subtitle } from "@/theme/Typography";
+import { Ionicons } from "@expo/vector-icons";
 import { formatLocalizedDate } from "@/utils/date";
 import Constants from "expo-constants";
 import {
@@ -9,6 +10,7 @@ import {
   Dimensions,
   Modal,
   StatusBar,
+  StyleSheet,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -43,6 +45,7 @@ export function FarmJournalEntryScreen({
   const deleteMutation = useDeleteFarmJournalEntryMutation();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
   const insets = useSafeAreaInsets();
+  const metaTextStyle = { fontSize: 15, color: theme.colors.gray2 };
 
   const { width: screenWidth, height: screenHeight } = Dimensions.get("window");
   const horizontalPadding = theme.spacing.m * 2;
@@ -99,71 +102,88 @@ export function FarmJournalEntryScreen({
           </View>
         </View>
 
+        {/* Date of the entry */}
         <View
           style={{
-            alignSelf: "flex-start",
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: theme.spacing.xs,
             marginTop: theme.spacing.s,
-            paddingHorizontal: 10,
-            paddingVertical: 4,
-            borderRadius: 20,
-            backgroundColor: theme.colors.gray4,
           }}
         >
-          <Subtitle style={{ color: theme.colors.gray1, fontSize: 13 }}>
+          <Ionicons
+            name="calendar-outline"
+            size={15}
+            color={theme.colors.gray2}
+          />
+          <Body style={metaTextStyle}>
             {formatLocalizedDate(new Date(entry.date), locale)}
-          </Subtitle>
+          </Body>
         </View>
-
-        {entry.content ? (
+        {(entry.content || entry.images.length > 0) && (
           <View
             style={{
-              marginTop: theme.spacing.m,
-              backgroundColor: theme.colors.white,
-              borderRadius: theme.radii.m,
-              padding: theme.spacing.m,
-              borderWidth: 1,
-              borderColor: theme.colors.gray3,
+              height: StyleSheet.hairlineWidth,
+              backgroundColor: theme.colors.gray4,
+              marginVertical: theme.spacing.m,
             }}
+          />
+        )}
+
+        {entry.content ? (
+          <Body
+            selectable
+            style={{ color: theme.colors.gray0, lineHeight: 26 }}
           >
-            <Subtitle style={{ color: theme.colors.gray1, lineHeight: 22 }}>
-              {entry.content}
-            </Subtitle>
-          </View>
+            {entry.content}
+          </Body>
         ) : null}
 
         {entry.images.length > 0 && (
-          <View
-            style={{
-              marginTop: theme.spacing.l,
-              flexDirection: "row",
-              flexWrap: "wrap",
-              gap,
-            }}
-          >
-            {entry.images.map((item: FarmJournalImage) => {
-              const resolvedUri = resolveLocalUrl(item.signedUrl);
-              return (
-                <TouchableOpacity
-                  key={item.id}
-                  onPress={() => setFullscreenImage(resolvedUri)}
-                  activeOpacity={0.85}
-                >
-                  <Image
-                    source={{ uri: resolvedUri }}
-                    style={{
-                      width: thumbSize,
-                      height: thumbSize,
-                      borderRadius: theme.radii.m,
-                    }}
-                    contentFit="cover"
-                    contentPosition="center"
-                    transition={150}
-                    cachePolicy="memory-disk"
-                  />
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+          <>
+            <Subtitle
+              style={{
+                fontSize: 13,
+                color: theme.colors.gray2,
+                marginTop: entry.content ? theme.spacing.l : 0,
+              }}
+            >
+              {t("journal.photos")}
+            </Subtitle>
+            <View
+              style={{
+                marginTop: theme.spacing.s,
+                flexDirection: "row",
+                flexWrap: "wrap",
+                gap,
+              }}
+            >
+              {entry.images.map((item: FarmJournalImage) => {
+                const resolvedUri = resolveLocalUrl(item.signedUrl);
+                return (
+                  <TouchableOpacity
+                    key={item.id}
+                    onPress={() => setFullscreenImage(resolvedUri)}
+                    activeOpacity={0.85}
+                  >
+                    <Image
+                      source={{ uri: resolvedUri }}
+                      style={{
+                        width: thumbSize,
+                        height: thumbSize,
+                        borderRadius: theme.radii.m,
+                      }}
+                      contentFit="cover"
+                      contentPosition="center"
+                      transition={150}
+                      cachePolicy="memory-disk"
+                    />
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </>
         )}
       </ScrollView>
 

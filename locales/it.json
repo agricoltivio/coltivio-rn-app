@@ -1798,6 +1798,7 @@
     "n_heats_plural": "{{count}} voci"
   },
   "journal": {
+    "photos": "Foto",
     "title": "Diario",
     "tab_entries": "Voci",
     "tab_precipitation": "Precipitazioni",
