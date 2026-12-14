@@ -1584,7 +1584,8 @@
     "attachment_pending": "In attesa di approvazione",
     "attachment_too_large": "Il file è troppo grande (max. 10 MB).",
     "attachment_upload_failed": "Non è stato possibile caricare l'allegato.",
-    "attachments_need_review": "I nuovi allegati sono visibili agli altri dopo la verifica."
+    "attachments_need_review": "I nuovi allegati sono visibili agli altri dopo la verifica.",
+    "attachment_hint": "Immagini o PDF, max. 10 MB"
   },
   "membership": {
     "title": "Iscrizione all'associazione",

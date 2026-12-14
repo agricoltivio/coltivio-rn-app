@@ -1571,7 +1571,8 @@
     "attachment_pending": "Wartet auf Freigabe",
     "attachment_too_large": "Die Datei ist zu gross (max. 10 MB).",
     "attachment_upload_failed": "Der Anhang konnte nicht hochgeladen werden.",
-    "attachments_need_review": "Neue Anhänge sind für andere sichtbar, sobald sie geprüft wurden."
+    "attachments_need_review": "Neue Anhänge sind für andere sichtbar, sobald sie geprüft wurden.",
+    "attachment_hint": "Bilder oder PDF, max. 10 MB"
   },
   "membership": {
     "title": "Vereinsmitgliedschaft",

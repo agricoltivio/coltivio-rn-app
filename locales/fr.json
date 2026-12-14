@@ -1584,7 +1584,8 @@
     "attachment_pending": "En attente de validation",
     "attachment_too_large": "Le fichier est trop volumineux (max. 10 Mo).",
     "attachment_upload_failed": "La pièce jointe n'a pas pu être téléversée.",
-    "attachments_need_review": "Les nouvelles pièces jointes sont visibles par les autres une fois vérifiées."
+    "attachments_need_review": "Les nouvelles pièces jointes sont visibles par les autres une fois vérifiées.",
+    "attachment_hint": "Images ou PDF, max. 10 Mo"
   },
   "membership": {
     "title": "Adhésion à l'association",

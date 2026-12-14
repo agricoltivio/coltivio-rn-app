@@ -1571,7 +1571,8 @@
     "attachment_pending": "Awaiting approval",
     "attachment_too_large": "The file is too large (max. 10 MB).",
     "attachment_upload_failed": "The attachment could not be uploaded.",
-    "attachments_need_review": "New attachments are visible to others once they have been reviewed."
+    "attachments_need_review": "New attachments are visible to others once they have been reviewed.",
+    "attachment_hint": "Images or PDF, max. 10 MB"
   },
   "membership": {
     "title": "Association membership",

@@ -244,6 +244,9 @@ export function WikiAttachmentsEditor({
           <ActivityIndicator size="small" color={theme.colors.primary} />
         )}
       </View>
+      <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
+        {t("wiki.attachment_hint")}
+      </Text>
     </View>
   );
 }
