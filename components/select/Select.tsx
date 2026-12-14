@@ -11,6 +11,7 @@ import {
   FlatList,
   Keyboard,
   Modal,
+  Platform,
   Pressable,
   TouchableOpacity,
   View,
@@ -291,13 +292,14 @@ export function Select({
           onClose={close}
         />
       ) : (
-        // In its own <Modal>: on screens presented as native modals a drawer from the
-        // app's portal would open underneath the screen
+        // iOS: in its own <Modal>, on screens presented as native modals a drawer from the app's
+        // portal would open underneath the screen. Android: modal screens share the app's window,
+        // the portal works, and a bottom sheet inside a transparent <Modal> never shows there.
         <FormDrawer
           visible={drawerVisible}
           onClose={handleDrawerClosed}
           title={label || t("forms.labels.please_select")}
-          overNativeModal
+          overNativeModal={Platform.OS === "ios"}
           // Scrolls instead of cutting off the last rows on small screens or with a
           // large system font
           maxContentHeight={frame.height * 0.75}
