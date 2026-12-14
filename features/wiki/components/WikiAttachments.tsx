@@ -1,5 +1,4 @@
 import { WikiAttachment } from "@/api/wiki.api";
-import { CloseButton } from "@/components/buttons/CloseButton";
 import { Text } from "@/components/text/Text";
 import { Subtitle } from "@/theme/Typography";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,14 +8,12 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Linking,
-  Modal,
-  StatusBar,
   TouchableOpacity,
   useWindowDimensions,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "styled-components/native";
+import { ImageFullscreenModal } from "./ImageFullscreenModal";
 
 // The local API returns localhost URLs, a device reaches them through the dev machine's LAN IP
 function resolveLocalUrl(url: string): string {
@@ -44,8 +41,7 @@ export function WikiAttachments({
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const insets = useSafeAreaInsets();
-  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  const { width: screenWidth } = useWindowDimensions();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   if (attachments.length === 0) return null;
@@ -129,42 +125,10 @@ export function WikiAttachments({
         </TouchableOpacity>
       ))}
 
-      <Modal
-        visible={fullscreenImage !== null}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setFullscreenImage(null)}
-        statusBarTranslucent
-      >
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: "rgba(0,0,0,0.95)",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <CloseButton
-            onPress={() => setFullscreenImage(null)}
-            color="white"
-            style={{
-              position: "absolute",
-              top:
-                (StatusBar.currentHeight ?? 0) + insets.top + theme.spacing.s,
-              right: theme.spacing.m,
-              zIndex: 10,
-              padding: theme.spacing.xs,
-            }}
-          />
-          {fullscreenImage && (
-            <Image
-              source={{ uri: fullscreenImage }}
-              style={{ width: screenWidth, height: screenHeight }}
-              contentFit="contain"
-            />
-          )}
-        </View>
-      </Modal>
+      <ImageFullscreenModal
+        uri={fullscreenImage}
+        onClose={() => setFullscreenImage(null)}
+      />
     </View>
   );
 }
