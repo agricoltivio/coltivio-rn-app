@@ -34,7 +34,6 @@ export const resources = {
 // The default export is the i18next instance the app configures, as in the i18next docs
 // eslint-disable-next-line import/no-named-as-default-member
 i18n.use(initReactI18next).init({
-  compatibilityJSON: "v3",
   fallbackLng: defaultLocale,
   lng: resolveDeviceLocale(),
   resources,
