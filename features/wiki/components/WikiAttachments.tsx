@@ -6,12 +6,7 @@ import Constants from "expo-constants";
 import { Image } from "expo-image";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Linking,
-  TouchableOpacity,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Linking, TouchableOpacity, View } from "react-native";
 import { useTheme } from "styled-components/native";
 import { ImageFullscreenModal } from "./ImageFullscreenModal";
 
@@ -41,7 +36,9 @@ export function WikiAttachments({
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { width: screenWidth } = useWindowDimensions();
+  // Width of the thumbnail row as laid out: computing it from the screen width missed the
+  // real padding on Android, so the third thumbnail wrapped into the next row
+  const [rowWidth, setRowWidth] = useState(0);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   if (attachments.length === 0) return null;
@@ -49,8 +46,8 @@ export function WikiAttachments({
   const documents = attachments.filter(
     (attachment) => !isImageAttachment(attachment),
   );
-  const thumbSize =
-    (screenWidth - theme.spacing.m * 2 - theme.spacing.s * 2) / 3;
+  // Three per row; floored, so rounding can't push the third one into the next row
+  const thumbSize = Math.floor((rowWidth - theme.spacing.s * 2) / 3);
 
   return (
     <View style={{ marginTop: theme.spacing.l, gap: theme.spacing.s }}>
@@ -60,36 +57,38 @@ export function WikiAttachments({
 
       {images.length > 0 && (
         <View
+          onLayout={(event) => setRowWidth(event.nativeEvent.layout.width)}
           style={{
             flexDirection: "row",
             flexWrap: "wrap",
             gap: theme.spacing.s,
           }}
         >
-          {images.map((attachment) => {
-            const uri = resolveLocalUrl(attachment.url);
-            return (
-              <TouchableOpacity
-                key={attachment.id}
-                onPress={() => setFullscreenImage(uri)}
-                activeOpacity={0.85}
-              >
-                <Image
-                  source={{ uri }}
-                  style={{
-                    width: thumbSize,
-                    height: thumbSize,
-                    borderRadius: theme.radii.m,
-                    opacity: attachment.status === "pending" ? 0.6 : 1,
-                  }}
-                  contentFit="cover"
-                  transition={150}
-                  cachePolicy="memory-disk"
-                />
-                {attachment.status === "pending" && <PendingBadge />}
-              </TouchableOpacity>
-            );
-          })}
+          {rowWidth > 0 &&
+            images.map((attachment) => {
+              const uri = resolveLocalUrl(attachment.url);
+              return (
+                <TouchableOpacity
+                  key={attachment.id}
+                  onPress={() => setFullscreenImage(uri)}
+                  activeOpacity={0.85}
+                >
+                  <Image
+                    source={{ uri }}
+                    style={{
+                      width: thumbSize,
+                      height: thumbSize,
+                      borderRadius: theme.radii.m,
+                      opacity: attachment.status === "pending" ? 0.6 : 1,
+                    }}
+                    contentFit="cover"
+                    transition={150}
+                    cachePolicy="memory-disk"
+                  />
+                  {attachment.status === "pending" && <PendingBadge />}
+                </TouchableOpacity>
+              );
+            })}
         </View>
       )}
 
