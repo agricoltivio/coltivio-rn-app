@@ -103,7 +103,7 @@ export function TvdImportRowDetailScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView headerTitleOnScroll={title} showHeaderOnScroll>
+      <ScrollView keyboardAware headerTitleOnScroll={title} showHeaderOnScroll>
         <H2>{title}</H2>
 
         <View style={{ gap: theme.spacing.xs, marginTop: theme.spacing.m }}>

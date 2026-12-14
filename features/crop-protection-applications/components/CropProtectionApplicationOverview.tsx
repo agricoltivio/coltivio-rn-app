@@ -282,6 +282,7 @@ export function CropProtectionApplicationOverview({
       // (keeps the search field visible while typing)
       renderScrollComponent={(scrollProps) => (
         <ScrollView
+          keyboardAware
           {...scrollProps}
           showHeaderOnScroll
           headerTitleOnScroll={title}

@@ -847,7 +847,7 @@ export function TaskFormScreen({ route, navigation }: TaskFormScreenProps) {
           </BottomActionContainer>
         }
       >
-        <ScrollView>
+        <ScrollView keyboardAware>
           <H2>{isEditing ? t("tasks.edit_task") : t("tasks.new_task")}</H2>
           <View style={{ gap: theme.spacing.m, marginTop: theme.spacing.m }}>
             {/* Name */}

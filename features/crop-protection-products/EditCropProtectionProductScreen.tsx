@@ -115,6 +115,7 @@ export function EditCropProtectionProductScreen({
       }
     >
       <ScrollView
+        keyboardAware
         showHeaderOnScroll
         headerTitleOnScroll={cropProtectionProduct.name}
       >

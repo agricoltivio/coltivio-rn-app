@@ -46,10 +46,6 @@ import {
 Sentry.init({
   dsn: "https://9c83469da59d07c1442766ef1f55abd0@o4509156353638400.ingest.de.sentry.io/4509156358488144",
 
-  // Configure Session Replay
-  replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: 1,
-  integrations: [Sentry.mobileReplayIntegration()],
   enabled: process.env.EXPO_PUBLIC_SENTRY_DISABLED !== "true",
 
   // uncomment the line below to enable Spotlight (https://spotlightjs.com)

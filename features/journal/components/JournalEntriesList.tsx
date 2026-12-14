@@ -80,6 +80,7 @@ export function JournalEntriesList({
       stickySectionHeadersEnabled={false}
       renderScrollComponent={(scrollProps) => (
         <ScrollView
+          keyboardAware
           {...scrollProps}
           showHeaderOnScroll
           headerTitleOnScroll={title}

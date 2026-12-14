@@ -169,7 +169,7 @@ export function OutdoorScheduleOverrideFormScreen({
         )
       }
     >
-      <ScrollView showHeaderOnScroll headerTitleOnScroll={title}>
+      <ScrollView keyboardAware showHeaderOnScroll headerTitleOnScroll={title}>
         <H2>{title}</H2>
         <Subtitle style={{ marginTop: theme.spacing.xs }}>
           {t("animals.outdoor_overrides_hint")}

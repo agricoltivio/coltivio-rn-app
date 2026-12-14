@@ -170,7 +170,11 @@ export function SelectFederalFarmIdScreen({
 
   return (
     <ContentView headerVisible={false}>
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView
+        keyboardAware
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
         <View style={{ padding: theme.spacing.m, gap: theme.spacing.m }}>
           <TextInput
             label={t("forms.labels.federal_farm_number")}

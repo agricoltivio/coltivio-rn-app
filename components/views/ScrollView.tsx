@@ -17,7 +17,7 @@ export type ScrollViewProps = RnScrollViewProps & HeaderProps;
 export function ScrollView({
   showHeaderOnScroll,
   headerTitleOnScroll,
-  keyboardAware = true,
+  keyboardAware = false,
   keyboardBottomOffset = 40,
   ...props
 }: ScrollViewProps) {

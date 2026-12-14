@@ -65,6 +65,7 @@ export function CreateCropProtectionProductScreen({
       }
     >
       <ScrollView
+        keyboardAware
         showHeaderOnScroll
         headerTitleOnScroll={t("crop_protection_product.add_product")}
       >

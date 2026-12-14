@@ -64,7 +64,11 @@ export function CreateCropScreen({ navigation }: CreateCropScreenProps) {
         </BottomActionContainer>
       }
     >
-      <ScrollView showHeaderOnScroll headerTitleOnScroll={t("crops.new_crop")}>
+      <ScrollView
+        keyboardAware
+        showHeaderOnScroll
+        headerTitleOnScroll={t("crops.new_crop")}
+      >
         <H2>{t("crops.new_crop")}</H2>
         <CropForm control={control} errors={errors} />
       </ScrollView>

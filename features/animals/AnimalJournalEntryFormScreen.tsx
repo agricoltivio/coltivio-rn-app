@@ -274,7 +274,7 @@ export function AnimalJournalEntryFormScreen({
         </BottomActionContainer>
       }
     >
-      <ScrollView>
+      <ScrollView keyboardAware>
         <H2>
           {isEditMode
             ? t("animals.edit_journal_entry")
