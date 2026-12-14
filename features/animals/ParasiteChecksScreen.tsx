@@ -108,7 +108,9 @@ export function ParasiteChecksScreen({
       visibleMethods.length === 0 || visibleMethods.includes(check.method),
   );
   const typeCheckIds = new Set(typeChecks.map((check) => check.id));
-  const treatmentDates = typeChecks.flatMap((check) =>
+  // From all checks of the type: a deworming after a FAMACHA check still matters for the
+  // egg count charts when only fecal egg counts are selected
+  const treatmentDates = allTypeChecks.flatMap((check) =>
     check.treatment ? [parseDateOnly(check.treatment.startDate)] : [],
   );
   // Counts and grades can't share an axis: a parasite with any counts gets the
@@ -171,11 +173,17 @@ export function ParasiteChecksScreen({
       title: check.name || t(`parasite_checks.methods.${check.method}`),
       methodLabel: t(`parasite_checks.methods.${check.method}`),
       date: formatLocalizedDate(parseDateOnly(check.date), locale),
+      // Re-checks are shown inside their base check, the search finds them through it
+      recheckTexts: check.rechecks.map((recheck) =>
+        [recheck.name, formatLocalizedDate(parseDateOnly(recheck.date), locale)]
+          .filter(Boolean)
+          .join(" "),
+      ),
     }));
   const baseChecks = searchText
     ? new Fuse(baseCheckItems, {
         minMatchCharLength: 1,
-        keys: ["title", "methodLabel", "date"],
+        keys: ["title", "methodLabel", "date", "recheckTexts"],
       })
         .search(searchText)
         .map((result) => result.item)
