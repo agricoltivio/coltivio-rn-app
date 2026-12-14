@@ -9,13 +9,17 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FlatList,
+  Keyboard,
   Modal,
   Pressable,
   TouchableOpacity,
   View,
   ViewStyle,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import styled, { useTheme } from "styled-components/native";
 import { OptionalLabelSuffix } from "../inputs/OptionalLabelSuffix";
 
@@ -186,6 +190,7 @@ export function Select({
 }: SelectProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const frame = useSafeAreaFrame();
 
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -197,6 +202,8 @@ export function Select({
 
   function open() {
     if (disabled) return;
+    // Like the date picker: a focused text field's keyboard would cover the drawer
+    Keyboard.dismiss();
     onFocus?.();
     if (opensSearchModal) setModalVisible(true);
     else setDrawerVisible(true);
@@ -206,6 +213,12 @@ export function Select({
     setModalVisible(false);
     setDrawerVisible(false);
     onBlur?.();
+  }
+
+  // The drawer reports its close also after select() closed it (once the animation ended),
+  // only a swipe or backdrop tap still needs close()
+  function handleDrawerClosed() {
+    if (drawerVisible) close();
   }
 
   function select(itemValue: string) {
@@ -282,11 +295,13 @@ export function Select({
         // app's portal would open underneath the screen
         <FormDrawer
           visible={drawerVisible}
-          onClose={close}
+          onClose={handleDrawerClosed}
           title={label || t("forms.labels.please_select")}
           overNativeModal
+          // Scrolls instead of cutting off the last rows on small screens or with a
+          // large system font
+          maxContentHeight={frame.height * 0.75}
         >
-          {/* At most MAX_DRAWER_ITEMS rows, so no scrolling inside the drawer */}
           <View
             style={{
               borderRadius: 10,
