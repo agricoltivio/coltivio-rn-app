@@ -156,7 +156,10 @@
       "crop_rotation_overlap": "La rotazione colturale si sovrappone a una rotazione esistente su questo campo.",
       "crop_rotation_recurrence_overlap": "Le ripetizioni della rotazione colturale si sovrappongono.",
       "outdoor_schedule_overlap": "Il programma di uscita si sovrappone a un altro programma di questa mandria.",
-      "invalid_date_range": "Una data di fine precede la relativa data di inizio."
+      "invalid_date_range": "Una data di fine precede la relativa data di inizio.",
+      "invalid_attachment": "Si possono allegare solo immagini (JPEG, PNG, WebP, HEIC) e PDF fino a 10 MB.",
+      "too_many_attachments": "Una voce può avere al massimo 20 allegati.",
+      "wiki_entry_of_other_farm": "Questa voce appartiene a un'altra azienda."
     }
   },
   "units": {
@@ -1574,7 +1577,14 @@
     "edit_entry": "Modifica voce",
     "type_new_entry": "Nuova voce",
     "type_change_request": "Modifica",
-    "your_change_request": "La tua proposta"
+    "your_change_request": "La tua proposta",
+    "attachments": "Allegati",
+    "add_photo": "Foto",
+    "add_pdf": "PDF",
+    "attachment_pending": "In attesa di approvazione",
+    "attachment_too_large": "Il file è troppo grande (max. 10 MB).",
+    "attachment_upload_failed": "Non è stato possibile caricare l'allegato.",
+    "attachments_need_review": "I nuovi allegati sono visibili agli altri dopo la verifica."
   },
   "membership": {
     "title": "Iscrizione all'associazione",

@@ -1,5 +1,5 @@
 import { AppLocale, isAppLocale } from "@/locales/i18n";
-import { WikiTranslationInput } from "@/api/wiki.api";
+import { WikiAttachment, WikiTranslationInput } from "@/api/wiki.api";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
 import { RHSelect } from "@/components/select/RHSelect";
@@ -13,6 +13,7 @@ import { H2 } from "@/theme/Typography";
 import { useTheme } from "styled-components/native";
 import { MarkdownEditor } from "./components/MarkdownEditor";
 import { WikiLocaleTabs } from "./components/WikiLocaleTabs";
+import { WikiAttachmentsEditor } from "./components/WikiAttachmentsEditor";
 import { Button } from "@/components/buttons/Button";
 import {
   useCreateWikiEntryMutation,
@@ -58,6 +59,8 @@ export function WikiEntryFormScreen({
   // Pre-generate a UUID so images can be uploaded before the entry is saved (matches web behaviour).
   // On edit we use the existing entryId instead.
   const imageEntryId = useRef(entryId ?? Crypto.randomUUID()).current;
+  // Uploaded right away with the entry id, like the inline images
+  const [attachments, setAttachments] = useState<WikiAttachment[]>([]);
 
   const {
     formState: { isDirty },
@@ -88,6 +91,7 @@ export function WikiEntryFormScreen({
     if (!entry) return;
 
     setValue("categoryId", entry.categoryId);
+    setAttachments(entry.attachments);
     for (const loc of LOCALES) {
       const translation = entry.translations.find((tr) => tr.locale === loc);
       if (translation) {
@@ -231,6 +235,13 @@ export function WikiEntryFormScreen({
               />
             </View>
           ))}
+
+          {/* Shared by all languages */}
+          <WikiAttachmentsEditor
+            entryId={imageEntryId}
+            attachments={attachments}
+            onChange={setAttachments}
+          />
         </View>
       </ScrollView>
     </ContentView>

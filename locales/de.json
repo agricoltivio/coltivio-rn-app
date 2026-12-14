@@ -156,7 +156,10 @@
       "crop_rotation_overlap": "Die Fruchtfolge überschneidet sich mit einer bestehenden Fruchtfolge auf diesem Schlag.",
       "crop_rotation_recurrence_overlap": "Die Wiederholungen der Fruchtfolge überschneiden sich.",
       "outdoor_schedule_overlap": "Der Auslauf überschneidet sich mit einem anderen Auslauf dieser Herde.",
-      "invalid_date_range": "Ein Enddatum liegt vor dem zugehörigen Startdatum."
+      "invalid_date_range": "Ein Enddatum liegt vor dem zugehörigen Startdatum.",
+      "invalid_attachment": "Nur Bilder (JPEG, PNG, WebP, HEIC) und PDFs bis 10 MB können angehängt werden.",
+      "too_many_attachments": "Ein Eintrag kann höchstens 20 Anhänge haben.",
+      "wiki_entry_of_other_farm": "Dieser Eintrag gehört einem anderen Hof."
     }
   },
   "units": {
@@ -1561,7 +1564,14 @@
     "edit_entry": "Eintrag bearbeiten",
     "type_new_entry": "Neuer Eintrag",
     "type_change_request": "Änderung",
-    "your_change_request": "Dein Vorschlag"
+    "your_change_request": "Dein Vorschlag",
+    "attachments": "Anhänge",
+    "add_photo": "Foto",
+    "add_pdf": "PDF",
+    "attachment_pending": "Wartet auf Freigabe",
+    "attachment_too_large": "Die Datei ist zu gross (max. 10 MB).",
+    "attachment_upload_failed": "Der Anhang konnte nicht hochgeladen werden.",
+    "attachments_need_review": "Neue Anhänge sind für andere sichtbar, sobald sie geprüft wurden."
   },
   "membership": {
     "title": "Vereinsmitgliedschaft",

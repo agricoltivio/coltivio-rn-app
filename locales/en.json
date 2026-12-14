@@ -156,7 +156,10 @@
       "crop_rotation_overlap": "The crop rotation overlaps an existing rotation on this plot.",
       "crop_rotation_recurrence_overlap": "The repetitions of the crop rotation overlap.",
       "outdoor_schedule_overlap": "The outdoor schedule overlaps another schedule of this herd.",
-      "invalid_date_range": "An end date lies before its start date."
+      "invalid_date_range": "An end date lies before its start date.",
+      "invalid_attachment": "Only images (JPEG, PNG, WebP, HEIC) and PDFs up to 10 MB can be attached.",
+      "too_many_attachments": "An entry can have at most 20 attachments.",
+      "wiki_entry_of_other_farm": "This entry belongs to another farm."
     }
   },
   "units": {
@@ -1561,7 +1564,14 @@
     "edit_entry": "Edit entry",
     "type_new_entry": "New entry",
     "type_change_request": "Edit",
-    "your_change_request": "Your proposal"
+    "your_change_request": "Your proposal",
+    "attachments": "Attachments",
+    "add_photo": "Photo",
+    "add_pdf": "PDF",
+    "attachment_pending": "Awaiting approval",
+    "attachment_too_large": "The file is too large (max. 10 MB).",
+    "attachment_upload_failed": "The attachment could not be uploaded.",
+    "attachments_need_review": "New attachments are visible to others once they have been reviewed."
   },
   "membership": {
     "title": "Association membership",
