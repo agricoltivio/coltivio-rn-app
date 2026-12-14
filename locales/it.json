@@ -154,6 +154,7 @@
     "screen_error_hint": "Non è stato possibile visualizzare questa schermata. L'errore ci è stato segnalato.",
     "codes": {
       "crop_rotation_overlap": "La rotazione colturale si sovrappone a una rotazione esistente su questo campo.",
+      "crop_rotation_recurrence_overlap": "La rotazione colturale dura quanto il suo intervallo di ripetizione o più, le sue ripetizioni si sovrapporrebbero. Accorciala o scegli un intervallo più lungo.",
       "outdoor_schedule_overlap": "Il programma di uscita si sovrappone a un altro programma di questa mandria.",
       "invalid_date_range": "Una data di fine precede la relativa data di inizio."
     }
@@ -900,6 +901,7 @@
       "add_rotation_title": "Aggiungi rotazione",
       "repeat": "Ripeti",
       "repeat_interval_years": "Ogni quanti anni",
+      "repeat_longer_than_interval": "La rotazione colturale dura quanto il suo intervallo di ripetizione o più, le sue ripetizioni si sovrapporrebbero. Accorciala o scegli un intervallo più lungo.",
       "repeat_until": "Ripeti fino al",
       "no_rotations_yet": "Ancora nessuna rotazione",
       "overlaps_with": "Si sovrappone con {{crop}}",

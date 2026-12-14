@@ -154,6 +154,7 @@
     "screen_error_hint": "This screen couldn't be displayed. The error has been reported to us.",
     "codes": {
       "crop_rotation_overlap": "The crop rotation overlaps an existing rotation on this plot.",
+      "crop_rotation_recurrence_overlap": "The crop rotation lasts as long as its repeat interval or longer, so its repetitions would overlap. Shorten it or choose a longer interval.",
       "outdoor_schedule_overlap": "The outdoor schedule overlaps another schedule of this herd.",
       "invalid_date_range": "An end date lies before its start date."
     }
@@ -900,6 +901,7 @@
       "add_rotation_title": "Add crop rotation",
       "repeat": "Repeat",
       "repeat_interval_years": "Every how many years",
+      "repeat_longer_than_interval": "The crop rotation lasts as long as its repeat interval or longer, so its repetitions would overlap. Shorten it or choose a longer interval.",
       "repeat_until": "Repeat until",
       "no_rotations_yet": "No crop rotations yet",
       "overlaps_with": "Overlaps with {{crop}}",

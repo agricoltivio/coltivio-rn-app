@@ -22,6 +22,8 @@ import { useTranslation } from "react-i18next";
 import { INFINITE_DATE, isInfiniteDate, toLocalDateString } from "@/utils/date";
 import { confirmDelete } from "@/utils/confirmDelete";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
+import { Text } from "@/components/text/Text";
+import { recurrenceOverlapsItself } from "./plan/utils/recurrenceOverlap";
 
 type FormValues = {
   cropId: string;
@@ -55,7 +57,7 @@ export function EditCropRotationScreen({
     setValue,
     getValues,
     watch,
-    formState: { isDirty, errors },
+    formState: { isDirty, dirtyFields, errors },
   } = useForm<FormValues>({
     values: cropRotation
       ? {
@@ -82,7 +84,21 @@ export function EditCropRotationScreen({
   // Asks before leaving with unsaved changes
   useDiscardChangesPrompt(isDirty);
   const toDate = watch("toDate");
+  const fromDate = watch("fromDate");
   const isPermanent = isInfiniteDate(toDate || new Date());
+  // Dates are only sent (and checked) when changed: a rotation stored before the API checked
+  // repeats against themselves can still get another crop or usage code
+  const datesChanged = !!dirtyFields.fromDate || !!dirtyFields.toDate;
+  const recurrenceInterval = cropRotation?.recurrence?.interval;
+  const overlapsOwnRepeat =
+    datesChanged &&
+    recurrenceInterval !== undefined &&
+    !!fromDate &&
+    recurrenceOverlapsItself(
+      fromDate,
+      toDate ?? INFINITE_DATE,
+      recurrenceInterval,
+    );
 
   function onSubmit({
     cropId,
@@ -91,12 +107,13 @@ export function EditCropRotationScreen({
     sowingDate,
     usage,
   }: FormValues) {
+    if (overlapsOwnRepeat) return;
     updatePlotCropRotationMutation.mutate({
       rotationId,
       cropId,
       usage: usage ? Number(usage) : null,
-      fromDate: toLocalDateString(fromDate),
-      toDate: toDate ? toLocalDateString(toDate) : undefined,
+      fromDate: datesChanged ? toLocalDateString(fromDate) : undefined,
+      toDate: datesChanged && toDate ? toLocalDateString(toDate) : undefined,
       sowingDate: sowingDate ? toLocalDateString(sowingDate) : undefined,
     });
   }
@@ -131,7 +148,8 @@ export function EditCropRotationScreen({
             style={{ flexGrow: 1 }}
             disabled={
               (!isDirty && updatePlotCropRotationMutation.isPending) ||
-              deletePlotCropRotationMutation.isPending
+              deletePlotCropRotationMutation.isPending ||
+              overlapsOwnRepeat
             }
             loading={
               updatePlotCropRotationMutation.isPending ||
@@ -218,6 +236,11 @@ export function EditCropRotationScreen({
               }
             }}
           />
+          {overlapsOwnRepeat && (
+            <Text style={{ color: theme.colors.danger }}>
+              {t("crop_rotations.plan.repeat_longer_than_interval")}
+            </Text>
+          )}
         </View>
       </ScrollView>
     </ContentView>

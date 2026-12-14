@@ -154,6 +154,7 @@
     "screen_error_hint": "Cet écran n'a pas pu être affiché. L'erreur nous a été signalée.",
     "codes": {
       "crop_rotation_overlap": "La rotation culturale chevauche une rotation existante sur ce champ.",
+      "crop_rotation_recurrence_overlap": "La rotation culturale dure aussi longtemps que son intervalle de répétition ou plus, ses répétitions se chevaucheraient. Raccourcis-la ou choisis un intervalle plus long.",
       "outdoor_schedule_overlap": "La sortie chevauche une autre sortie de ce troupeau.",
       "invalid_date_range": "Une date de fin est antérieure à sa date de début."
     }
@@ -900,6 +901,7 @@
       "add_rotation_title": "Ajouter une rotation",
       "repeat": "Répéter",
       "repeat_interval_years": "Tous les combien d'années",
+      "repeat_longer_than_interval": "La rotation culturale dure aussi longtemps que son intervalle de répétition ou plus, ses répétitions se chevaucheraient. Raccourcis-la ou choisis un intervalle plus long.",
       "repeat_until": "Répéter jusqu'au",
       "no_rotations_yet": "Aucune rotation pour le moment",
       "overlaps_with": "Chevauche {{crop}}",
