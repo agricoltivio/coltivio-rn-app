@@ -1,4 +1,5 @@
 import { createInstance as createI18nextInstance } from "i18next";
+import PolyfillPluralRules from "intl-pluralrules/plural-rules";
 import deTranslations from "./de.json";
 import enTranslations from "./en.json";
 import frTranslations from "./fr.json";
@@ -36,14 +37,20 @@ describe("plural translations", () => {
     expect(instance.t("animals.herd_animal_count", { count: 0 })).toBe(zero);
   });
 
-  // Hermes lacks Intl.PluralRules: with the intl-pluralrules polyfill (imported in i18n.ts) the lookup stays the same
+  // Hermes lacks Intl.PluralRules: with the intl-pluralrules polyfill (imported in i18n.ts) the lookup stays the same.
+  // Node has the native one, so the test swaps in the polyfill's class.
   it("works without a native Intl.PluralRules (Hermes) through the polyfill", async () => {
-    const nativePluralRules = Intl.PluralRules;
+    // Intl.PluralRules is read-only in the types: replace and restore it through its property descriptor
+    const nativeDescriptor = Object.getOwnPropertyDescriptor(
+      Intl,
+      "PluralRules",
+    );
     try {
-      // @ts-expect-error simulating a runtime without Intl.PluralRules
-      delete Intl.PluralRules;
-      jest.isolateModules(() => {
-        require("intl-pluralrules");
+      // What the polyfill installs on Hermes
+      Object.defineProperty(Intl, "PluralRules", {
+        value: PolyfillPluralRules,
+        writable: true,
+        configurable: true,
       });
       for (const [lng, zero, one, three] of [
         ["fr", "0 animal", "1 animal", "3 animaux"],
@@ -60,7 +67,9 @@ describe("plural translations", () => {
         );
       }
     } finally {
-      Intl.PluralRules = nativePluralRules;
+      if (nativeDescriptor) {
+        Object.defineProperty(Intl, "PluralRules", nativeDescriptor);
+      }
     }
   });
 
