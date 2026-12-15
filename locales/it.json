@@ -815,6 +815,7 @@
     "edit_application": "Modifica concimazione"
   },
   "tillages": {
+    "number_of_tillages": "Numero di lavorazioni",
     "tillages": "Lavorazioni del terreno",
     "tillage": "Lavorazione del terreno",
     "tillage_configuration": "Configurazione lavorazione del terreno",

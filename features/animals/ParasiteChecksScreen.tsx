@@ -1,14 +1,21 @@
 import { AnimalType } from "@/api/animals.api";
-import { ParasiteCheck, ParasiteType } from "@/api/parasite-checks.api";
+import {
+  ParasiteCheck,
+  ParasiteCheckMethod,
+  ParasiteType,
+} from "@/api/parasite-checks.api";
 import { FAB } from "@/components/buttons/FAB";
+import { CategoryFilter } from "@/components/charts/CategoryFilter";
 import { ChartLegend } from "@/components/charts/ChartLegend";
 import { ChartPager } from "@/components/charts/ChartPager";
 import { ContentView } from "@/components/containers/ContentView";
+import { TextInput } from "@/components/inputs/TextInput";
 import { ListItem } from "@/components/list/ListItem";
 import { ScrollView } from "@/components/views/ScrollView";
 import { usePermissions } from "@/features/user/users.hooks";
 import { H2, H3, Subtitle } from "@/theme/Typography";
 import { formatLocalizedDate, parseDateOnly } from "@/utils/date";
+import Fuse from "fuse.js";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -67,13 +74,43 @@ export function ParasiteChecksScreen({
       ? selectedAnimalType
       : animalTypes[0];
 
-  // Charts include re-checks; every value shows how many animals it is based on
   // Checks whose animals were all deleted have no type; they stay listed so they
   // can still be opened and deleted
-  const typeChecks = allChecks.filter(
+  const allTypeChecks = allChecks.filter(
     (check) => check.animalType === animalType || check.animalType === null,
   );
-  const treatmentDates = typeChecks.flatMap((check) =>
+
+  // Method chips (FAMACHA / fecal egg count) of the selected animal type filter the
+  // charts and the list, none selected means all. Labels are the chip keys, mapped
+  // back to the method.
+  const methodByLabel: Record<string, ParasiteCheckMethod> = {};
+  for (const check of allTypeChecks) {
+    methodByLabel[t(`parasite_checks.methods.${check.method}`)] = check.method;
+  }
+  const methodLabels = Object.keys(methodByLabel).sort();
+  const [selectedMethodLabels, setSelectedMethodLabels] = useState<string[]>(
+    [],
+  );
+  const toggleMethod = (methodLabel: string) =>
+    setSelectedMethodLabels((prev) =>
+      prev.includes(methodLabel)
+        ? prev.filter((label) => label !== methodLabel)
+        : [...prev, methodLabel],
+    );
+  const visibleMethods = selectedMethodLabels
+    .map((label) => methodByLabel[label])
+    .filter((method) => method !== undefined);
+  const [searchText, setSearchText] = useState("");
+
+  // Charts include re-checks; every value shows how many animals it is based on
+  const typeChecks = allTypeChecks.filter(
+    (check) =>
+      visibleMethods.length === 0 || visibleMethods.includes(check.method),
+  );
+  const typeCheckIds = new Set(typeChecks.map((check) => check.id));
+  // From all checks of the type: a deworming after a FAMACHA check still matters for the
+  // egg count charts when only fecal egg counts are selected
+  const treatmentDates = allTypeChecks.flatMap((check) =>
     check.treatment ? [parseDateOnly(check.treatment.startDate)] : [],
   );
   // Counts and grades can't share an axis: a parasite with any counts gets the
@@ -123,16 +160,41 @@ export function ParasiteChecksScreen({
     }))
     .filter((chartCheck) => chartCheck.famachaAverage !== null);
 
-  // Re-checks are listed inside their base check
-  const baseChecks = typeChecks.filter(
-    (check) => check.previousCheckId === null,
-  );
+  // Re-checks are listed inside their base check, or on their own when the method
+  // filter hides the base check. The search only filters the list.
+  const baseCheckItems = typeChecks
+    .filter(
+      (check) =>
+        check.previousCheckId === null ||
+        !typeCheckIds.has(check.previousCheckId),
+    )
+    .map((check) => ({
+      check,
+      title: check.name || t(`parasite_checks.methods.${check.method}`),
+      methodLabel: t(`parasite_checks.methods.${check.method}`),
+      date: formatLocalizedDate(parseDateOnly(check.date), locale),
+      // Re-checks are shown inside their base check, the search finds them through it
+      recheckTexts: check.rechecks.map((recheck) =>
+        [recheck.name, formatLocalizedDate(parseDateOnly(recheck.date), locale)]
+          .filter(Boolean)
+          .join(" "),
+      ),
+    }));
+  const baseChecks = searchText
+    ? new Fuse(baseCheckItems, {
+        minMatchCharLength: 1,
+        keys: ["title", "methodLabel", "date", "recheckTexts"],
+      })
+        .search(searchText)
+        .map((result) => result.item)
+    : baseCheckItems;
 
   const title = t("parasite_checks.parasite_control");
 
   return (
     <ContentView headerVisible>
       <ScrollView
+        keyboardAware
         showHeaderOnScroll
         headerTitleOnScroll={title}
         // Room for the FAB below the last check
@@ -167,6 +229,16 @@ export function ParasiteChecksScreen({
               />
             ))}
           </RNScrollView>
+        )}
+
+        {methodLabels.length > 1 && (
+          <View style={{ marginTop: theme.spacing.s }}>
+            <CategoryFilter
+              items={methodLabels}
+              selected={selectedMethodLabels}
+              onToggle={toggleMethod}
+            />
+          </View>
         )}
 
         {(fecChartPages.length > 0 || famachaChartChecks.length > 0) && (
@@ -261,9 +333,22 @@ export function ParasiteChecksScreen({
           </>
         )}
 
-        {baseChecks.length > 0 && (
+        {allChecks.length > 0 && (
           <View style={{ marginTop: theme.spacing.l }}>
             <H3>{t("parasite_checks.checks")}</H3>
+            <View style={{ marginTop: theme.spacing.s }}>
+              <TextInput
+                hideLabel
+                placeholder={t("forms.placeholders.search")}
+                onChangeText={setSearchText}
+                value={searchText}
+              />
+            </View>
+            {baseChecks.length === 0 && (
+              <Subtitle style={{ marginTop: theme.spacing.s }}>
+                {t("common.no_entries")}
+              </Subtitle>
+            )}
             <View
               style={{
                 marginTop: theme.spacing.s,
@@ -275,10 +360,10 @@ export function ParasiteChecksScreen({
               {[...baseChecks]
                 .sort(
                   (a, b) =>
-                    parseDateOnly(b.date).getTime() -
-                    parseDateOnly(a.date).getTime(),
+                    parseDateOnly(b.check.date).getTime() -
+                    parseDateOnly(a.check.date).getTime(),
                 )
-                .map((check) => (
+                .map(({ check, title: checkTitle, date }) => (
                   <ListItem
                     key={check.id}
                     style={{ paddingVertical: 5 }}
@@ -289,16 +374,10 @@ export function ParasiteChecksScreen({
                     }
                   >
                     <ListItem.Content>
-                      <ListItem.Title>
-                        {check.name ||
-                          t(`parasite_checks.methods.${check.method}`)}
-                      </ListItem.Title>
+                      <ListItem.Title>{checkTitle}</ListItem.Title>
                       <ListItem.Body>
                         {[
-                          formatLocalizedDate(
-                            parseDateOnly(check.date),
-                            locale,
-                          ),
+                          date,
                           t("parasite_checks.n_animals", {
                             count: check.animals.length,
                           }),
