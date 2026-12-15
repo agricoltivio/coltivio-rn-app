@@ -861,7 +861,7 @@
     "new_crop_family": "New crop family",
     "waiting_time_in_years": "Waiting time (years)",
     "waiting_time_years": "{{count}} year waiting time",
-    "waiting_time_years_plural": "{{count}} years waiting time",
+    "waiting_time_years_other": "{{count}} years waiting time",
     "family_in_use_warning": "This crop family is in use and therefore cannot be deleted."
   },
   "crop_protection_applications": {
@@ -1027,14 +1027,14 @@
     "confirm_delete_message": "Ear tag {{number}} will be deleted.",
     "confirm_delete_range_title": "Delete ear tags?",
     "confirm_delete_range_message": "{{count}} ear tag in the range {{from}} to {{to}} will be deleted. Assigned ear tags are kept.",
-    "confirm_delete_range_message_plural": "{{count}} ear tags in the range {{from}} to {{to}} will be deleted. Assigned ear tags are kept.",
+    "confirm_delete_range_message_other": "{{count}} ear tags in the range {{from}} to {{to}} will be deleted. Assigned ear tags are kept.",
     "delete_range_done_title": "Ear tags deleted",
     "delete_range_done": "{{count}} ear tag deleted.",
-    "delete_range_done_plural": "{{count}} ear tags deleted.",
+    "delete_range_done_other": "{{count}} ear tags deleted.",
     "delete_range_done_skipped": "{{count}} ear tag deleted, {{skipped}} assigned kept.",
-    "delete_range_done_skipped_plural": "{{count}} ear tags deleted, {{skipped}} assigned kept.",
+    "delete_range_done_skipped_other": "{{count}} ear tags deleted, {{skipped}} assigned kept.",
     "delete_range_preview_count": "{{count}} ear tag will be deleted",
-    "delete_range_preview_count_plural": "{{count}} ear tags will be deleted",
+    "delete_range_preview_count_other": "{{count}} ear tags will be deleted",
     "delete_range_preview_none": "No unassigned ear tags in this range",
     "delete_range_kept": "Assigned, kept: {{numbers}}",
     "delete_range_kept_more": "Assigned, kept: {{numbers}} and {{remaining}} more",
@@ -1119,9 +1119,9 @@
     "no_children": "No offspring",
     "animal_husbandry": "Animal husbandry",
     "unregistered_count": "{{count}} unregistered animal",
-    "unregistered_count_plural": "{{count}} unregistered animals",
+    "unregistered_count_other": "{{count}} unregistered animals",
     "waiting_period_count": "{{count}} animal with withdrawal period",
-    "waiting_period_count_plural": "{{count}} animals with withdrawal period",
+    "waiting_period_count_other": "{{count}} animals with withdrawal period",
     "show_dead": "Show dead",
     "sort_by_name": "Name",
     "sort_by_ear_tag": "Ear tag",
@@ -1268,9 +1268,9 @@
       "action_set_usage": "Set usage",
       "action_delete": "Delete",
       "update_n_animals": "Update {{count}} animal",
-      "update_n_animals_plural": "Update {{count}} animals",
+      "update_n_animals_other": "Update {{count}} animals",
       "delete_n_animals": "Delete {{count}} animal",
-      "delete_n_animals_plural": "Delete {{count}} animals",
+      "delete_n_animals_other": "Delete {{count}} animals",
       "select_action": "Select action"
     },
     "notes": "Notes",
@@ -1295,7 +1295,7 @@
       "usage_chart": {
         "days_title": "Days on the meadow per month",
         "days_value": "{{count}} day on the meadow",
-        "days_value_plural": "{{count}} days on the meadow",
+        "days_value_other": "{{count}} days on the meadow",
         "average_animals_value": "avg {{averageAnimals}} animals"
       }
     },
@@ -1315,7 +1315,7 @@
     "delete_herd_confirm_info": "This can't be undone.",
     "timeline_view_overview": "Overview",
     "n_offspring": "{{count}} offspring",
-    "n_offspring_plural": "{{count}} offspring",
+    "n_offspring_other": "{{count}} offspring",
     "sex_change_offspring_title": "Change sex?",
     "sex_change_offspring_body": "{{name}} is set as {{parent}} of {{count}} offspring. These links are removed with the change.",
     "change_anyway": "Change anyway",
@@ -1333,7 +1333,7 @@
     "outdoor_override_overlap": "The exception overlaps another exception of this herd.",
     "outdoor_override_single": "Exception",
     "herd_animal_count": "{{count}} animal",
-    "herd_animal_count_plural": "{{count}} animals"
+    "herd_animal_count_other": "{{count}} animals"
   },
   "drugs": {
     "drugs": "Drugs",
@@ -1398,7 +1398,7 @@
     "delete_confirm_message": "The treatment is removed from the treatment journal. This cannot be undone.",
     "mixed_animal_types": "A treatment can only contain animals of one type.",
     "n_treatments": "{{count}} treatment",
-    "n_treatments_plural": "{{count}} treatments"
+    "n_treatments_other": "{{count}} treatments"
   },
   "settings": {
     "settings": "Settings",
@@ -1743,10 +1743,10 @@
     "result_value": "Value",
     "max": "max",
     "n_samples": "{{count}} sample",
-    "n_animals_plural": "{{count}} animals",
-    "n_samples_plural": "{{count}} samples",
+    "n_animals_other": "{{count}} animals",
+    "n_samples_other": "{{count}} samples",
     "n_checks": "{{count}} check",
-    "n_checks_plural": "{{count}} checks"
+    "n_checks_other": "{{count}} checks"
   },
   "breeding": {
     "weight": "Weight",
@@ -1780,7 +1780,7 @@
     "reminder_off": "Off",
     "reminder_on_day": "On the day of birth",
     "reminder_days_before": "{{count}} day before",
-    "reminder_days_before_plural": "{{count}} days before",
+    "reminder_days_before_other": "{{count}} days before",
     "gestation_days": "Gestation length (days)",
     "gestation_description": "Applies to the whole farm. An empty field resets to the default.",
     "only_owner_can_edit": "Only the farm management can change the gestation length.",
@@ -1803,7 +1803,7 @@
     "weight_load_failed": "Weight couldn't be loaded",
     "last_mated": "Last mated: {{date}}",
     "n_heats": "{{count}} entry",
-    "n_heats_plural": "{{count}} entries"
+    "n_heats_other": "{{count}} entries"
   },
   "journal": {
     "photos": "Photos",
@@ -1859,6 +1859,6 @@
     "export_period_reversed": "The end date can't be before the start date.",
     "export_period_too_long": "The period can span at most {{years}} years.",
     "image_count": "{{count}} image",
-    "image_count_plural": "{{count}} images"
+    "image_count_other": "{{count}} images"
   }
 }

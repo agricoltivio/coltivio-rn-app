@@ -861,7 +861,8 @@
     "new_crop_family": "Nuova famiglia di colture",
     "waiting_time_in_years": "Tempo di attesa (anni)",
     "waiting_time_years": "{{count}} anno di attesa",
-    "waiting_time_years_plural": "{{count}} anni di attesa",
+    "waiting_time_years_other": "{{count}} anni di attesa",
+    "waiting_time_years_many": "{{count}} anni di attesa",
     "family_in_use_warning": "Questa famiglia di colture è in uso e quindi non può essere eliminata."
   },
   "crop_protection_applications": {
@@ -1027,14 +1028,18 @@
     "confirm_delete_message": "La marca auricolare {{number}} verrà eliminata.",
     "confirm_delete_range_title": "Eliminare le marche auricolari?",
     "confirm_delete_range_message": "{{count}} marca auricolare nell'intervallo da {{from}} a {{to}} verrà eliminata. Le marche assegnate restano.",
-    "confirm_delete_range_message_plural": "{{count}} marche auricolari nell'intervallo da {{from}} a {{to}} verranno eliminate. Le marche assegnate restano.",
+    "confirm_delete_range_message_other": "{{count}} marche auricolari nell'intervallo da {{from}} a {{to}} verranno eliminate. Le marche assegnate restano.",
+    "confirm_delete_range_message_many": "{{count}} marche auricolari nell'intervallo da {{from}} a {{to}} verranno eliminate. Le marche assegnate restano.",
     "delete_range_done_title": "Marche auricolari eliminate",
     "delete_range_done": "{{count}} marca auricolare eliminata.",
-    "delete_range_done_plural": "{{count}} marche auricolari eliminate.",
+    "delete_range_done_other": "{{count}} marche auricolari eliminate.",
+    "delete_range_done_many": "{{count}} marche auricolari eliminate.",
     "delete_range_done_skipped": "{{count}} marca auricolare eliminata, {{skipped}} assegnate mantenute.",
-    "delete_range_done_skipped_plural": "{{count}} marche auricolari eliminate, {{skipped}} assegnate mantenute.",
+    "delete_range_done_skipped_other": "{{count}} marche auricolari eliminate, {{skipped}} assegnate mantenute.",
+    "delete_range_done_skipped_many": "{{count}} marche auricolari eliminate, {{skipped}} assegnate mantenute.",
     "delete_range_preview_count": "{{count}} marca auricolare verrà eliminata",
-    "delete_range_preview_count_plural": "{{count}} marche auricolari verranno eliminate",
+    "delete_range_preview_count_other": "{{count}} marche auricolari verranno eliminate",
+    "delete_range_preview_count_many": "{{count}} marche auricolari verranno eliminate",
     "delete_range_preview_none": "Nessuna marca auricolare libera in questo intervallo",
     "delete_range_kept": "Assegnate, restano: {{numbers}}",
     "delete_range_kept_more": "Assegnate, restano: {{numbers}} e altre {{remaining}}",
@@ -1119,9 +1124,11 @@
     "no_children": "Nessun discendente",
     "animal_husbandry": "Allevamento",
     "unregistered_count": "{{count}} animale non registrato",
-    "unregistered_count_plural": "{{count}} animali non registrati",
+    "unregistered_count_other": "{{count}} animali non registrati",
+    "unregistered_count_many": "{{count}} animali non registrati",
     "waiting_period_count": "{{count}} animale con periodo di attesa",
-    "waiting_period_count_plural": "{{count}} animali con periodo di attesa",
+    "waiting_period_count_other": "{{count}} animali con periodo di attesa",
+    "waiting_period_count_many": "{{count}} animali con periodo di attesa",
     "show_dead": "Mostra deceduti",
     "sort_by_name": "Nome",
     "sort_by_ear_tag": "Marchio auricolare",
@@ -1268,9 +1275,11 @@
       "action_set_usage": "Imposta l'utilizzo",
       "action_delete": "Elimina",
       "update_n_animals": "Aggiorna {{count}} animale",
-      "update_n_animals_plural": "Aggiorna {{count}} animali",
+      "update_n_animals_other": "Aggiorna {{count}} animali",
+      "update_n_animals_many": "Aggiorna {{count}} animali",
       "delete_n_animals": "Elimina {{count}} animale",
-      "delete_n_animals_plural": "Elimina {{count}} animali",
+      "delete_n_animals_other": "Elimina {{count}} animali",
+      "delete_n_animals_many": "Elimina {{count}} animali",
       "select_action": "Seleziona l'azione"
     },
     "notes": "Note",
@@ -1295,7 +1304,8 @@
       "usage_chart": {
         "days_title": "Giorni occupati al mese",
         "days_value": "{{count}} giorno occupato",
-        "days_value_plural": "{{count}} giorni occupati",
+        "days_value_other": "{{count}} giorni occupati",
+        "days_value_many": "{{count}} giorni occupati",
         "average_animals_value": "Ø {{averageAnimals}} animali"
       }
     },
@@ -1315,7 +1325,8 @@
     "delete_herd_confirm_info": "Questa azione non può essere annullata.",
     "timeline_view_overview": "Panoramica",
     "n_offspring": "{{count}} discendente",
-    "n_offspring_plural": "{{count}} discendenti",
+    "n_offspring_other": "{{count}} discendenti",
+    "n_offspring_many": "{{count}} discendenti",
     "sex_change_offspring_title": "Cambiare sesso?",
     "sex_change_offspring_body": "{{name}} è registrato come {{parent}} di {{count}} discendenti. Con la modifica questi collegamenti vengono rimossi.",
     "change_anyway": "Cambia comunque",
@@ -1333,7 +1344,8 @@
     "outdoor_override_overlap": "L'eccezione si sovrappone a un'altra eccezione di questa mandria.",
     "outdoor_override_single": "Eccezione",
     "herd_animal_count": "{{count}} animale",
-    "herd_animal_count_plural": "{{count}} animali"
+    "herd_animal_count_other": "{{count}} animali",
+    "herd_animal_count_many": "{{count}} animali"
   },
   "drugs": {
     "drugs": "Medicinali",
@@ -1398,7 +1410,8 @@
     "delete_confirm_message": "Il trattamento viene rimosso dal registro dei trattamenti. L'operazione non può essere annullata.",
     "mixed_animal_types": "Un trattamento può contenere solo animali di una sola specie.",
     "n_treatments": "{{count}} trattamento",
-    "n_treatments_plural": "{{count}} trattamenti"
+    "n_treatments_other": "{{count}} trattamenti",
+    "n_treatments_many": "{{count}} trattamenti"
   },
   "settings": {
     "settings": "Impostazioni",
@@ -1743,10 +1756,13 @@
     "result_value": "Valore",
     "max": "max",
     "n_samples": "{{count}} campione",
-    "n_animals_plural": "{{count}} animali",
-    "n_samples_plural": "{{count}} campioni",
+    "n_animals_other": "{{count}} animali",
+    "n_animals_many": "{{count}} animali",
+    "n_samples_other": "{{count}} campioni",
+    "n_samples_many": "{{count}} campioni",
     "n_checks": "{{count}} controllo",
-    "n_checks_plural": "{{count}} controlli"
+    "n_checks_other": "{{count}} controlli",
+    "n_checks_many": "{{count}} controlli"
   },
   "breeding": {
     "weight": "Peso",
@@ -1780,7 +1796,8 @@
     "reminder_off": "Disattivato",
     "reminder_on_day": "Il giorno del parto",
     "reminder_days_before": "{{count}} giorno prima",
-    "reminder_days_before_plural": "{{count}} giorni prima",
+    "reminder_days_before_other": "{{count}} giorni prima",
+    "reminder_days_before_many": "{{count}} giorni prima",
     "gestation_days": "Durata della gravidanza (giorni)",
     "gestation_description": "Vale per tutta l'azienda. Un campo vuoto ripristina il valore predefinito.",
     "only_owner_can_edit": "Solo la direzione dell'azienda può modificare la durata della gravidanza.",
@@ -1803,7 +1820,8 @@
     "weight_load_failed": "Non è stato possibile caricare il peso",
     "last_mated": "Ultima monta: {{date}}",
     "n_heats": "{{count}} voce",
-    "n_heats_plural": "{{count}} voci"
+    "n_heats_other": "{{count}} voci",
+    "n_heats_many": "{{count}} voci"
   },
   "journal": {
     "photos": "Foto",
@@ -1859,6 +1877,7 @@
     "export_period_reversed": "La data di fine non può precedere la data di inizio.",
     "export_period_too_long": "Il periodo può coprire al massimo {{years}} anni.",
     "image_count": "{{count}} immagine",
-    "image_count_plural": "{{count}} immagini"
+    "image_count_other": "{{count}} immagini",
+    "image_count_many": "{{count}} immagini"
   }
 }

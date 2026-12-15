@@ -861,7 +861,7 @@
     "new_crop_family": "Neue Pflanzenfamilie",
     "waiting_time_in_years": "Wartezeit (Jahre)",
     "waiting_time_years": "{{count}} Jahr Wartezeit",
-    "waiting_time_years_plural": "{{count}} Jahre Wartezeit",
+    "waiting_time_years_other": "{{count}} Jahre Wartezeit",
     "family_in_use_warning": "Diese Pflanzenfamilie wird verwendet und kann deshalb nicht gelöscht werden."
   },
   "crop_protection_applications": {
@@ -1027,14 +1027,14 @@
     "confirm_delete_message": "Ohrmarke {{number}} wird gelöscht.",
     "confirm_delete_range_title": "Ohrmarken löschen?",
     "confirm_delete_range_message": "{{count}} Ohrmarke im Bereich {{from}} bis {{to}} wird gelöscht. Zugewiesene Ohrmarken bleiben.",
-    "confirm_delete_range_message_plural": "{{count}} Ohrmarken im Bereich {{from}} bis {{to}} werden gelöscht. Zugewiesene Ohrmarken bleiben.",
+    "confirm_delete_range_message_other": "{{count}} Ohrmarken im Bereich {{from}} bis {{to}} werden gelöscht. Zugewiesene Ohrmarken bleiben.",
     "delete_range_done_title": "Ohrmarken gelöscht",
     "delete_range_done": "{{count}} Ohrmarke gelöscht.",
-    "delete_range_done_plural": "{{count}} Ohrmarken gelöscht.",
+    "delete_range_done_other": "{{count}} Ohrmarken gelöscht.",
     "delete_range_done_skipped": "{{count}} Ohrmarke gelöscht, {{skipped}} zugewiesene behalten.",
-    "delete_range_done_skipped_plural": "{{count}} Ohrmarken gelöscht, {{skipped}} zugewiesene behalten.",
+    "delete_range_done_skipped_other": "{{count}} Ohrmarken gelöscht, {{skipped}} zugewiesene behalten.",
     "delete_range_preview_count": "{{count}} Ohrmarke wird gelöscht",
-    "delete_range_preview_count_plural": "{{count}} Ohrmarken werden gelöscht",
+    "delete_range_preview_count_other": "{{count}} Ohrmarken werden gelöscht",
     "delete_range_preview_none": "Keine freien Ohrmarken in diesem Bereich",
     "delete_range_kept": "Zugewiesen, bleiben bestehen: {{numbers}}",
     "delete_range_kept_more": "Zugewiesen, bleiben bestehen: {{numbers}} und {{remaining}} weitere",
@@ -1119,9 +1119,9 @@
     "no_children": "Keine Nachkommen",
     "animal_husbandry": "Tierhaltung",
     "unregistered_count": "{{count}} nicht gemeldetes Tier",
-    "unregistered_count_plural": "{{count}} nicht gemeldete Tiere",
+    "unregistered_count_other": "{{count}} nicht gemeldete Tiere",
     "waiting_period_count": "{{count}} Tier mit Absetzfrist",
-    "waiting_period_count_plural": "{{count}} Tiere mit Absetzfrist",
+    "waiting_period_count_other": "{{count}} Tiere mit Absetzfrist",
     "show_dead": "Tote anzeigen",
     "sort_by_name": "Name",
     "sort_by_ear_tag": "Ohrmarke",
@@ -1225,9 +1225,9 @@
       "action_set_usage": "Nutzung setzen",
       "action_delete": "Löschen",
       "update_n_animals": "{{count}} Tier aktualisieren",
-      "update_n_animals_plural": "{{count}} Tiere aktualisieren",
+      "update_n_animals_other": "{{count}} Tiere aktualisieren",
       "delete_n_animals": "{{count}} Tier löschen",
-      "delete_n_animals_plural": "{{count}} Tiere löschen",
+      "delete_n_animals_other": "{{count}} Tiere löschen",
       "select_action": "Aktion auswählen"
     },
     "select_type_for_tree": "Tierart auswählen",
@@ -1295,7 +1295,7 @@
       "usage_chart": {
         "days_title": "Belegte Tage pro Monat",
         "days_value": "{{count}} Tag belegt",
-        "days_value_plural": "{{count}} Tage belegt",
+        "days_value_other": "{{count}} Tage belegt",
         "average_animals_value": "Ø {{averageAnimals}} Tiere"
       }
     },
@@ -1315,7 +1315,7 @@
     "delete_herd_confirm_info": "Das kann nicht rückgängig gemacht werden.",
     "timeline_view_overview": "Übersicht",
     "n_offspring": "{{count}} Nachkomme",
-    "n_offspring_plural": "{{count}} Nachkommen",
+    "n_offspring_other": "{{count}} Nachkommen",
     "sex_change_offspring_title": "Geschlecht ändern?",
     "sex_change_offspring_body": "{{name}} ist bei {{count}} Nachkommen als {{parent}} eingetragen. Mit der Änderung werden diese Verknüpfungen entfernt.",
     "change_anyway": "Trotzdem ändern",
@@ -1333,7 +1333,7 @@
     "outdoor_override_overlap": "Die Ausnahme überschneidet sich mit einer anderen Ausnahme dieser Herde.",
     "outdoor_override_single": "Ausnahme",
     "herd_animal_count": "{{count}} Tier",
-    "herd_animal_count_plural": "{{count}} Tiere"
+    "herd_animal_count_other": "{{count}} Tiere"
   },
   "drugs": {
     "drugs": "Medikamente",
@@ -1398,7 +1398,7 @@
     "delete_confirm_message": "Die Behandlung wird aus dem Behandlungsjournal entfernt. Dies kann nicht rückgängig gemacht werden.",
     "mixed_animal_types": "Eine Behandlung kann nur Tiere einer Tierart enthalten.",
     "n_treatments": "{{count}} Behandlung",
-    "n_treatments_plural": "{{count}} Behandlungen"
+    "n_treatments_other": "{{count}} Behandlungen"
   },
   "speed_dial": {
     "harvest": "Ernte hinzufügen",
@@ -1743,10 +1743,10 @@
     "result_value": "Wert",
     "max": "max",
     "n_samples": "{{count}} Probe",
-    "n_animals_plural": "{{count}} Tiere",
-    "n_samples_plural": "{{count}} Proben",
+    "n_animals_other": "{{count}} Tiere",
+    "n_samples_other": "{{count}} Proben",
     "n_checks": "{{count}} Kontrolle",
-    "n_checks_plural": "{{count}} Kontrollen"
+    "n_checks_other": "{{count}} Kontrollen"
   },
   "breeding": {
     "weight": "Gewicht",
@@ -1780,7 +1780,7 @@
     "reminder_off": "Aus",
     "reminder_on_day": "Am Tag der Geburt",
     "reminder_days_before": "{{count}} Tag vorher",
-    "reminder_days_before_plural": "{{count}} Tage vorher",
+    "reminder_days_before_other": "{{count}} Tage vorher",
     "gestation_days": "Trächtigkeitsdauer (Tage)",
     "gestation_description": "Gilt für den ganzen Betrieb. Leeres Feld setzt den Standardwert.",
     "only_owner_can_edit": "Nur die Betriebsleitung kann die Trächtigkeitsdauer ändern.",
@@ -1803,7 +1803,7 @@
     "weight_load_failed": "Gewicht konnte nicht geladen werden",
     "last_mated": "Zuletzt gedeckt: {{date}}",
     "n_heats": "{{count}} Eintrag",
-    "n_heats_plural": "{{count}} Einträge"
+    "n_heats_other": "{{count}} Einträge"
   },
   "journal": {
     "photos": "Fotos",
@@ -1859,6 +1859,6 @@
     "export_period_reversed": "Das Enddatum darf nicht vor dem Startdatum liegen.",
     "export_period_too_long": "Der Zeitraum darf höchstens {{years}} Jahre umfassen.",
     "image_count": "{{count}} Bild",
-    "image_count_plural": "{{count}} Bilder"
+    "image_count_other": "{{count}} Bilder"
   }
 }

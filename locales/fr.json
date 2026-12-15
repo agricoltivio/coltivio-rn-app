@@ -861,7 +861,8 @@
     "new_crop_family": "Nouvelle famille de cultures",
     "waiting_time_in_years": "Temps d'attente (années)",
     "waiting_time_years": "{{count}} année d'attente",
-    "waiting_time_years_plural": "{{count}} années d'attente",
+    "waiting_time_years_other": "{{count}} années d'attente",
+    "waiting_time_years_many": "{{count}} années d'attente",
     "family_in_use_warning": "Cette famille de cultures est utilisée et ne peut donc pas être supprimée."
   },
   "crop_protection_applications": {
@@ -1027,14 +1028,18 @@
     "confirm_delete_message": "La boucle d'oreille {{number}} sera supprimée.",
     "confirm_delete_range_title": "Supprimer les boucles d'oreille ?",
     "confirm_delete_range_message": "{{count}} boucle d'oreille de la plage {{from}} à {{to}} sera supprimée. Les boucles attribuées sont conservées.",
-    "confirm_delete_range_message_plural": "{{count}} boucles d'oreille de la plage {{from}} à {{to}} seront supprimées. Les boucles attribuées sont conservées.",
+    "confirm_delete_range_message_other": "{{count}} boucles d'oreille de la plage {{from}} à {{to}} seront supprimées. Les boucles attribuées sont conservées.",
+    "confirm_delete_range_message_many": "{{count}} boucles d'oreille de la plage {{from}} à {{to}} seront supprimées. Les boucles attribuées sont conservées.",
     "delete_range_done_title": "Boucles d'oreille supprimées",
     "delete_range_done": "{{count}} boucle d'oreille supprimée.",
-    "delete_range_done_plural": "{{count}} boucles d'oreille supprimées.",
+    "delete_range_done_other": "{{count}} boucles d'oreille supprimées.",
+    "delete_range_done_many": "{{count}} boucles d'oreille supprimées.",
     "delete_range_done_skipped": "{{count}} boucle d'oreille supprimée, {{skipped}} attribuées conservées.",
-    "delete_range_done_skipped_plural": "{{count}} boucles d'oreille supprimées, {{skipped}} attribuées conservées.",
+    "delete_range_done_skipped_other": "{{count}} boucles d'oreille supprimées, {{skipped}} attribuées conservées.",
+    "delete_range_done_skipped_many": "{{count}} boucles d'oreille supprimées, {{skipped}} attribuées conservées.",
     "delete_range_preview_count": "{{count}} boucle d'oreille sera supprimée",
-    "delete_range_preview_count_plural": "{{count}} boucles d'oreille seront supprimées",
+    "delete_range_preview_count_other": "{{count}} boucles d'oreille seront supprimées",
+    "delete_range_preview_count_many": "{{count}} boucles d'oreille seront supprimées",
     "delete_range_preview_none": "Aucune boucle d'oreille libre dans cette plage",
     "delete_range_kept": "Attribuées, conservées : {{numbers}}",
     "delete_range_kept_more": "Attribuées, conservées : {{numbers}} et {{remaining}} autres",
@@ -1119,9 +1124,11 @@
     "no_children": "Aucun descendant",
     "animal_husbandry": "Élevage",
     "unregistered_count": "{{count}} animal non enregistré",
-    "unregistered_count_plural": "{{count}} animaux non enregistrés",
+    "unregistered_count_other": "{{count}} animaux non enregistrés",
+    "unregistered_count_many": "{{count}} animaux non enregistrés",
     "waiting_period_count": "{{count}} animal avec délai d'attente",
-    "waiting_period_count_plural": "{{count}} animaux avec délai d'attente",
+    "waiting_period_count_other": "{{count}} animaux avec délai d'attente",
+    "waiting_period_count_many": "{{count}} animaux avec délai d'attente",
     "show_dead": "Afficher les morts",
     "sort_by_name": "Nom",
     "sort_by_ear_tag": "Boucle d'oreille",
@@ -1268,9 +1275,11 @@
       "action_set_usage": "Définir l'utilisation",
       "action_delete": "Supprimer",
       "update_n_animals": "Mettre à jour {{count}} animal",
-      "update_n_animals_plural": "Mettre à jour {{count}} animaux",
+      "update_n_animals_other": "Mettre à jour {{count}} animaux",
+      "update_n_animals_many": "Mettre à jour {{count}} animaux",
       "delete_n_animals": "Supprimer {{count}} animal",
-      "delete_n_animals_plural": "Supprimer {{count}} animaux",
+      "delete_n_animals_other": "Supprimer {{count}} animaux",
+      "delete_n_animals_many": "Supprimer {{count}} animaux",
       "select_action": "Sélectionner l'action"
     },
     "notes": "Notes",
@@ -1295,7 +1304,8 @@
       "usage_chart": {
         "days_title": "Jours occupés par mois",
         "days_value": "{{count}} jour occupé",
-        "days_value_plural": "{{count}} jours occupés",
+        "days_value_other": "{{count}} jours occupés",
+        "days_value_many": "{{count}} jours occupés",
         "average_animals_value": "Ø {{averageAnimals}} animaux"
       }
     },
@@ -1315,7 +1325,8 @@
     "delete_herd_confirm_info": "Cette action est irréversible.",
     "timeline_view_overview": "Aperçu",
     "n_offspring": "{{count}} descendant",
-    "n_offspring_plural": "{{count}} descendants",
+    "n_offspring_other": "{{count}} descendants",
+    "n_offspring_many": "{{count}} descendants",
     "sex_change_offspring_title": "Changer le sexe ?",
     "sex_change_offspring_body": "{{name}} est enregistré·e comme {{parent}} de {{count}} descendant(s). Ces liens sont supprimés avec la modification.",
     "change_anyway": "Changer quand même",
@@ -1333,7 +1344,8 @@
     "outdoor_override_overlap": "L'exception chevauche une autre exception de ce troupeau.",
     "outdoor_override_single": "Exception",
     "herd_animal_count": "{{count}} animal",
-    "herd_animal_count_plural": "{{count}} animaux"
+    "herd_animal_count_other": "{{count}} animaux",
+    "herd_animal_count_many": "{{count}} animaux"
   },
   "drugs": {
     "drugs": "Médicaments",
@@ -1398,7 +1410,8 @@
     "delete_confirm_message": "Le traitement est retiré du journal des traitements. Cette action est irréversible.",
     "mixed_animal_types": "Un traitement ne peut contenir que des animaux d'une seule espèce.",
     "n_treatments": "{{count}} traitement",
-    "n_treatments_plural": "{{count}} traitements"
+    "n_treatments_other": "{{count}} traitements",
+    "n_treatments_many": "{{count}} traitements"
   },
   "settings": {
     "settings": "Paramètres",
@@ -1743,10 +1756,13 @@
     "result_value": "Valeur",
     "max": "max",
     "n_samples": "{{count}} échantillon",
-    "n_animals_plural": "{{count}} animaux",
-    "n_samples_plural": "{{count}} échantillons",
+    "n_animals_other": "{{count}} animaux",
+    "n_animals_many": "{{count}} animaux",
+    "n_samples_other": "{{count}} échantillons",
+    "n_samples_many": "{{count}} échantillons",
     "n_checks": "{{count}} contrôle",
-    "n_checks_plural": "{{count}} contrôles"
+    "n_checks_other": "{{count}} contrôles",
+    "n_checks_many": "{{count}} contrôles"
   },
   "breeding": {
     "weight": "Poids",
@@ -1780,7 +1796,8 @@
     "reminder_off": "Désactivé",
     "reminder_on_day": "Le jour de la mise bas",
     "reminder_days_before": "{{count}} jour avant",
-    "reminder_days_before_plural": "{{count}} jours avant",
+    "reminder_days_before_other": "{{count}} jours avant",
+    "reminder_days_before_many": "{{count}} jours avant",
     "gestation_days": "Durée de gestation (jours)",
     "gestation_description": "S'applique à toute l'exploitation. Un champ vide rétablit la valeur par défaut.",
     "only_owner_can_edit": "Seule la direction de l'exploitation peut modifier la durée de gestation.",
@@ -1803,7 +1820,8 @@
     "weight_load_failed": "Le poids n'a pas pu être chargé",
     "last_mated": "Dernière saillie : {{date}}",
     "n_heats": "{{count}} entrée",
-    "n_heats_plural": "{{count}} entrées"
+    "n_heats_other": "{{count}} entrées",
+    "n_heats_many": "{{count}} entrées"
   },
   "journal": {
     "photos": "Photos",
@@ -1859,6 +1877,7 @@
     "export_period_reversed": "La date de fin ne peut pas précéder la date de début.",
     "export_period_too_long": "La période peut couvrir au maximum {{years}} ans.",
     "image_count": "{{count}} image",
-    "image_count_plural": "{{count}} images"
+    "image_count_other": "{{count}} images",
+    "image_count_many": "{{count}} images"
   }
 }
