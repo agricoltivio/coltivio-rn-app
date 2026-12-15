@@ -1,21 +1,14 @@
 import { WikiAttachment } from "@/api/wiki.api";
+import { resolveLocalUrl } from "@/utils/local-url";
 import { Text } from "@/components/text/Text";
 import { Subtitle } from "@/theme/Typography";
 import { Ionicons } from "@expo/vector-icons";
-import Constants from "expo-constants";
 import { Image } from "expo-image";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, TouchableOpacity, View } from "react-native";
 import { useTheme } from "styled-components/native";
 import { ImageFullscreenModal } from "./ImageFullscreenModal";
-
-// The local API returns localhost URLs, a device reaches them through the dev machine's LAN IP
-function resolveLocalUrl(url: string): string {
-  const lanIp = Constants.expoConfig?.hostUri?.split(":").shift();
-  if (!lanIp) return url;
-  return url.replace(/localhost|127\.0\.0\.1/g, lanIp);
-}
 
 export function formatFileSize(sizeBytes: number): string {
   if (sizeBytes < 1024 * 1024)

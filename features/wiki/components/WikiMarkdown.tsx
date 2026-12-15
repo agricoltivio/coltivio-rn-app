@@ -1,5 +1,5 @@
-import Constants from "expo-constants";
 import React, { useEffect, useState } from "react";
+import { resolveLocalUrl } from "@/utils/local-url";
 import {
   Image,
   PixelRatio,
@@ -14,13 +14,6 @@ import Markdown, { type MarkdownProps } from "react-native-markdown-display";
 import type { PropsWithChildren } from "react";
 import { useTheme } from "styled-components/native";
 import { ImageFullscreenModal } from "./ImageFullscreenModal";
-
-// Replace localhost/127.0.0.1 with the LAN IP so images load on a physical device
-function resolveLocalUrl(url: string): string {
-  const lanIp = Constants.expoConfig?.hostUri?.split(":").shift();
-  if (!lanIp) return url;
-  return url.replace(/localhost|127\.0\.0\.1/g, lanIp);
-}
 
 function MarkdownImage({
   nodeKey,

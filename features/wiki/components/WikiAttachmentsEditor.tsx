@@ -1,4 +1,5 @@
 import { useApi } from "@/api/api";
+import { resolveLocalUrl } from "@/utils/local-url";
 import { WikiAttachment } from "@/api/wiki.api";
 import { queryKeys } from "@/cache/query-keys";
 import { Text } from "@/components/text/Text";
@@ -7,27 +8,27 @@ import { apiErrorMessage } from "@/utils/api-error-message";
 import { confirmDelete } from "@/utils/confirmDelete";
 import { Ionicons } from "@expo/vector-icons";
 import { useQueryClient } from "@tanstack/react-query";
-import Constants from "expo-constants";
 import * as DocumentPicker from "expo-document-picker";
 import { Image } from "expo-image";
 import * as ImageManipulator from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Linking,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useTheme } from "styled-components/native";
+import { ImageFullscreenModal } from "./ImageFullscreenModal";
 import { formatFileSize, isImageAttachment } from "./WikiAttachments";
 
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const MAX_ATTACHMENTS = 20;
 // Photos are downscaled to this longest side before uploading
 const MAX_IMAGE_DIMENSION = 2000;
-
-function resolveLocalUrl(url: string): string {
-  const lanIp = Constants.expoConfig?.hostUri?.split(":").shift();
-  if (!lanIp) return url;
-  return url.replace(/localhost|127\.0\.0\.1/g, lanIp);
-}
 
 // Adds and removes attachments of a wiki entry in its form. Uploads right away with the entry's id, which the
 // form generates for a new entry like it does for inline images (the API accepts attachments before the entry
@@ -39,13 +40,15 @@ export function WikiAttachmentsEditor({
 }: {
   entryId: string;
   attachments: WikiAttachment[];
-  onChange: (attachments: WikiAttachment[]) => void;
+  // Gets an update of the latest list: an upload can finish after a delete that happened meanwhile
+  onChange: (update: (current: WikiAttachment[]) => WikiAttachment[]) => void;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const api = useApi();
   const queryClient = useQueryClient();
   const [isUploading, setIsUploading] = useState(false);
+  const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
   async function upload(file: {
     uri: string;
@@ -77,7 +80,7 @@ export function WikiAttachmentsEditor({
         path,
         file.fileName,
       );
-      onChange([...attachments, attachment]);
+      onChange((current) => [...current, attachment]);
       // The detail and list screens show the attachments too
       queryClient.invalidateQueries({ queryKey: queryKeys.wiki._def });
     } catch (error) {
@@ -150,7 +153,9 @@ export function WikiAttachmentsEditor({
     confirmDelete(async () => {
       try {
         await api.wiki.deleteAttachment(attachment.id);
-        onChange(attachments.filter((other) => other.id !== attachment.id));
+        onChange((current) =>
+          current.filter((other) => other.id !== attachment.id),
+        );
         queryClient.invalidateQueries({ queryKey: queryKeys.wiki._def });
       } catch (error) {
         Alert.alert(
@@ -181,38 +186,52 @@ export function WikiAttachmentsEditor({
             backgroundColor: theme.colors.white,
           }}
         >
-          {isImageAttachment(attachment) ? (
-            <Image
-              source={{ uri: resolveLocalUrl(attachment.url) }}
-              style={{ width: 44, height: 44, borderRadius: theme.radii.s }}
-              contentFit="cover"
-            />
-          ) : (
-            <View
-              style={{
-                width: 44,
-                height: 44,
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <Ionicons
-                name="document-text-outline"
-                size={28}
-                color={theme.colors.primary}
+          <TouchableOpacity
+            onPress={() => {
+              const uri = resolveLocalUrl(attachment.url);
+              if (isImageAttachment(attachment)) setFullscreenImage(uri);
+              else Linking.openURL(uri);
+            }}
+            style={{
+              flex: 1,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: theme.spacing.s,
+            }}
+          >
+            {isImageAttachment(attachment) ? (
+              <Image
+                source={{ uri: resolveLocalUrl(attachment.url) }}
+                style={{ width: 44, height: 44, borderRadius: theme.radii.s }}
+                contentFit="cover"
               />
+            ) : (
+              <View
+                style={{
+                  width: 44,
+                  height: 44,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Ionicons
+                  name="document-text-outline"
+                  size={28}
+                  color={theme.colors.primary}
+                />
+              </View>
+            )}
+            <View style={{ flex: 1 }}>
+              <Text numberOfLines={1} style={{ fontSize: 15 }}>
+                {attachment.fileName}
+              </Text>
+              <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
+                {formatFileSize(attachment.sizeBytes)}
+                {attachment.status === "pending" &&
+                  ` · ${t("wiki.attachment_pending")}`}
+              </Text>
             </View>
-          )}
-          <View style={{ flex: 1 }}>
-            <Text numberOfLines={1} style={{ fontSize: 15 }}>
-              {attachment.fileName}
-            </Text>
-            <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
-              {formatFileSize(attachment.sizeBytes)}
-              {attachment.status === "pending" &&
-                ` · ${t("wiki.attachment_pending")}`}
-            </Text>
-          </View>
+          </TouchableOpacity>
           <TouchableOpacity
             onPress={() => handleDelete(attachment)}
             hitSlop={8}
@@ -247,6 +266,10 @@ export function WikiAttachmentsEditor({
       <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
         {t("wiki.attachment_hint")}
       </Text>
+      <ImageFullscreenModal
+        uri={fullscreenImage}
+        onClose={() => setFullscreenImage(null)}
+      />
     </View>
   );
 }

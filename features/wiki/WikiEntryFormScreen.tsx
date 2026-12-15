@@ -81,14 +81,18 @@ export function WikiEntryFormScreen({
       fr_body: "",
     },
   });
-  // Asks before leaving with unsaved changes
-  useDiscardChangesPrompt(isDirty);
+  // Asks before leaving with unsaved changes. On a new entry the uploaded attachments count too: they belong to an
+  // entry that isn't created when leaving (on an existing entry they're saved right away).
+  useDiscardChangesPrompt(isDirty || (!isEdit && attachments.length > 0));
 
-  // Pre-fill form when editing an existing entry
+  // Pre-fill form when editing an existing entry. Only once: every attachment change refetches myEntries, and
+  // filling again would replace text that isn't saved yet with the saved values.
+  const hasPrefilled = useRef(false);
   useEffect(() => {
-    if (!isEdit || !myEntries) return;
+    if (!isEdit || !myEntries || hasPrefilled.current) return;
     const entry = myEntries.find((e) => e.id === entryId);
     if (!entry) return;
+    hasPrefilled.current = true;
 
     setValue("categoryId", entry.categoryId);
     setAttachments(entry.attachments);
