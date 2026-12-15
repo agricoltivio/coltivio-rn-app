@@ -22,6 +22,7 @@ export function FormDrawer({
   onClose,
   title,
   overNativeModal = false,
+  maxContentHeight,
   children,
 }: {
   visible: boolean;
@@ -29,6 +30,8 @@ export function FormDrawer({
   onClose: () => void;
   title: string;
   overNativeModal?: boolean;
+  // Scrolls once the content is taller than this (px), e.g. long lists or a large system font
+  maxContentHeight?: number;
   children: React.ReactNode;
 }) {
   const theme = useTheme();
@@ -55,6 +58,7 @@ export function FormDrawer({
     <BottomSheetModalProvider key={portalKey}>
       <BottomDrawerModal
         ref={sheetRef}
+        maxContentHeight={maxContentHeight}
         onClose={() => {
           setModalShown(false);
           onClose();

@@ -1,3 +1,4 @@
+import { FormDrawer } from "@/components/bottom-drawer/FormDrawer";
 import { CloseButton } from "@/components/buttons/CloseButton";
 import { TextInput } from "@/components/inputs/TextInput";
 import { ListItem } from "@/components/list/ListItem";
@@ -8,19 +9,25 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FlatList,
+  Keyboard,
   Modal,
+  Platform,
   Pressable,
   TouchableOpacity,
   View,
   ViewStyle,
 } from "react-native";
-import { Dropdown as RnDropdown } from "react-native-element-dropdown";
-import { DropdownProps } from "react-native-element-dropdown/lib/typescript/components/Dropdown/model";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import styled, { useTheme } from "styled-components/native";
 import { OptionalLabelSuffix } from "../inputs/OptionalLabelSuffix";
 
 export type SelectItem = { label: string; value: string; description?: string };
+
+// Longer lists open the searchable page sheet instead of the drawer
+const MAX_DRAWER_ITEMS = 10;
 
 // The searchable list of a select in a page sheet. Used by Select with enableSearch, and on
 // its own where a value is picked without a form field (e.g. quick edits on a details screen).
@@ -184,84 +191,43 @@ export function Select({
 }: SelectProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const frame = useSafeAreaFrame();
 
-  const [focus, setFocus] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
 
   const selectedLabel = data.find((item) => item.value === value)?.label;
+  // Short lists: a bottom drawer with one row per option. Long lists or enableSearch:
+  // the page sheet with search.
+  const opensSearchModal = enableSearch || data.length > MAX_DRAWER_ITEMS;
 
-  function renderClearButton(rightOffset: number) {
-    if (!onClear || !selectedLabel || disabled) return null;
-    return (
-      <TouchableOpacity
-        onPress={onClear}
-        style={{
-          position: "absolute",
-          top: 25,
-          right: rightOffset,
-          zIndex: 10,
-        }}
-      >
-        <Ionicons
-          name="close-circle-outline"
-          size={30}
-          color={theme.colors.gray2}
-        />
-      </TouchableOpacity>
-    );
+  function open() {
+    if (disabled) return;
+    // Like the date picker: a focused text field's keyboard would cover the drawer
+    Keyboard.dismiss();
+    onFocus?.();
+    if (opensSearchModal) setModalVisible(true);
+    else setDrawerVisible(true);
   }
 
-  // When enableSearch is true, render a pressable trigger + modal instead of the dropdown
-  if (enableSearch) {
-    return (
-      <View>
-        <Label>
-          {label}
-          {optional && <OptionalLabelSuffix />}
-        </Label>
-        <SearchTrigger
-          style={style}
-          onPress={() => {
-            if (!disabled) setModalVisible(true);
-          }}
-          error={!!error}
-        >
-          <TriggerText
-            numberOfLines={singleLine ? 1 : undefined}
-            style={{
-              color: selectedLabel
-                ? disabled
-                  ? theme.colors.gray2
-                  : theme.colors.gray0
-                : theme.colors.gray1,
-              paddingTop: 32,
-            }}
-          >
-            {selectedLabel || placeholder || t("forms.labels.please_select")}
-          </TriggerText>
-        </SearchTrigger>
-        {renderClearButton(10)}
-
-        {error && (
-          <View style={{ marginTop: 3, paddingHorizontal: 5 }}>
-            <ErrorText>{error}</ErrorText>
-          </View>
-        )}
-
-        <SelectSearchModal
-          visible={modalVisible}
-          title={label}
-          data={data}
-          value={value}
-          onSelect={(itemValue) => {
-            onChange?.(itemValue);
-            setModalVisible(false);
-          }}
-          onClose={() => setModalVisible(false)}
-        />
-      </View>
-    );
+  function close() {
+    setModalVisible(false);
+    setDrawerVisible(false);
+    onBlur?.();
   }
+
+  // The drawer reports its close also after select() closed it (once the animation ended),
+  // only a swipe or backdrop tap still needs close()
+  function handleDrawerClosed() {
+    if (drawerVisible) close();
+  }
+
+  function select(itemValue: string) {
+    onChange?.(itemValue);
+    close();
+  }
+
+  const showClearButton = !!onClear && !!selectedLabel && !disabled;
 
   return (
     <View>
@@ -269,87 +235,133 @@ export function Select({
         {label}
         {optional && <OptionalLabelSuffix />}
       </Label>
-      <Dropdown
-        style={{
-          ...style,
-        }}
-        itemContainerStyle={{
-          backgroundColor: theme.colors.white,
-        }}
-        containerStyle={{
-          backgroundColor: theme.colors.white,
-        }}
-        itemTextStyle={{ color: theme.colors.gray0, fontSize: 17 }}
-        placeholderStyle={{
-          color: theme.colors.gray1,
-          fontSize: 17,
-          paddingTop: 32,
-        }}
-        selectedTextStyle={{
-          fontSize: 17,
-          color: disabled ? theme.colors.gray2 : theme.colors.gray0,
-          paddingTop: 32,
-        }}
-        selectedTextProps={singleLine ? { numberOfLines: 1 } : undefined}
-        data={data}
-        labelField="label"
-        valueField="value"
-        disable={disabled}
-        placeholder={placeholder || t("forms.labels.please_select")}
-        value={value}
+      <Trigger
+        style={style}
+        onPress={open}
         error={!!error}
-        focus={focus}
-        onFocus={() => {
-          setFocus(true);
-          onFocus?.();
-        }}
-        onBlur={() => {
-          setFocus(false);
-          onBlur?.();
-        }}
-        onChange={(item) => {
-          onChange?.(item.value);
-        }}
-      />
-      {/* Offset leaves room for the dropdown's chevron */}
-      {renderClearButton(36)}
+        active={drawerVisible || modalVisible}
+      >
+        <TriggerText
+          numberOfLines={singleLine ? 1 : undefined}
+          style={{
+            flex: 1,
+            color: selectedLabel
+              ? disabled
+                ? theme.colors.gray2
+                : theme.colors.gray0
+              : theme.colors.gray1,
+            paddingTop: 32,
+            // room for the clear button
+            marginRight: showClearButton ? 34 : 0,
+          }}
+        >
+          {selectedLabel || placeholder || t("forms.labels.please_select")}
+        </TriggerText>
+        <Ionicons
+          name="chevron-down"
+          size={20}
+          color={disabled ? theme.colors.gray3 : theme.colors.gray2}
+          style={{ marginTop: 32 }}
+        />
+      </Trigger>
+      {showClearButton && (
+        <TouchableOpacity
+          onPress={onClear}
+          style={{ position: "absolute", top: 25, right: 34, zIndex: 10 }}
+        >
+          <Ionicons
+            name="close-circle-outline"
+            size={30}
+            color={theme.colors.gray2}
+          />
+        </TouchableOpacity>
+      )}
       {error && (
         <View style={{ marginTop: 3, paddingHorizontal: 5 }}>
           <ErrorText>{error}</ErrorText>
         </View>
       )}
+
+      {opensSearchModal ? (
+        <SelectSearchModal
+          visible={modalVisible}
+          title={label}
+          data={data}
+          value={value}
+          onSelect={select}
+          onClose={close}
+        />
+      ) : (
+        // iOS: in its own <Modal>, on screens presented as native modals a drawer from the app's
+        // portal would open underneath the screen. Android: modal screens share the app's window,
+        // the portal works, and a bottom sheet inside a transparent <Modal> never shows there.
+        <FormDrawer
+          visible={drawerVisible}
+          onClose={handleDrawerClosed}
+          title={label || t("forms.labels.please_select")}
+          overNativeModal={Platform.OS === "ios"}
+          // Scrolls instead of cutting off the last rows on small screens or with a
+          // large system font
+          maxContentHeight={frame.height * 0.75}
+        >
+          <View
+            style={{
+              borderRadius: 10,
+              overflow: "hidden",
+              backgroundColor: theme.colors.white,
+            }}
+          >
+            {data.map((item, index) => (
+              <ListItem
+                key={item.value}
+                hideBottomDivider={index === data.length - 1}
+                onPress={() => select(item.value)}
+              >
+                <ListItem.Content>
+                  <ListItem.Title
+                    style={{
+                      flex: 1,
+                      fontWeight: item.value === value ? "600" : "400",
+                    }}
+                  >
+                    {item.label}
+                  </ListItem.Title>
+                  {item.description && (
+                    <ListItem.Body>{item.description}</ListItem.Body>
+                  )}
+                </ListItem.Content>
+                {item.value === value && (
+                  <ListItem.RightIcon>
+                    <Ionicons
+                      name="checkmark-circle"
+                      size={22}
+                      color={theme.colors.primary}
+                    />
+                  </ListItem.RightIcon>
+                )}
+              </ListItem>
+            ))}
+          </View>
+        </FormDrawer>
+      )}
     </View>
   );
 }
-type CustomDropdownProps = DropdownProps<SelectItem> & {
-  focus: boolean;
-  error?: boolean;
-};
 
-const Dropdown = styled(RnDropdown)<CustomDropdownProps>`
+const Trigger = styled(Pressable)<{ error?: boolean; active?: boolean }>`
   width: 100%;
+  flex-direction: row;
+  align-items: flex-start;
   padding: 0px 10px 10px 10px;
-  font-size: 17px;
-  font-weight: 400;
   border-radius: 10px;
   background-color: ${({ theme }) => theme.colors.white};
   border-width: 1px;
-  border-color: ${({ theme, focus, error }) =>
+  border-color: ${({ theme, error, active }) =>
     error
       ? theme.colors.danger
-      : focus
+      : active
         ? theme.colors.primary
         : theme.colors.gray2};
-`;
-
-const SearchTrigger = styled(Pressable)<{ error?: boolean }>`
-  width: 100%;
-  padding: 0px 10px 10px 10px;
-  border-radius: 10px;
-  background-color: ${({ theme }) => theme.colors.white};
-  border-width: 1px;
-  border-color: ${({ theme, error }) =>
-    error ? theme.colors.danger : theme.colors.gray2};
 `;
 
 const TriggerText = styled.Text`

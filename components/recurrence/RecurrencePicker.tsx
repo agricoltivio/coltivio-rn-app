@@ -1,7 +1,7 @@
 import { parseDateOnly, toLocalDateString } from "@/utils/date";
 import { InlineDatePicker } from "@/components/datepicker/InlineDatePicker";
 import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
-import { Select } from "@/components/select/Select";
+import { Chip } from "@/components/chips/Chip";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -121,7 +121,11 @@ export function RecurrencePicker({
 
   return (
     <View style={{ gap: theme.spacing.s }}>
-      {/* Frequency select + clear */}
+      {/* Frequency chips + clear. Chips instead of a select: the picker sits in a drawer,
+          a select's list would open on top of it. */}
+      <Text style={{ fontSize: 14, color: theme.colors.gray1 }}>
+        {t("animals.frequency")}
+      </Text>
       <View
         style={{
           flexDirection: "row",
@@ -129,17 +133,17 @@ export function RecurrencePicker({
           gap: theme.spacing.xs,
         }}
       >
-        <View style={{ flex: 1 }}>
-          <Select
-            label={t("animals.frequency")}
-            value={value.frequency}
-            data={resolvedFrequencyOptions}
-            onChange={(v) => {
-              if (v === "weekly" || v === "monthly" || v === "yearly") {
-                handleFrequencyChange(v);
-              }
-            }}
-          />
+        <View
+          style={{ flex: 1, flexDirection: "row", flexWrap: "wrap", gap: 6 }}
+        >
+          {resolvedFrequencyOptions.map((option) => (
+            <Chip
+              key={option.value}
+              label={option.label}
+              active={option.value === value.frequency}
+              onPress={() => handleFrequencyChange(option.value)}
+            />
+          ))}
         </View>
         <Pressable onPress={handleDisable}>
           <Ionicons name="close-circle" size={24} color={theme.colors.gray2} />
