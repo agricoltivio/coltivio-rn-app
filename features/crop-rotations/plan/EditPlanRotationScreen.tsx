@@ -25,6 +25,7 @@ import {
   RotationEntry,
   usePlanCropRotationsStore,
 } from "./plan-crop-rotations.store";
+import { recurrenceOverlapsItself } from "./utils/recurrenceOverlap";
 
 /**
  * Adds or edits one rotation of the plan being edited (planner or draft). Nothing is saved
@@ -107,7 +108,13 @@ export function EditPlanRotationScreen({
     differenceInCalendarDays(toDate, fromDate) >= 0 &&
     (!hasRecurrence || !until || differenceInCalendarDays(until, toDate) >= 0);
   const intervalValid = !hasRecurrence || Number(interval) > 0;
-  const canSave = !!cropId && datesInOrder && intervalValid;
+  // A repeat must start after the previous one ended, as the API checks
+  const overlapsOwnRepeat =
+    hasRecurrence &&
+    intervalValid &&
+    recurrenceOverlapsItself(fromDate, toDate, Number(interval));
+  const canSave =
+    !!cropId && datesInOrder && intervalValid && !overlapsOwnRepeat;
 
   function handleSave() {
     if (!canSave) return;
@@ -262,7 +269,11 @@ export function EditPlanRotationScreen({
                 onChangeText={withChange(setInterval)}
                 keyboardType="number-pad"
                 error={
-                  intervalValid ? undefined : t("forms.validation.required")
+                  !intervalValid
+                    ? t("forms.validation.required")
+                    : overlapsOwnRepeat
+                      ? t("crop_rotations.plan.repeat_overlaps")
+                      : undefined
                 }
               />
               <DatePicker

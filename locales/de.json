@@ -154,6 +154,7 @@
     "screen_error_hint": "Diese Ansicht konnte nicht angezeigt werden. Der Fehler wurde uns gemeldet.",
     "codes": {
       "crop_rotation_overlap": "Die Fruchtfolge überschneidet sich mit einer bestehenden Fruchtfolge auf diesem Schlag.",
+      "crop_rotation_recurrence_overlap": "Die Wiederholungen der Fruchtfolge überschneiden sich.",
       "outdoor_schedule_overlap": "Der Auslauf überschneidet sich mit einem anderen Auslauf dieser Herde.",
       "invalid_date_range": "Ein Enddatum liegt vor dem zugehörigen Startdatum."
     }
@@ -901,6 +902,7 @@
       "add_rotation_title": "Fruchtfolge hinzufügen",
       "repeat": "Wiederholen",
       "repeat_interval_years": "Alle wie viele Jahre",
+      "repeat_overlaps": "Die Wiederholungen überschneiden sich.",
       "repeat_until": "Wiederholen bis",
       "no_rotations_yet": "Noch keine Fruchtfolgen",
       "overlaps_with": "Überschneidet sich mit {{crop}}",

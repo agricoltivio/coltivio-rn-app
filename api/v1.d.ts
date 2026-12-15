@@ -4053,6 +4053,7 @@ export interface components {
         | "invalid_parent"
         | "invalid_date_range"
         | "crop_rotation_overlap"
+        | "crop_rotation_recurrence_overlap"
         | "outdoor_schedule_overlap"
         | "outdoor_schedule_override_overlap"
         | "invalid_image"
