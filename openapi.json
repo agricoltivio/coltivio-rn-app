@@ -16802,6 +16802,261 @@
         }
       }
     },
+    "/v1/wiki/attachments/signedUrl": {
+      "post": {
+        "operationId": "PostV1WikiAttachmentsSignedUrl",
+        "requestBody": {
+          "description": "POST /v1/wiki/attachments/signedUrl Request body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV1WikiAttachmentsSignedUrlRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "POST /v1/wiki/attachments/signedUrl Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV1WikiAttachmentsSignedUrlPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "POST /v1/wiki/attachments/signedUrl Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wiki/attachments": {
+      "post": {
+        "operationId": "PostV1WikiAttachments",
+        "requestBody": {
+          "description": "POST /v1/wiki/attachments Request body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV1WikiAttachmentsRequestBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "POST /v1/wiki/attachments Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV1WikiAttachmentsPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "POST /v1/wiki/attachments Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wiki/attachments/pending": {
+      "get": {
+        "operationId": "GetV1WikiAttachmentsPending",
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "GET /v1/wiki/attachments/pending Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1WikiAttachmentsPendingPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GET /v1/wiki/attachments/pending Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "HeadV1WikiAttachmentsPending",
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "HEAD /v1/wiki/attachments/pending Positive response"
+          },
+          "400": {
+            "description": "HEAD /v1/wiki/attachments/pending Negative response"
+          }
+        }
+      }
+    },
+    "/v1/wiki/attachments/byId/{attachmentId}": {
+      "delete": {
+        "operationId": "DeleteV1WikiAttachmentsByIdAttachmentId",
+        "parameters": [
+          {
+            "name": "attachmentId",
+            "in": "path",
+            "required": true,
+            "description": "DELETE /v1/wiki/attachments/byId/:attachmentId Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "DELETE /v1/wiki/attachments/byId/:attachmentId Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "DELETE /v1/wiki/attachments/byId/:attachmentId Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wiki/attachments/byId/{attachmentId}/approve": {
+      "post": {
+        "operationId": "PostV1WikiAttachmentsByIdAttachmentIdApprove",
+        "parameters": [
+          {
+            "name": "attachmentId",
+            "in": "path",
+            "required": true,
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/approve Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "POST /v1/wiki/attachments/byId/:attachmentId/approve Request body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody"
+              }
+            }
+          }
+        },
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/approve Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/approve Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wiki/attachments/byId/{attachmentId}/reject": {
+      "post": {
+        "operationId": "PostV1WikiAttachmentsByIdAttachmentIdReject",
+        "parameters": [
+          {
+            "name": "attachmentId",
+            "in": "path",
+            "required": true,
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/reject Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1JournalParameterSearch"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "POST /v1/wiki/attachments/byId/:attachmentId/reject Request body",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody"
+              }
+            }
+          }
+        },
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/reject Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "POST /v1/wiki/attachments/byId/:attachmentId/reject Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/wiki/categories": {
       "get": {
         "operationId": "GetV1WikiCategories",
@@ -19306,6 +19561,9 @@
               "invalid_date_range",
               "crop_rotation_overlap",
               "crop_rotation_recurrence_overlap",
+              "invalid_attachment",
+              "too_many_attachments",
+              "wiki_entry_of_other_farm",
               "outdoor_schedule_overlap",
               "outdoor_schedule_override_overlap",
               "invalid_image",
@@ -47231,6 +47489,40 @@
                         "additionalProperties": false
                       }
                     },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "entryId": { "type": "string" },
+                          "storagePath": { "type": "string" },
+                          "url": { "type": "string" },
+                          "fileName": { "type": "string" },
+                          "contentType": { "type": "string" },
+                          "sizeBytes": { "type": "number" },
+                          "status": {
+                            "type": "string",
+                            "enum": ["pending", "approved"]
+                          },
+                          "uploadedBy": { "type": ["string", "null"] },
+                          "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                        },
+                        "required": [
+                          "id",
+                          "entryId",
+                          "storagePath",
+                          "url",
+                          "fileName",
+                          "contentType",
+                          "sizeBytes",
+                          "status",
+                          "uploadedBy",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "tags": {
                       "type": "array",
                       "items": {
@@ -47340,6 +47632,7 @@
                     "updatedAt",
                     "translations",
                     "images",
+                    "attachments",
                     "tags",
                     "activeChangeRequest"
                   ],
@@ -47456,6 +47749,40 @@
                   "additionalProperties": false
                 }
               },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "storagePath": { "type": "string" },
+                    "url": { "type": "string" },
+                    "fileName": { "type": "string" },
+                    "contentType": { "type": "string" },
+                    "sizeBytes": { "type": "number" },
+                    "status": {
+                      "type": "string",
+                      "enum": ["pending", "approved"]
+                    },
+                    "uploadedBy": { "type": ["string", "null"] },
+                    "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                  },
+                  "required": [
+                    "id",
+                    "entryId",
+                    "storagePath",
+                    "url",
+                    "fileName",
+                    "contentType",
+                    "sizeBytes",
+                    "status",
+                    "uploadedBy",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "tags": {
                 "type": "array",
                 "items": {
@@ -47563,6 +47890,7 @@
               "updatedAt",
               "translations",
               "images",
+              "attachments",
               "tags",
               "activeChangeRequest"
             ],
@@ -47710,6 +48038,40 @@
                         "additionalProperties": false
                       }
                     },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "string" },
+                          "entryId": { "type": "string" },
+                          "storagePath": { "type": "string" },
+                          "url": { "type": "string" },
+                          "fileName": { "type": "string" },
+                          "contentType": { "type": "string" },
+                          "sizeBytes": { "type": "number" },
+                          "status": {
+                            "type": "string",
+                            "enum": ["pending", "approved"]
+                          },
+                          "uploadedBy": { "type": ["string", "null"] },
+                          "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                        },
+                        "required": [
+                          "id",
+                          "entryId",
+                          "storagePath",
+                          "url",
+                          "fileName",
+                          "contentType",
+                          "sizeBytes",
+                          "status",
+                          "uploadedBy",
+                          "createdAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "tags": {
                       "type": "array",
                       "items": {
@@ -47819,6 +48181,7 @@
                     "updatedAt",
                     "translations",
                     "images",
+                    "attachments",
                     "tags",
                     "activeChangeRequest"
                   ],
@@ -48258,201 +48621,7 @@
                   "additionalProperties": false
                 }
               },
-              "tags": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": { "type": "string" },
-                    "entryId": { "type": "string" },
-                    "tagId": { "type": "string" },
-                    "tag": {
-                      "type": "object",
-                      "properties": {
-                        "id": { "type": "string" },
-                        "name": { "type": "string" },
-                        "slug": { "type": "string" },
-                        "createdBy": { "type": ["string", "null"] },
-                        "createdAt": { "anyOf": [{ "type": "string" }, {}] }
-                      },
-                      "required": [
-                        "id",
-                        "name",
-                        "slug",
-                        "createdBy",
-                        "createdAt"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": ["id", "entryId", "tagId", "tag"],
-                  "additionalProperties": false
-                }
-              },
-              "activeChangeRequest": {
-                "type": ["object", "null"],
-                "properties": {
-                  "id": { "type": "string" },
-                  "entryId": { "type": ["string", "null"] },
-                  "type": {
-                    "type": "string",
-                    "enum": ["new_entry", "change_request"]
-                  },
-                  "status": {
-                    "type": "string",
-                    "enum": [
-                      "draft",
-                      "under_review",
-                      "approved",
-                      "rejected",
-                      "changes_requested"
-                    ]
-                  },
-                  "submittedBy": { "type": ["string", "null"] },
-                  "proposedCategoryId": { "type": ["string", "null"] },
-                  "proposedFarmId": { "type": ["string", "null"] },
-                  "createdAt": { "anyOf": [{ "type": "string" }, {}] },
-                  "resolvedAt": { "anyOf": [{ "type": "string" }, {}] },
-                  "translations": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "id": { "type": "string" },
-                        "changeRequestId": { "type": "string" },
-                        "locale": {
-                          "type": "string",
-                          "enum": ["de", "en", "it", "fr"]
-                        },
-                        "title": { "type": "string" },
-                        "body": { "type": "string" }
-                      },
-                      "required": [
-                        "id",
-                        "changeRequestId",
-                        "locale",
-                        "title",
-                        "body"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "id",
-                  "entryId",
-                  "type",
-                  "status",
-                  "submittedBy",
-                  "proposedCategoryId",
-                  "proposedFarmId",
-                  "createdAt",
-                  "resolvedAt",
-                  "translations"
-                ],
-                "additionalProperties": false
-              }
-            },
-            "required": [
-              "id",
-              "status",
-              "visibility",
-              "createdBy",
-              "farmId",
-              "categoryId",
-              "category",
-              "createdAt",
-              "updatedAt",
-              "translations",
-              "images",
-              "tags",
-              "activeChangeRequest"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": ["data"],
-        "additionalProperties": false
-      },
-      "PatchV1WikiByIdEntryIdPositiveResponse": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "object",
-            "properties": {
-              "id": { "type": "string" },
-              "status": {
-                "type": "string",
-                "enum": [
-                  "draft",
-                  "submitted",
-                  "under_review",
-                  "published",
-                  "rejected"
-                ]
-              },
-              "visibility": { "type": "string", "enum": ["private", "public"] },
-              "createdBy": { "type": ["string", "null"] },
-              "farmId": { "type": "string" },
-              "categoryId": { "type": "string" },
-              "category": {
-                "type": "object",
-                "properties": {
-                  "id": { "type": "string" },
-                  "slug": { "type": "string" },
-                  "createdAt": { "anyOf": [{ "type": "string" }, {}] },
-                  "translations": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "id": { "type": "string" },
-                        "categoryId": { "type": "string" },
-                        "locale": {
-                          "type": "string",
-                          "enum": ["de", "en", "it", "fr"]
-                        },
-                        "name": { "type": "string" }
-                      },
-                      "required": ["id", "categoryId", "locale", "name"],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": ["id", "slug", "createdAt", "translations"],
-                "additionalProperties": false
-              },
-              "createdAt": { "anyOf": [{ "type": "string" }, {}] },
-              "updatedAt": { "anyOf": [{ "type": "string" }, {}] },
-              "translations": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": { "type": "string" },
-                    "entryId": { "type": "string" },
-                    "locale": {
-                      "type": "string",
-                      "enum": ["de", "en", "it", "fr"]
-                    },
-                    "title": { "type": "string" },
-                    "body": { "type": "string" },
-                    "updatedBy": { "type": ["string", "null"] },
-                    "updatedAt": { "anyOf": [{ "type": "string" }, {}] }
-                  },
-                  "required": [
-                    "id",
-                    "entryId",
-                    "locale",
-                    "title",
-                    "body",
-                    "updatedBy",
-                    "updatedAt"
-                  ],
-                  "additionalProperties": false
-                }
-              },
-              "images": {
+              "attachments": {
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -48460,7 +48629,14 @@
                     "id": { "type": "string" },
                     "entryId": { "type": "string" },
                     "storagePath": { "type": "string" },
-                    "altText": { "type": ["string", "null"] },
+                    "url": { "type": "string" },
+                    "fileName": { "type": "string" },
+                    "contentType": { "type": "string" },
+                    "sizeBytes": { "type": "number" },
+                    "status": {
+                      "type": "string",
+                      "enum": ["pending", "approved"]
+                    },
                     "uploadedBy": { "type": ["string", "null"] },
                     "createdAt": { "anyOf": [{ "type": "string" }, {}] }
                   },
@@ -48468,7 +48644,11 @@
                     "id",
                     "entryId",
                     "storagePath",
-                    "altText",
+                    "url",
+                    "fileName",
+                    "contentType",
+                    "sizeBytes",
+                    "status",
                     "uploadedBy",
                     "createdAt"
                   ],
@@ -48582,6 +48762,259 @@
               "updatedAt",
               "translations",
               "images",
+              "attachments",
+              "tags",
+              "activeChangeRequest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PatchV1WikiByIdEntryIdPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "submitted",
+                  "under_review",
+                  "published",
+                  "rejected"
+                ]
+              },
+              "visibility": { "type": "string", "enum": ["private", "public"] },
+              "createdBy": { "type": ["string", "null"] },
+              "farmId": { "type": "string" },
+              "categoryId": { "type": "string" },
+              "category": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "slug": { "type": "string" },
+                  "createdAt": { "anyOf": [{ "type": "string" }, {}] },
+                  "translations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "categoryId": { "type": "string" },
+                        "locale": {
+                          "type": "string",
+                          "enum": ["de", "en", "it", "fr"]
+                        },
+                        "name": { "type": "string" }
+                      },
+                      "required": ["id", "categoryId", "locale", "name"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["id", "slug", "createdAt", "translations"],
+                "additionalProperties": false
+              },
+              "createdAt": { "anyOf": [{ "type": "string" }, {}] },
+              "updatedAt": { "anyOf": [{ "type": "string" }, {}] },
+              "translations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "locale": {
+                      "type": "string",
+                      "enum": ["de", "en", "it", "fr"]
+                    },
+                    "title": { "type": "string" },
+                    "body": { "type": "string" },
+                    "updatedBy": { "type": ["string", "null"] },
+                    "updatedAt": { "anyOf": [{ "type": "string" }, {}] }
+                  },
+                  "required": [
+                    "id",
+                    "entryId",
+                    "locale",
+                    "title",
+                    "body",
+                    "updatedBy",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "images": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "storagePath": { "type": "string" },
+                    "altText": { "type": ["string", "null"] },
+                    "uploadedBy": { "type": ["string", "null"] },
+                    "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                  },
+                  "required": [
+                    "id",
+                    "entryId",
+                    "storagePath",
+                    "altText",
+                    "uploadedBy",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "storagePath": { "type": "string" },
+                    "url": { "type": "string" },
+                    "fileName": { "type": "string" },
+                    "contentType": { "type": "string" },
+                    "sizeBytes": { "type": "number" },
+                    "status": {
+                      "type": "string",
+                      "enum": ["pending", "approved"]
+                    },
+                    "uploadedBy": { "type": ["string", "null"] },
+                    "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                  },
+                  "required": [
+                    "id",
+                    "entryId",
+                    "storagePath",
+                    "url",
+                    "fileName",
+                    "contentType",
+                    "sizeBytes",
+                    "status",
+                    "uploadedBy",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "tagId": { "type": "string" },
+                    "tag": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "name": { "type": "string" },
+                        "slug": { "type": "string" },
+                        "createdBy": { "type": ["string", "null"] },
+                        "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "slug",
+                        "createdBy",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["id", "entryId", "tagId", "tag"],
+                  "additionalProperties": false
+                }
+              },
+              "activeChangeRequest": {
+                "type": ["object", "null"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "entryId": { "type": ["string", "null"] },
+                  "type": {
+                    "type": "string",
+                    "enum": ["new_entry", "change_request"]
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "under_review",
+                      "approved",
+                      "rejected",
+                      "changes_requested"
+                    ]
+                  },
+                  "submittedBy": { "type": ["string", "null"] },
+                  "proposedCategoryId": { "type": ["string", "null"] },
+                  "proposedFarmId": { "type": ["string", "null"] },
+                  "createdAt": { "anyOf": [{ "type": "string" }, {}] },
+                  "resolvedAt": { "anyOf": [{ "type": "string" }, {}] },
+                  "translations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "changeRequestId": { "type": "string" },
+                        "locale": {
+                          "type": "string",
+                          "enum": ["de", "en", "it", "fr"]
+                        },
+                        "title": { "type": "string" },
+                        "body": { "type": "string" }
+                      },
+                      "required": [
+                        "id",
+                        "changeRequestId",
+                        "locale",
+                        "title",
+                        "body"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "entryId",
+                  "type",
+                  "status",
+                  "submittedBy",
+                  "proposedCategoryId",
+                  "proposedFarmId",
+                  "createdAt",
+                  "resolvedAt",
+                  "translations"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "visibility",
+              "createdBy",
+              "farmId",
+              "categoryId",
+              "category",
+              "createdAt",
+              "updatedAt",
+              "translations",
+              "images",
+              "attachments",
               "tags",
               "activeChangeRequest"
             ],
@@ -48856,6 +49289,201 @@
         },
         "required": ["data"],
         "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsSignedUrlPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "signedUrl": { "type": "string" },
+              "path": { "type": "string" }
+            },
+            "required": ["signedUrl", "path"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsSignedUrlRequestBody": {
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "fileName": { "type": "string", "minLength": 1, "maxLength": 255 }
+        },
+        "required": ["entryId", "fileName"]
+      },
+      "PostV1WikiAttachmentsPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "entryId": { "type": "string" },
+              "storagePath": { "type": "string" },
+              "url": { "type": "string" },
+              "fileName": { "type": "string" },
+              "contentType": { "type": "string" },
+              "sizeBytes": { "type": "number" },
+              "status": { "type": "string", "enum": ["pending", "approved"] },
+              "uploadedBy": { "type": ["string", "null"] },
+              "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+            },
+            "required": [
+              "id",
+              "entryId",
+              "storagePath",
+              "url",
+              "fileName",
+              "contentType",
+              "sizeBytes",
+              "status",
+              "uploadedBy",
+              "createdAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsRequestBody": {
+        "type": "object",
+        "properties": {
+          "entryId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "storagePath": { "type": "string", "minLength": 1 },
+          "fileName": { "type": "string", "minLength": 1, "maxLength": 255 }
+        },
+        "required": ["entryId", "storagePath", "fileName"]
+      },
+      "GetV1WikiAttachmentsPendingPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "entryId": { "type": "string" },
+                    "storagePath": { "type": "string" },
+                    "url": { "type": "string" },
+                    "fileName": { "type": "string" },
+                    "contentType": { "type": "string" },
+                    "sizeBytes": { "type": "number" },
+                    "status": {
+                      "type": "string",
+                      "enum": ["pending", "approved"]
+                    },
+                    "uploadedBy": { "type": ["string", "null"] },
+                    "createdAt": { "anyOf": [{ "type": "string" }, {}] },
+                    "entry": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "translations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "locale": {
+                                "type": "string",
+                                "enum": ["de", "en", "it", "fr"]
+                              },
+                              "title": { "type": "string" }
+                            },
+                            "required": ["locale", "title"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["id", "translations"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "entryId",
+                    "storagePath",
+                    "url",
+                    "fileName",
+                    "contentType",
+                    "sizeBytes",
+                    "status",
+                    "uploadedBy",
+                    "createdAt",
+                    "entry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "count": { "type": "number" }
+            },
+            "required": ["result", "count"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "DeleteV1WikiAttachmentsByIdAttachmentIdPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsByIdAttachmentIdApprovePositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsByIdAttachmentIdApproveRequestBody": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "PostV1WikiAttachmentsByIdAttachmentIdRejectPositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
+      },
+      "PostV1WikiAttachmentsByIdAttachmentIdRejectRequestBody": {
+        "type": "object",
+        "properties": {},
+        "required": []
       },
       "GetV1WikiCategoriesPositiveResponse": {
         "type": "object",
@@ -49136,6 +49764,42 @@
                             "additionalProperties": false
                           }
                         },
+                        "attachments": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": { "type": "string" },
+                              "entryId": { "type": "string" },
+                              "storagePath": { "type": "string" },
+                              "url": { "type": "string" },
+                              "fileName": { "type": "string" },
+                              "contentType": { "type": "string" },
+                              "sizeBytes": { "type": "number" },
+                              "status": {
+                                "type": "string",
+                                "enum": ["pending", "approved"]
+                              },
+                              "uploadedBy": { "type": ["string", "null"] },
+                              "createdAt": {
+                                "anyOf": [{ "type": "string" }, {}]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "entryId",
+                              "storagePath",
+                              "url",
+                              "fileName",
+                              "contentType",
+                              "sizeBytes",
+                              "status",
+                              "uploadedBy",
+                              "createdAt"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
                         "tags": {
                           "type": "array",
                           "items": {
@@ -49251,6 +49915,7 @@
                         "updatedAt",
                         "translations",
                         "images",
+                        "attachments",
                         "tags",
                         "activeChangeRequest"
                       ],
@@ -49434,6 +50099,40 @@
                       "additionalProperties": false
                     }
                   },
+                  "attachments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": { "type": "string" },
+                        "entryId": { "type": "string" },
+                        "storagePath": { "type": "string" },
+                        "url": { "type": "string" },
+                        "fileName": { "type": "string" },
+                        "contentType": { "type": "string" },
+                        "sizeBytes": { "type": "number" },
+                        "status": {
+                          "type": "string",
+                          "enum": ["pending", "approved"]
+                        },
+                        "uploadedBy": { "type": ["string", "null"] },
+                        "createdAt": { "anyOf": [{ "type": "string" }, {}] }
+                      },
+                      "required": [
+                        "id",
+                        "entryId",
+                        "storagePath",
+                        "url",
+                        "fileName",
+                        "contentType",
+                        "sizeBytes",
+                        "status",
+                        "uploadedBy",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
                   "tags": {
                     "type": "array",
                     "items": {
@@ -49541,6 +50240,7 @@
                   "updatedAt",
                   "translations",
                   "images",
+                  "attachments",
                   "tags",
                   "activeChangeRequest"
                 ],

@@ -1,8 +1,9 @@
-import Constants from "expo-constants";
 import React, { useEffect, useState } from "react";
+import { resolveLocalUrl } from "@/utils/local-url";
 import {
   Image,
   PixelRatio,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -12,13 +13,7 @@ import { Text } from "@/components/text/Text";
 import Markdown, { type MarkdownProps } from "react-native-markdown-display";
 import type { PropsWithChildren } from "react";
 import { useTheme } from "styled-components/native";
-
-// Replace localhost/127.0.0.1 with the LAN IP so images load on a physical device
-function resolveLocalUrl(url: string): string {
-  const lanIp = Constants.expoConfig?.hostUri?.split(":").shift();
-  if (!lanIp) return url;
-  return url.replace(/localhost|127\.0\.0\.1/g, lanIp);
-}
+import { ImageFullscreenModal } from "./ImageFullscreenModal";
 
 function MarkdownImage({
   nodeKey,
@@ -31,6 +26,8 @@ function MarkdownImage({
 }) {
   const resolvedSrc = resolveLocalUrl(src);
   const { width: screenWidth } = useWindowDimensions();
+  // Tap opens the image over the whole screen, like the attachments
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [naturalSize, setNaturalSize] = useState<{
     width: number;
     height: number;
@@ -47,20 +44,29 @@ function MarkdownImage({
 
   // While getSize is pending, render a placeholder at full width with 16:9 ratio
   // so the layout doesn't jump when the real dimensions arrive.
+  const fullscreen = (
+    <ImageFullscreenModal
+      uri={isFullscreen ? resolvedSrc : null}
+      onClose={() => setIsFullscreen(false)}
+    />
+  );
+
   if (!naturalSize) {
     return (
-      <Image
-        key={nodeKey}
-        source={{ uri: resolvedSrc }}
-        style={{
-          width: maxWidth,
-          height: maxWidth * (9 / 16),
-          alignSelf: "flex-start",
-          borderRadius: 8,
-          marginVertical: 8,
-        }}
-        resizeMode="contain"
-      />
+      <Pressable key={nodeKey} onPress={() => setIsFullscreen(true)}>
+        <Image
+          source={{ uri: resolvedSrc }}
+          style={{
+            width: maxWidth,
+            height: maxWidth * (9 / 16),
+            alignSelf: "flex-start",
+            borderRadius: 8,
+            marginVertical: 8,
+          }}
+          resizeMode="contain"
+        />
+        {fullscreen}
+      </Pressable>
     );
   }
 
@@ -72,20 +78,22 @@ function MarkdownImage({
   const displayHeight = naturalHeightPt * scale;
 
   return (
-    <Image
-      key={nodeKey}
-      source={{ uri: resolvedSrc }}
-      style={{
-        width: displayWidth,
-        height: displayHeight,
-        alignSelf: "flex-start",
-        borderRadius: 8,
-        marginVertical: 8,
-      }}
-      resizeMode="contain"
-      accessible={!!alt}
-      accessibilityLabel={alt}
-    />
+    <Pressable key={nodeKey} onPress={() => setIsFullscreen(true)}>
+      <Image
+        source={{ uri: resolvedSrc }}
+        style={{
+          width: displayWidth,
+          height: displayHeight,
+          alignSelf: "flex-start",
+          borderRadius: 8,
+          marginVertical: 8,
+        }}
+        resizeMode="contain"
+        accessible={!!alt}
+        accessibilityLabel={alt}
+      />
+      {fullscreen}
+    </Pressable>
   );
 }
 

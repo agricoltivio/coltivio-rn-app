@@ -17,6 +17,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { formatLocalizedDate } from "@/utils/date";
 import { Text } from "@/components/text/Text";
 import { WikiMarkdown } from "@/features/wiki/components/WikiMarkdown";
+import { WikiAttachments } from "@/features/wiki/components/WikiAttachments";
+import { WikiAttachmentsEditor } from "@/features/wiki/components/WikiAttachmentsEditor";
+import { useActiveFarm } from "@/features/farms/ActiveFarmContext";
 import { useTheme } from "styled-components/native";
 import { Button } from "@/components/buttons/Button";
 import {
@@ -43,6 +46,7 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
   const { user } = useUserQuery();
   const { entryId } = route.params;
   const { entry, isLoading } = useWikiDetailQuery(entryId);
+  const { activeFarmId } = useActiveFarm();
 
   const submitMutation = useSubmitWikiEntryMutation();
   const deleteMutation = useDeleteWikiEntryMutation(() => navigation.goBack());
@@ -316,6 +320,24 @@ export function WikiDetailScreen({ route, navigation }: WikiDetailScreenProps) {
         )}
 
         <WikiMarkdown>{entryTranslation?.body ?? ""}</WikiMarkdown>
+
+        {/* The owner farm manages the attachments of its public entry here (its text changes go through
+            change requests); new ones show up for others once a moderator approved them */}
+        {isPublished && entry.farmId === activeFarmId ? (
+          <View style={{ marginTop: theme.spacing.l, gap: theme.spacing.s }}>
+            <WikiAttachmentsEditor
+              entryId={entry.id}
+              attachments={entry.attachments}
+              // The editor refreshes the entry query after each change
+              onChange={() => {}}
+            />
+            <Text style={{ fontSize: 13, color: theme.colors.gray2 }}>
+              {t("wiki.attachments_need_review")}
+            </Text>
+          </View>
+        ) : (
+          <WikiAttachments attachments={entry.attachments} />
+        )}
       </ScrollView>
     </ContentView>
   );

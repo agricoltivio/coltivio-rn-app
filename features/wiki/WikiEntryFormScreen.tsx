@@ -1,5 +1,5 @@
 import { AppLocale, isAppLocale } from "@/locales/i18n";
-import { WikiTranslationInput } from "@/api/wiki.api";
+import { WikiAttachment, WikiTranslationInput } from "@/api/wiki.api";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
 import { RHSelect } from "@/components/select/RHSelect";
@@ -13,6 +13,7 @@ import { H2 } from "@/theme/Typography";
 import { useTheme } from "styled-components/native";
 import { MarkdownEditor } from "./components/MarkdownEditor";
 import { WikiLocaleTabs } from "./components/WikiLocaleTabs";
+import { WikiAttachmentsEditor } from "./components/WikiAttachmentsEditor";
 import { Button } from "@/components/buttons/Button";
 import {
   useCreateWikiEntryMutation,
@@ -58,6 +59,8 @@ export function WikiEntryFormScreen({
   // Pre-generate a UUID so images can be uploaded before the entry is saved (matches web behaviour).
   // On edit we use the existing entryId instead.
   const imageEntryId = useRef(entryId ?? Crypto.randomUUID()).current;
+  // Uploaded right away with the entry id, like the inline images
+  const [attachments, setAttachments] = useState<WikiAttachment[]>([]);
 
   const {
     formState: { isDirty },
@@ -78,16 +81,21 @@ export function WikiEntryFormScreen({
       fr_body: "",
     },
   });
-  // Asks before leaving with unsaved changes
-  useDiscardChangesPrompt(isDirty);
+  // Asks before leaving with unsaved changes. On a new entry the uploaded attachments count too: they belong to an
+  // entry that isn't created when leaving (on an existing entry they're saved right away).
+  useDiscardChangesPrompt(isDirty || (!isEdit && attachments.length > 0));
 
-  // Pre-fill form when editing an existing entry
+  // Pre-fill form when editing an existing entry. Only once: every attachment change refetches myEntries, and
+  // filling again would replace text that isn't saved yet with the saved values.
+  const hasPrefilled = useRef(false);
   useEffect(() => {
-    if (!isEdit || !myEntries) return;
+    if (!isEdit || !myEntries || hasPrefilled.current) return;
     const entry = myEntries.find((e) => e.id === entryId);
     if (!entry) return;
+    hasPrefilled.current = true;
 
     setValue("categoryId", entry.categoryId);
+    setAttachments(entry.attachments);
     for (const loc of LOCALES) {
       const translation = entry.translations.find((tr) => tr.locale === loc);
       if (translation) {
@@ -231,6 +239,13 @@ export function WikiEntryFormScreen({
               />
             </View>
           ))}
+
+          {/* Shared by all languages */}
+          <WikiAttachmentsEditor
+            entryId={imageEntryId}
+            attachments={attachments}
+            onChange={setAttachments}
+          />
         </View>
       </ScrollView>
     </ContentView>

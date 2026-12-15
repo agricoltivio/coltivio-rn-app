@@ -1,3 +1,4 @@
+import { resolveLocalUrl } from "@/utils/local-url";
 import {
   DEFAULT_TOOLBAR_ITEMS,
   PlaceholderBridge,
@@ -10,7 +11,6 @@ import {
 } from "@10play/tentap-editor";
 import { useApi } from "@/api/api";
 import { Ionicons } from "@expo/vector-icons";
-import Constants from "expo-constants";
 import * as ImageManipulator from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
 import { marked } from "marked";
@@ -31,14 +31,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import styled, { useTheme } from "styled-components/native";
 
 const nhm = new NodeHtmlMarkdown();
-
-// When running against a local Supabase, the backend returns URLs with localhost/127.0.0.1
-// which the phone can't reach. Replace with the LAN IP from the Expo Metro bundler host.
-function resolveLocalUrl(url: string): string {
-  const lanIp = Constants.expoConfig?.hostUri?.split(":").shift();
-  if (!lanIp) return url;
-  return url.replace(/localhost|127\.0\.0\.1/g, lanIp);
-}
 
 function markdownToHtml(markdown: string): string {
   const result = marked(markdown || " ");

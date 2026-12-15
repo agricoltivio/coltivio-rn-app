@@ -19,6 +19,8 @@ export type WikiChangeRequestItem =
 export type WikiChangeRequestNote =
   components["schemas"]["GetV1WikiMyChangeRequestDraftsByIdChangeRequestIdNotesPositiveResponse"]["data"]["result"][number];
 
+export type WikiAttachment = WikiEntryDetail["attachments"][number];
+
 export type WikiTranslationInput = {
   locale: "de" | "en" | "it" | "fr";
   title: string;
@@ -173,6 +175,33 @@ export function wikiApi(client: FetchClient) {
         body: { entryId, storagePath },
       });
       return data!.data;
+    },
+
+    async getAttachmentSignedUrl(
+      entryId: string,
+      fileName: string,
+    ): Promise<{ signedUrl: string; path: string }> {
+      const { data } = await client.POST("/v1/wiki/attachments/signedUrl", {
+        body: { entryId, fileName },
+      });
+      return data!.data;
+    },
+
+    async registerAttachment(
+      entryId: string,
+      storagePath: string,
+      fileName: string,
+    ): Promise<WikiAttachment> {
+      const { data } = await client.POST("/v1/wiki/attachments", {
+        body: { entryId, storagePath, fileName },
+      });
+      return data!.data;
+    },
+
+    async deleteAttachment(attachmentId: string): Promise<void> {
+      await client.DELETE("/v1/wiki/attachments/byId/{attachmentId}", {
+        params: { path: { attachmentId } },
+      });
     },
   };
 }

@@ -156,7 +156,10 @@
       "crop_rotation_overlap": "La rotation culturale chevauche une rotation existante sur ce champ.",
       "crop_rotation_recurrence_overlap": "Les répétitions de la rotation culturale se chevauchent.",
       "outdoor_schedule_overlap": "La sortie chevauche une autre sortie de ce troupeau.",
-      "invalid_date_range": "Une date de fin est antérieure à sa date de début."
+      "invalid_date_range": "Une date de fin est antérieure à sa date de début.",
+      "invalid_attachment": "Seules les images (JPEG, PNG, WebP, HEIC) et les PDF jusqu'à 10 Mo peuvent être joints.",
+      "too_many_attachments": "Une entrée peut avoir au maximum 20 pièces jointes.",
+      "wiki_entry_of_other_farm": "Cette entrée appartient à une autre exploitation."
     }
   },
   "units": {
@@ -1574,7 +1577,15 @@
     "edit_entry": "Modifier l'entrée",
     "type_new_entry": "Nouvelle entrée",
     "type_change_request": "Modification",
-    "your_change_request": "Ta proposition"
+    "your_change_request": "Ta proposition",
+    "attachments": "Pièces jointes",
+    "add_photo": "Photo",
+    "add_pdf": "PDF",
+    "attachment_pending": "En attente de validation",
+    "attachment_too_large": "Le fichier est trop volumineux (max. 10 Mo).",
+    "attachment_upload_failed": "La pièce jointe n'a pas pu être téléversée.",
+    "attachments_need_review": "Les nouvelles pièces jointes sont visibles par les autres une fois vérifiées.",
+    "attachment_hint": "Images ou PDF, max. 10 Mo"
   },
   "membership": {
     "title": "Adhésion à l'association",
