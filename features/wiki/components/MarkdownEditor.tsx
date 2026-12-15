@@ -21,7 +21,6 @@ import {
   Alert,
   KeyboardAvoidingView,
   Modal,
-  Platform,
   StyleSheet,
   TouchableOpacity,
   View,
@@ -277,8 +276,11 @@ function EditorContent({
         </TouchableOpacity>
       </View>
       <RichText editor={editor} style={styles.editor} />
+      {/* Padding on both platforms: Android used to resize the window for the keyboard, but the
+          app runs edge to edge since Expo SDK 54, so without padding the toolbar stayed at the
+          bottom of the screen, behind the keyboard */}
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
         style={styles.keyboardAvoidingView}
       >
         <Toolbar
