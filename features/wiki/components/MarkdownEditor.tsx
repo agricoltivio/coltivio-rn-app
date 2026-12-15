@@ -17,15 +17,8 @@ import { marked } from "marked";
 import { NodeHtmlMarkdown } from "node-html-markdown";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, Modal, StyleSheet, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { WikiMarkdown } from "@/features/wiki/components/WikiMarkdown";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import styled, { useTheme } from "styled-components/native";
@@ -269,8 +262,11 @@ function EditorContent({
         </TouchableOpacity>
       </View>
       <RichText editor={editor} style={styles.editor} />
+      {/* Padding on both platforms: KeyboardProvider sets Modal windows to adjustNothing on
+          Android, so the window doesn't resize for the keyboard and without padding the toolbar
+          stayed at the bottom of the screen, behind the keyboard */}
       <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior="padding"
         style={styles.keyboardAvoidingView}
       >
         <Toolbar
