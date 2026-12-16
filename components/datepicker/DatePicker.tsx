@@ -1,6 +1,6 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { TextInput } from "../inputs/TextInput";
-import React, { useCallback, useId, useRef, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   Keyboard,
   Platform,
@@ -11,12 +11,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "styled-components/native";
 import { useTranslation } from "react-i18next";
-import {
-  BottomSheetModal,
-  BottomSheetModalProvider,
-} from "@gorhom/bottom-sheet";
-import { Portal } from "@gorhom/portal";
-import { BottomDrawerModal } from "../bottom-drawer/BottomDrawerModal";
+import { FormDrawer } from "../bottom-drawer/FormDrawer";
 import { Button } from "../buttons/Button";
 
 export type DatePickerProps = {
@@ -55,10 +50,6 @@ export function DatePicker({
   const { t } = useTranslation();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
-  const bottomSheetModalRef = useRef<BottomSheetModal>(null);
-  // PortalHost renders portals as an unkeyed list; a unique key stops React from handing
-  // this sheet's state to another portal when portals are added or removed
-  const portalKey = useId();
   // Temporary date while user is selecting in iOS modal before confirming
   const [tempDate, setTempDate] = useState<Date>(date ?? new Date());
 
@@ -73,17 +64,13 @@ export function DatePicker({
           ? maximumDate
           : initialDate,
     );
-    if (Platform.OS === "ios") {
-      bottomSheetModalRef.current?.present();
-    } else {
-      setOpen(true);
-    }
+    setOpen(true);
   }, [date, minimumDate, maximumDate]);
 
   // Not memoized so it always closes over the latest tempDate
   function handleConfirm() {
     onConfirm(tempDate);
-    bottomSheetModalRef.current?.dismiss();
+    setOpen(false);
   }
 
   function formatDate(date?: Date) {
@@ -127,30 +114,29 @@ export function DatePicker({
         </View>
       </Pressable>
 
-      {/* iOS: DateTimePicker inside BottomSheetModal with confirm button */}
+      {/* iOS: DateTimePicker in a drawer with confirm button. Like Select, the drawer opens in its
+          own <Modal> (overNativeModal): on screens presented as native modals (e.g. creating or
+          editing a plot) a drawer from the app's portal would open underneath the screen. */}
       {Platform.OS === "ios" && (
-        <Portal>
-          <BottomSheetModalProvider key={portalKey}>
-            <BottomDrawerModal ref={bottomSheetModalRef}>
-              <DateTimePicker
-                value={tempDate}
-                minimumDate={minimumDate}
-                maximumDate={maximumDate}
-                onValueChange={(_event, selectedDate) => {
-                  setTempDate(selectedDate);
-                }}
-                display={mode === "date" ? "inline" : "spinner"}
-                mode={mode}
-                themeVariant="light"
-              />
-              <Button
-                title={t("buttons.confirm")}
-                onPress={handleConfirm}
-                style={{ marginTop: theme.spacing.m }}
-              />
-            </BottomDrawerModal>
-          </BottomSheetModalProvider>
-        </Portal>
+        <FormDrawer
+          visible={open}
+          onClose={() => setOpen(false)}
+          title={label}
+          overNativeModal
+        >
+          <DateTimePicker
+            value={tempDate}
+            minimumDate={minimumDate}
+            maximumDate={maximumDate}
+            onValueChange={(_event, selectedDate) => {
+              setTempDate(selectedDate);
+            }}
+            display={mode === "date" ? "inline" : "spinner"}
+            mode={mode}
+            themeVariant="light"
+          />
+          <Button title={t("buttons.confirm")} onPress={handleConfirm} />
+        </FormDrawer>
       )}
 
       {/* Android: Conditional render shows native dialog */}
