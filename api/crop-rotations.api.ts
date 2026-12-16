@@ -20,18 +20,11 @@ export type DraftPlanPlotInput = NonNullable<
   DraftPlanCreateInput["plots"]
 >[number];
 
-export type CropRotation =
-  components["schemas"]["GetV1PlotsByIdPlotIdCropRotationsPositiveResponse"]["data"]["result"][number];
 export type CropRotationCreateInput =
   components["schemas"]["PostV1CropRotationsRequestBody"];
-export type CropRotationUpdateInput =
-  components["schemas"]["PatchV1CropRotationsByIdRotationIdRequestBody"];
 
 export type CropRotationCreateResult =
   components["schemas"]["PostV1CropRotationsPositiveResponse"]["data"];
-
-export type CropRotationUpdateResult =
-  components["schemas"]["PatchV1CropRotationsByIdRotationIdPositiveResponse"]["data"];
 
 export type CropRotationCreateManyByCropInput =
   components["schemas"]["PostV1CropRotationsBatchByCropRequestBody"];
@@ -56,17 +49,6 @@ export type CropRotationPlanResult =
 
 export function cropRotationsApi(client: FetchClient) {
   return {
-    async getCropRotationById(rotationId: string): Promise<CropRotation> {
-      const { data } = await client.GET("/v1/cropRotations/byId/{rotationId}", {
-        params: {
-          path: {
-            rotationId,
-          },
-        },
-      });
-      return data!.data;
-    },
-
     async getCropRotations(
       fromDate?: Date,
       toDate?: Date,
@@ -146,36 +128,6 @@ export function cropRotationsApi(client: FetchClient) {
       return data!.data.result;
     },
 
-    async updateCropRotation(
-      rotationId: string,
-      cropRotation: CropRotationUpdateInput,
-    ): Promise<CropRotationUpdateResult> {
-      const { data } = await client.PATCH(
-        "/v1/cropRotations/byId/{rotationId}",
-        {
-          body: cropRotation,
-          params: {
-            path: {
-              rotationId,
-            },
-          },
-        },
-      );
-      return data!.data;
-    },
-    async deleteCropRotation(rotationId: string) {
-      await client.DELETE("/v1/cropRotations/byId/{rotationId}", {
-        params: {
-          path: {
-            rotationId,
-          },
-        },
-      });
-    },
-    async getCropRotationYears(): Promise<string[]> {
-      const { data } = await client.GET("/v1/cropRotations/years");
-      return data!.data.result;
-    },
     async planCropRotations(
       input: CropRotationPlanInput,
     ): Promise<CropRotationPlanResult> {

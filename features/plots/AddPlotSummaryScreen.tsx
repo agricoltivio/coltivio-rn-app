@@ -24,6 +24,7 @@ import { AddPlotSummaryScreenProps } from "./navigation/plots-routes";
 import { plotSaveErrorMessage } from "./plot-geometry";
 import { useCreatePlotMutation, useCropForUsageCodeQuery } from "./plots.hooks";
 import { getUsageCodeSelectData } from "./usage-codes";
+import { recurrenceOverlapsItself } from "@/features/crop-rotations/plan/utils/recurrenceOverlap";
 import type { Plot } from "@/api/plots.api";
 
 type AddPlotFormValues = {
@@ -83,12 +84,13 @@ export function AddPlotSummaryScreen({
     setShowCropError(false);
     setCreateRotation(true);
     // the crop suggested for the parcel takes the parcel's code (the crop may have none or another
-    // default, e.g. Naturwiese for all meadow codes), any other crop its own default
+    // default, e.g. Naturwiese for all meadow codes), any other crop its own default. A crop without
+    // a default (e.g. one just created) falls back to the parcel's code, so it isn't lost
     const selectedCrop = crops?.find((crop) => crop.id === selectedCropId);
     const usage =
       selectedCropId === parcelCropId && parcelUsage !== undefined
         ? parcelUsage
-        : selectedCrop?.usage;
+        : (selectedCrop?.usage ?? parcelUsage);
     setRotationUsage(usage?.toString() ?? "");
   }
 
@@ -123,11 +125,18 @@ export function AddPlotSummaryScreen({
     (error) => Alert.alert(t("common.error"), plotSaveErrorMessage(error, t)),
   );
 
+  // a yearly repeat must end before its next repeat starts (the API rejects it otherwise)
+  const overlapsOwnRepeat =
+    createRotation &&
+    repeatYearly &&
+    recurrenceOverlapsItself(fromDate, toDate, 1);
+
   function onSubmit({ size, cuttingDate, ...rest }: AddPlotFormValues) {
     if (createRotation && !cropId) {
       setShowCropError(true);
       return;
     }
+    if (overlapsOwnRepeat) return;
     createPlotMutation.mutate({
       ...rest,
       geometry,
@@ -286,6 +295,11 @@ export function AddPlotSummaryScreen({
                   if (date) setToDate(date);
                 }}
                 clearable={false}
+                error={
+                  overlapsOwnRepeat
+                    ? t("crop_rotations.plan.repeat_overlaps")
+                    : undefined
+                }
               />
               <Select
                 label={t("forms.labels.usagecode")}

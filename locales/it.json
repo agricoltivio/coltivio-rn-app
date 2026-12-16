@@ -406,7 +406,7 @@
       },
       "rotation": {
         "title": "Rotazione colturale",
-        "hint": "Facoltativo: aggiungi subito una rotazione colturale per la nuova particella. Definisce anche il codice d'utilizzo.",
+        "hint": "Facoltativo: aggiungi subito una rotazione colturale per il nuovo campo. Definisce anche il codice d'utilizzo.",
         "suggested": "Proposta in base al codice d'utilizzo cantonale {{code}}.",
         "create": "Aggiungi rotazione colturale",
         "repeat_yearly": "Ripeti ogni anno"

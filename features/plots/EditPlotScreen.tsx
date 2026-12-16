@@ -166,7 +166,11 @@ export function EditPlotScreen({
         <View style={{ marginTop: theme.spacing.m }}>
           <PlotUsageField
             usage={plot.usage}
-            hint={t("plots.usage_from_crop_rotation")}
+            hint={
+              plot.usage != null
+                ? t("plots.usage_from_crop_rotation")
+                : t("plots.usage_none")
+            }
           />
         </View>
 

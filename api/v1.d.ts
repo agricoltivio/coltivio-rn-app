@@ -5299,6 +5299,11 @@ export interface components {
          */
         toDate: string;
         usage?: number | null;
+        /**
+         * Format: date-time
+         * @description YYYY-MM-DDTHH:mm:ss.sssZ
+         */
+        sowingDate?: string;
         recurrence?: {
           /** @default 1 */
           interval: number;
@@ -5410,6 +5415,11 @@ export interface components {
            */
           toDate: string;
           usage?: number | null;
+          /**
+           * Format: date-time
+           * @description YYYY-MM-DDTHH:mm:ss.sssZ
+           */
+          sowingDate?: string;
           recurrence?: {
             /** @default 1 */
             interval: number;

@@ -406,7 +406,7 @@
       },
       "rotation": {
         "title": "Rotation des cultures",
-        "hint": "Facultatif : ajoute tout de suite une rotation des cultures pour la nouvelle parcelle. Elle définit aussi le code d'utilisation.",
+        "hint": "Facultatif : ajoute tout de suite une rotation des cultures pour le nouveau champ. Elle définit aussi le code d'utilisation.",
         "suggested": "Proposée d'après le code d'utilisation cantonal {{code}}.",
         "create": "Ajouter une rotation des cultures",
         "repeat_yearly": "Répéter chaque année"
