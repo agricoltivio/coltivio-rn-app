@@ -11,6 +11,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "styled-components/native";
 import { useTranslation } from "react-i18next";
+import { useSafeAreaFrame } from "react-native-safe-area-context";
 import { FormDrawer } from "../bottom-drawer/FormDrawer";
 import { Button } from "../buttons/Button";
 
@@ -50,6 +51,7 @@ export function DatePicker({
   const { t } = useTranslation();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const frame = useSafeAreaFrame();
   // Temporary date while user is selecting in iOS modal before confirming
   const [tempDate, setTempDate] = useState<Date>(date ?? new Date());
 
@@ -123,6 +125,9 @@ export function DatePicker({
           onClose={() => setOpen(false)}
           title={label}
           overNativeModal
+          // Scrolls instead of cutting off the confirm button on small screens or with a large
+          // system font, like Select
+          maxContentHeight={frame.height * 0.75}
         >
           <DateTimePicker
             value={tempDate}
