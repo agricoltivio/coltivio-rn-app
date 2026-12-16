@@ -6,8 +6,6 @@ import {
   CropRotationBatchByCropResult,
   CropRotationCreateManyByPlotInput,
   CropRotationBatchByPlotResult,
-  CropRotationUpdateInput,
-  CropRotationUpdateResult,
   CropRotationPlanInput,
   CropRotationPlanResult,
   DraftPlan,
@@ -17,15 +15,6 @@ import {
 } from "@/api/crop-rotations.api";
 import { queryKeys } from "@/cache/query-keys";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-
-export function useCropRotationQuery(rotationId: string) {
-  const api = useApi();
-  const { data, ...rest } = useQuery({
-    queryKey: queryKeys.cropRotations.byId(rotationId).queryKey,
-    queryFn: () => api.cropRotations.getCropRotationById(rotationId),
-  });
-  return { cropRotation: data, ...rest };
-}
 
 export function useCropRotationsQuery(
   fromDate?: Date,
@@ -142,64 +131,6 @@ export function useCropRotationsByPlotIdsQuery(
     enabled: enabled && plotIds.length > 0,
   });
   return { plotCropRotations: data, ...rest };
-}
-
-export function useUpdateCropRotationMutation(
-  onSuccess?: (cropRotation: CropRotationUpdateResult) => void,
-  onError?: (error: Error) => void,
-) {
-  const queryClient = useQueryClient();
-  const api = useApi();
-  return useMutation({
-    mutationFn: ({
-      rotationId,
-      ...input
-    }: CropRotationUpdateInput & { rotationId: string }) =>
-      api.cropRotations.updateCropRotation(rotationId, input),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.cropRotations._def,
-      });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.plots._def,
-      });
-      onSuccess && onSuccess(data);
-    },
-    onError,
-  });
-}
-
-export function useDeleteCropRotationMutation(
-  onSuccess?: () => void,
-  onError?: (error: Error) => void,
-) {
-  const api = useApi();
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ rotationId }: { rotationId: string }) => {
-      await api.cropRotations.deleteCropRotation(rotationId);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.cropRotations._def,
-      });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.plots._def,
-      });
-      onSuccess && onSuccess();
-    },
-    onError,
-  });
-}
-
-export function useCropRotationYearsQuery(enabled: boolean = true) {
-  const api = useApi();
-  const { data, ...rest } = useQuery({
-    queryKey: queryKeys.cropRotations.years.queryKey,
-    queryFn: () => api.cropRotations.getCropRotationYears(),
-    enabled,
-  });
-  return { cropRotationYears: data, ...rest };
 }
 
 export function usePlanCropRotationsMutation(
