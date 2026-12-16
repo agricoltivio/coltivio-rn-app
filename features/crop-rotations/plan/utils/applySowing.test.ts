@@ -218,8 +218,8 @@ describe("applySowingToRotations", () => {
         createEntryId,
       );
       const entries = result ?? [];
-      const rangeStart = day("2020-01-01").getTime();
-      const rangeEnd = day("2035-12-31").getTime();
+      const rangeStart = 2020;
+      const rangeEnd = 2035;
       for (const [index, entry] of entries.entries()) {
         for (const other of entries.slice(index + 1)) {
           expect(hasRotationOverlap(entry, other, rangeStart, rangeEnd)).toBe(

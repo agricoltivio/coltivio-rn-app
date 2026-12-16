@@ -789,7 +789,7 @@
     },
     "delete_confirm_title": "Delete sowing?",
     "adjust_crop_rotation": "Adjust crop rotation",
-    "adjust_crop_rotation_hint": "After saving, the crop rotation plan opens: {{crop}} from the sowing date, the previous crop ends the day before (also if it repeats)."
+    "adjust_crop_rotation_hint": "After saving, the crop rotation plan opens: {{crop}} from the sowing date, the previous crop ends the day before (even if it repeats)."
   },
   "fertilizer_application": {
     "fertilizer_application": "Fertilizer application",
