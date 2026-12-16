@@ -10,6 +10,7 @@ import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "styled-components/native";
 import { SowingSummaryScreenProps } from "../navigation/sowing-routes";
+import { CropRotationsStackParamList } from "@/features/crop-rotations/navigation/crop-rotations-routes";
 import { useCreateSowingsMutation } from "../sowings.hooks";
 import { SowingSummary } from "../SowingSummary";
 import { useCreateSowingStore } from "./sowing.store";
@@ -32,44 +33,60 @@ export function SowingSummaryScreen({ navigation }: SowingSummaryScreenProps) {
 
   const createSowingsMutation = useCreateSowingsMutation(
     () => {
-      navigateAfterSave();
-      if (adjustCropRotation && sowing?.date && selectedCrop) {
-        // on top of where saving leads to, so saving or leaving the plan returns there
-        navigation.navigate("PlanCropRotations", {
-          plotIds: [...new Set(sowingAreas.map((area) => area.plotId))],
-          previousScreen: "Sowing",
-          fromSowing: {
-            cropId: selectedCrop.id,
-            date: toLocalDateString(sowing.date),
-            usage: selectedCrop.usage ?? null,
-          },
-        });
+      // the crop rotation plan of the sown plots, opened on top of where saving leads to,
+      // so saving or leaving the plan returns there
+      const planParams:
+        | CropRotationsStackParamList["PlanCropRotations"]
+        | null =
+        adjustCropRotation && sowing?.date && selectedCrop
+          ? {
+              plotIds: [...new Set(sowingAreas.map((area) => area.plotId))],
+              previousScreen: "Sowing",
+              fromSowing: {
+                cropId: selectedCrop.id,
+                date: toLocalDateString(sowing.date),
+                usage: selectedCrop.usage ?? null,
+              },
+            }
+          : null;
+      if (!preselectedPlotId) {
+        // A navigate right after a reset doesn't land on top of the new stack: the plan is part of it
+        navigation.reset(
+          planParams
+            ? {
+                index: 3,
+                routes: [
+                  { name: "Home" },
+                  { name: "FieldCalendar" },
+                  { name: "Sowings" },
+                  { name: "PlanCropRotations", params: planParams },
+                ],
+              }
+            : {
+                index: 2,
+                routes: [
+                  { name: "Home" },
+                  { name: "FieldCalendar" },
+                  { name: "Sowings" },
+                ],
+              },
+        );
+        return;
       }
+      if (returnTo === "PlotSowings") {
+        navigation.popTo("PlotSowings", {
+          plotId: preselectedPlotId,
+          name: selectedPlotsById[preselectedPlotId].name,
+        });
+      } else if (returnTo === "PlotDetails") {
+        navigation.popTo("PlotDetails", { plotId: preselectedPlotId });
+      } else {
+        navigation.popTo("PlotsMap", { selectedPlotId: preselectedPlotId });
+      }
+      if (planParams) navigation.navigate("PlanCropRotations", planParams);
     },
     () => setError(t("errors.unexpected_retry")),
   );
-
-  function navigateAfterSave() {
-    if (preselectedPlotId && returnTo === "PlotSowings") {
-      navigation.popTo("PlotSowings", {
-        plotId: preselectedPlotId,
-        name: selectedPlotsById[preselectedPlotId].name,
-      });
-    } else if (preselectedPlotId && returnTo === "PlotDetails") {
-      navigation.popTo("PlotDetails", { plotId: preselectedPlotId });
-    } else if (preselectedPlotId) {
-      navigation.popTo("PlotsMap", { selectedPlotId: preselectedPlotId });
-    } else {
-      navigation.reset({
-        index: 2,
-        routes: [
-          { name: "Home" },
-          { name: "FieldCalendar" },
-          { name: "Sowings" },
-        ],
-      });
-    }
-  }
 
   if (!sowing?.date || !sowing.unit || !selectedCrop || !sowingAreas.length) {
     return null;
