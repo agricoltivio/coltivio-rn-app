@@ -1,4 +1,5 @@
 import { RotationEntry } from "../plan-crop-rotations.store";
+import { hasRotationOverlap } from "../plan-crop-rotations-conflict-utils";
 import { applySowingToRotations, SowingForRotation } from "./applySowing";
 
 // Dates as the plan store holds them: API date strings read with new Date (UTC midnight)
@@ -82,7 +83,7 @@ describe("applySowingToRotations", () => {
       },
       {
         cropId: "meadow",
-        from: "2026-01-01",
+        from: "2026-01-02",
         to: "2026-05-09",
         until: undefined,
       },
@@ -207,5 +208,25 @@ describe("applySowingToRotations", () => {
         until: undefined,
       },
     ]);
+  });
+  test("leaves no overlaps the plan editor would flag", () => {
+    // 2024 is a leap year: the 2025 repeat of 2024-01-01..2024-12-31 ends on 2026-01-01
+    for (const sowingDate of ["2026-05-10", "2027-03-01"]) {
+      const result = applySowingToRotations(
+        [rotation("a", "meadow", "2024-01-01", "2024-12-31", { interval: 1 })],
+        sowing(sowingDate),
+        createEntryId,
+      );
+      const entries = result ?? [];
+      const rangeStart = day("2020-01-01").getTime();
+      const rangeEnd = day("2035-12-31").getTime();
+      for (const [index, entry] of entries.entries()) {
+        for (const other of entries.slice(index + 1)) {
+          expect(hasRotationOverlap(entry, other, rangeStart, rangeEnd)).toBe(
+            false,
+          );
+        }
+      }
+    }
   });
 });
