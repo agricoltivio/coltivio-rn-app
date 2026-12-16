@@ -404,6 +404,13 @@
       },
       "summary": {
         "heading": "Schlag hinzufügen"
+      },
+      "rotation": {
+        "title": "Fruchtfolge",
+        "hint": "Optional: Lege für den neuen Schlag gleich eine Fruchtfolge an. Daraus ergibt sich auch der Nutzungscode.",
+        "suggested": "Vorgeschlagen anhand des kantonalen Nutzungscodes {{code}}.",
+        "create": "Fruchtfolge anlegen",
+        "repeat_yearly": "Jedes Jahr wiederholen"
       }
     },
     "delete": {
@@ -661,7 +668,7 @@
       "save_failed": "Der Schlag konnte nicht gespeichert werden."
     },
     "usage_from_crop_rotation": "Abgeleitet von der aktuellen Fruchtfolge.",
-    "usage_creates_rotation": "Legt für dieses Jahr eine Fruchtfolge mit der passenden Kultur an."
+    "usage_none": "Noch kein Nutzungscode. Er kommt von der Kultur der aktuellen Fruchtfolge."
   },
   "field_calendar": {
     "field_calendar": "Feldkalender",

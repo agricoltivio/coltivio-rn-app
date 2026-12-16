@@ -71,6 +71,13 @@ export function plotsApi(client: FetchClient) {
       });
       return data!.data;
     },
+    // The farm's existing crop for a usage code (e.g. of a parcel), null if there is none
+    async getCropIdForUsageCode(usage: number): Promise<string | null> {
+      const { data } = await client.GET("/v1/plots/cropForUsageCode", {
+        params: { query: { usage } },
+      });
+      return data!.data.cropId;
+    },
     async createPlot(plot: PlotCreateInput): Promise<Plot> {
       const { data } = await client.POST("/v1/plots", {
         body: plot,

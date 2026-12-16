@@ -2974,6 +2974,68 @@
         }
       }
     },
+    "/v1/plots/cropForUsageCode": {
+      "get": {
+        "operationId": "GetV1PlotsCropForUsageCode",
+        "parameters": [
+          {
+            "name": "usage",
+            "in": "query",
+            "required": true,
+            "description": "GET /v1/plots/cropForUsageCode Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1PlotsCropForUsageCodeParameterUsage"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "GET /v1/plots/cropForUsageCode Positive response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1PlotsCropForUsageCodePositiveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "GET /v1/plots/cropForUsageCode Negative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetV1JournalNegativeResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "head": {
+        "operationId": "HeadV1PlotsCropForUsageCode",
+        "parameters": [
+          {
+            "name": "usage",
+            "in": "query",
+            "required": true,
+            "description": "HEAD /v1/plots/cropForUsageCode Parameter",
+            "schema": {
+              "$ref": "#/components/schemas/GetV1PlotsCropForUsageCodeParameterUsage"
+            }
+          }
+        ],
+        "security": [{ "APIKEY_1": [] }],
+        "responses": {
+          "200": {
+            "description": "HEAD /v1/plots/cropForUsageCode Positive response"
+          },
+          "400": {
+            "description": "HEAD /v1/plots/cropForUsageCode Negative response"
+          }
+        }
+      }
+    },
     "/v1/plots/import/preview": {
       "post": {
         "operationId": "PostV1PlotsImportPreview",
@@ -22492,6 +22554,56 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
           },
+          "cropRotation": {
+            "type": "object",
+            "properties": {
+              "cropId": { "type": "string" },
+              "fromDate": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              },
+              "toDate": {
+                "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                "externalDocs": {
+                  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                }
+              },
+              "usage": {
+                "type": ["integer", "null"],
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "recurrence": {
+                "type": "object",
+                "properties": {
+                  "interval": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "until": {
+                    "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                    "externalDocs": {
+                      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                    }
+                  }
+                }
+              }
+            },
+            "required": ["cropId", "fromDate", "toDate"]
+          },
           "additionalUsages": { "type": "string" },
           "cuttingDate": {
             "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -22523,6 +22635,24 @@
           "additionalNotes": { "type": "string" }
         },
         "required": ["name", "geometry", "size"]
+      },
+      "GetV1PlotsCropForUsageCodeParameterUsage": {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      },
+      "GetV1PlotsCropForUsageCodePositiveResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": { "cropId": { "type": ["string", "null"] } },
+            "required": ["cropId"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["data"],
+        "additionalProperties": false
       },
       "PostV1PlotsImportPreviewPositiveResponse": {
         "type": "object",
@@ -22714,6 +22844,56 @@
                   "type": "integer",
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991
+                },
+                "cropRotation": {
+                  "type": "object",
+                  "properties": {
+                    "cropId": { "type": "string" },
+                    "fromDate": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "toDate": {
+                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                      "externalDocs": {
+                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                      }
+                    },
+                    "usage": {
+                      "type": ["integer", "null"],
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "recurrence": {
+                      "type": "object",
+                      "properties": {
+                        "interval": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "until": {
+                          "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
+                          "externalDocs": {
+                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": ["cropId", "fromDate", "toDate"]
                 },
                 "additionalUsages": { "type": "string" },
                 "cuttingDate": {

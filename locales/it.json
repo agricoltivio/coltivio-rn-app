@@ -404,6 +404,13 @@
       },
       "summary": {
         "heading": "Aggiungi campo"
+      },
+      "rotation": {
+        "title": "Rotazione colturale",
+        "hint": "Facoltativo: aggiungi subito una rotazione colturale per la nuova particella. Definisce anche il codice d'utilizzo.",
+        "suggested": "Proposta in base al codice d'utilizzo cantonale {{code}}.",
+        "create": "Aggiungi rotazione colturale",
+        "repeat_yearly": "Ripeti ogni anno"
       }
     },
     "delete": {
@@ -661,7 +668,7 @@
       "save_failed": "Non è stato possibile salvare il campo."
     },
     "usage_from_crop_rotation": "Derivato dalla rotazione colturale attuale.",
-    "usage_creates_rotation": "Crea una rotazione colturale per quest'anno con la coltura corrispondente."
+    "usage_none": "Ancora nessun codice d'utilizzo. Deriva dalla coltura della rotazione colturale attuale."
   },
   "field_calendar": {
     "field_calendar": "Calendario dei campi",
