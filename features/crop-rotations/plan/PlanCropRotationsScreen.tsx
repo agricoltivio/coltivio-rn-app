@@ -17,6 +17,7 @@ import {
 import { PlanCropRotationsScreenProps } from "../navigation/crop-rotations-routes.d";
 import { addYears, subYears } from "date-fns";
 import { PlotRotationsEditor } from "./components/PlotRotationsEditor";
+import { applySowingToRotations } from "./utils/applySowing";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 
 export function PlanCropRotationsScreen({
@@ -26,9 +27,15 @@ export function PlanCropRotationsScreen({
   const navigation = useNavigation();
   const plotIdsFromParams = route.params.plotIds!;
   const previousScreen = route.params.previousScreen;
+  const fromSowing = route.params.fromSowing;
 
-  const { plotPlans, setPlotIds, initializeFromExisting, reset } =
-    usePlanCropRotationsStore();
+  const {
+    plotPlans,
+    setPlotIds,
+    initializeFromExisting,
+    setPlotRotations,
+    reset,
+  } = usePlanCropRotationsStore();
   const { crops, isLoading: cropsLoading } = useCropsQuery();
   const { plots, isLoading: plotsLoading } = useFarmPlotsQuery();
   const [saving, setSaving] = useState(false);
@@ -67,6 +74,27 @@ export function PlanCropRotationsScreen({
       } else {
         setPlotIds(plotIdsFromParams);
       }
+      // After a sowing: the stored plan is what leaving compares against, the adjustments for the
+      // sowing are unsaved changes on top of it
+      if (fromSowing) {
+        const loadedPlotPlans = usePlanCropRotationsStore.getState().plotPlans;
+        initialPlotPlansRef.current = JSON.stringify(loadedPlotPlans);
+        const sowingDate = new Date(fromSowing.date);
+        let newEntryCount = 0;
+        for (const plan of loadedPlotPlans) {
+          const adjusted = applySowingToRotations(
+            plan.rotations,
+            {
+              cropId: fromSowing.cropId,
+              date: sowingDate,
+              usage: fromSowing.usage,
+              sowingDate,
+            },
+            () => `sowing-${plan.plotId}-${++newEntryCount}`,
+          );
+          if (adjusted) setPlotRotations(plan.plotId, adjusted);
+        }
+      }
       initializedRef.current = true;
     }
   }, [
@@ -74,6 +102,8 @@ export function PlanCropRotationsScreen({
     plotIdsFromParams,
     initializeFromExisting,
     setPlotIds,
+    setPlotRotations,
+    fromSowing,
   ]);
 
   useEffect(() => {
@@ -86,7 +116,7 @@ export function PlanCropRotationsScreen({
     () => {
       setSaving(false);
       reset();
-      if (previousScreen === "PlotDetails") {
+      if (previousScreen === "PlotDetails" || previousScreen === "Sowing") {
         navigation.goBack();
       } else {
         navigation.dispatch(
@@ -156,7 +186,8 @@ export function PlanCropRotationsScreen({
       crops={crops}
       selectedPlots={selectedPlots}
       saving={saving}
-      plotCropRotations={plotCropRotations}
+      // After a sowing, shortening the current (past) rotation is the point: no warning about it
+      plotCropRotations={fromSowing ? undefined : plotCropRotations}
       onSave={handleSave}
     />
   );

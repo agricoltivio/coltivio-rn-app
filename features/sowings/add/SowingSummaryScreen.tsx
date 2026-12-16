@@ -2,9 +2,11 @@ import { Button } from "@/components/buttons/Button";
 import { Card } from "@/components/card/Card";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
-import { H3 } from "@/theme/Typography";
+import { Switch } from "@/components/inputs/Switch";
+import { Caption1, H3 } from "@/theme/Typography";
 import { toLocalDateString } from "@/utils/date";
 import { useState } from "react";
+import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "styled-components/native";
 import { SowingSummaryScreenProps } from "../navigation/sowing-routes";
@@ -16,6 +18,8 @@ export function SowingSummaryScreen({ navigation }: SowingSummaryScreenProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [error, setError] = useState<string | null>(null);
+  // after saving, open the crop rotation plan of the sown plots with the sown crop from the sowing date
+  const [adjustCropRotation, setAdjustCropRotation] = useState(false);
   const {
     selectedPlotsById,
     selectedCrop,
@@ -28,28 +32,44 @@ export function SowingSummaryScreen({ navigation }: SowingSummaryScreenProps) {
 
   const createSowingsMutation = useCreateSowingsMutation(
     () => {
-      if (preselectedPlotId && returnTo === "PlotSowings") {
-        navigation.popTo("PlotSowings", {
-          plotId: preselectedPlotId,
-          name: selectedPlotsById[preselectedPlotId].name,
-        });
-      } else if (preselectedPlotId && returnTo === "PlotDetails") {
-        navigation.popTo("PlotDetails", { plotId: preselectedPlotId });
-      } else if (preselectedPlotId) {
-        navigation.popTo("PlotsMap", { selectedPlotId: preselectedPlotId });
-      } else {
-        navigation.reset({
-          index: 2,
-          routes: [
-            { name: "Home" },
-            { name: "FieldCalendar" },
-            { name: "Sowings" },
-          ],
+      navigateAfterSave();
+      if (adjustCropRotation && sowing?.date && selectedCrop) {
+        // on top of where saving leads to, so saving or leaving the plan returns there
+        navigation.navigate("PlanCropRotations", {
+          plotIds: [...new Set(sowingAreas.map((area) => area.plotId))],
+          previousScreen: "Sowing",
+          fromSowing: {
+            cropId: selectedCrop.id,
+            date: toLocalDateString(sowing.date),
+            usage: selectedCrop.usage ?? null,
+          },
         });
       }
     },
     () => setError(t("errors.unexpected_retry")),
   );
+
+  function navigateAfterSave() {
+    if (preselectedPlotId && returnTo === "PlotSowings") {
+      navigation.popTo("PlotSowings", {
+        plotId: preselectedPlotId,
+        name: selectedPlotsById[preselectedPlotId].name,
+      });
+    } else if (preselectedPlotId && returnTo === "PlotDetails") {
+      navigation.popTo("PlotDetails", { plotId: preselectedPlotId });
+    } else if (preselectedPlotId) {
+      navigation.popTo("PlotsMap", { selectedPlotId: preselectedPlotId });
+    } else {
+      navigation.reset({
+        index: 2,
+        routes: [
+          { name: "Home" },
+          { name: "FieldCalendar" },
+          { name: "Sowings" },
+        ],
+      });
+    }
+  }
 
   if (!sowing?.date || !sowing.unit || !selectedCrop || !sowingAreas.length) {
     return null;
@@ -88,6 +108,29 @@ export function SowingSummaryScreen({ navigation }: SowingSummaryScreenProps) {
               <H3 style={{ color: theme.colors.white }}>{error}</H3>
             </Card>
           )}
+          {/* switch and hint as one block, with room above and towards the save button */}
+          <View
+            style={{
+              paddingTop: theme.spacing.s,
+              paddingBottom: theme.spacing.m,
+              gap: theme.spacing.xs,
+            }}
+          >
+            <Switch
+              label={t("sowings.adjust_crop_rotation")}
+              value={adjustCropRotation}
+              onChange={(event) =>
+                setAdjustCropRotation(event.nativeEvent.value)
+              }
+            />
+            {adjustCropRotation && (
+              <Caption1 style={{ color: theme.colors.gray2 }}>
+                {t("sowings.adjust_crop_rotation_hint", {
+                  crop: selectedCrop.name,
+                })}
+              </Caption1>
+            )}
+          </View>
           <Button
             title={t("buttons.save")}
             onPress={onSave}

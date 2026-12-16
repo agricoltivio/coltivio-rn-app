@@ -787,7 +787,9 @@
       "seeds": "semi",
       "plants": "piante"
     },
-    "delete_confirm_title": "Eliminare la semina?"
+    "delete_confirm_title": "Eliminare la semina?",
+    "adjust_crop_rotation": "Adatta rotazione colturale",
+    "adjust_crop_rotation_hint": "Dopo il salvataggio si apre la pianificazione della rotazione: {{crop}} dalla data di semina, la coltura precedente termina il giorno prima."
   },
   "fertilizer_application": {
     "fertilizer_application": "Fertilizzazione",
