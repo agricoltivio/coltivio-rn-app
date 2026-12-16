@@ -789,7 +789,7 @@
     },
     "delete_confirm_title": "Saat löschen?",
     "adjust_crop_rotation": "Fruchtfolge anpassen",
-    "adjust_crop_rotation_hint": "Nach dem Speichern öffnet sich die Fruchtfolgeplanung: {{crop}} ab dem Saatdatum, die bisherige Kultur endet am Tag davor."
+    "adjust_crop_rotation_hint": "Nach dem Speichern öffnet sich die Fruchtfolgeplanung: {{crop}} ab dem Saatdatum, die bisherige Kultur endet am Tag davor (auch wenn sie sich wiederholt)."
   },
   "fertilizer_application": {
     "fertilizer_application": "Düngeraustrag",

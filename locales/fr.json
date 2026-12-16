@@ -789,7 +789,7 @@
     },
     "delete_confirm_title": "Supprimer le semis ?",
     "adjust_crop_rotation": "Adapter la rotation des cultures",
-    "adjust_crop_rotation_hint": "Après l'enregistrement, la planification de la rotation s'ouvre : {{crop}} dès la date de semis, la culture précédente se termine la veille."
+    "adjust_crop_rotation_hint": "Après l'enregistrement, la planification de la rotation s'ouvre : {{crop}} dès la date de semis, la culture précédente se termine la veille (même si elle se répète)."
   },
   "fertilizer_application": {
     "fertilizer_application": "Fertilisation",
