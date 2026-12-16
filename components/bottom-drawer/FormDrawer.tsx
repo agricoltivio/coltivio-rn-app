@@ -4,7 +4,7 @@ import {
 } from "@gorhom/bottom-sheet";
 import { Portal } from "@gorhom/portal";
 import { useEffect, useId, useRef, useState } from "react";
-import { Modal, View } from "react-native";
+import { Modal, Platform, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useTheme } from "styled-components/native";
 import { H3 } from "@/theme/Typography";
@@ -20,6 +20,7 @@ import { BottomDrawerModal } from "./BottomDrawerModal";
 export function FormDrawer({
   visible,
   onClose,
+  onDismissed,
   title,
   overNativeModal = false,
   maxContentHeight,
@@ -28,6 +29,9 @@ export function FormDrawer({
   visible: boolean;
   // the drawer was closed (swiped down, backdrop tapped, or visible set to false)
   onClose: () => void;
+  // the drawer (and its <Modal> with overNativeModal) is fully gone: only then can another
+  // <Modal> be presented on iOS, presenting one while this one is dismissing freezes the app
+  onDismissed?: () => void;
   title: string;
   overNativeModal?: boolean;
   // Scrolls once the content is taller than this (px), e.g. long lists or a large system font
@@ -62,6 +66,7 @@ export function FormDrawer({
         onClose={() => {
           setModalShown(false);
           onClose();
+          if (!overNativeModal || Platform.OS !== "ios") onDismissed?.();
         }}
       >
         <View style={{ gap: theme.spacing.m }}>
@@ -79,6 +84,7 @@ export function FormDrawer({
         transparent
         animationType="none"
         onRequestClose={onClose}
+        onDismiss={Platform.OS === "ios" ? onDismissed : undefined}
       >
         {/* A <Modal> is its own root: gestures (swiping the drawer) need their own root view */}
         <GestureHandlerRootView style={{ flex: 1 }}>

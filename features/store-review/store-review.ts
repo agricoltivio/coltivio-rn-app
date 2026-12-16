@@ -48,13 +48,14 @@ export async function recordAppUsage() {
  * rating with the native dialog when the rules allow it. Without the native dialog (e.g. no
  * store on the device) nothing is shown; "Rate the app" in the settings is always there.
  */
-export async function maybeRequestStoreReview() {
+// Returns whether the rating was asked for, so the same save doesn't also show other prompts.
+export async function maybeRequestStoreReview(): Promise<boolean> {
   const today = toLocalDateString(new Date());
   const version = getAppVersion();
   const state = await loadState();
-  if (!shouldRequestReview(state, today, version)) return;
+  if (!shouldRequestReview(state, today, version)) return false;
   try {
-    if (!(await StoreReview.isAvailableAsync())) return;
+    if (!(await StoreReview.isAvailableAsync())) return false;
     // counted as asked before the delay, so two saves in a row don't ask twice
     await saveState(markPrompted(state, today, version));
     await new Promise((resolve) => setTimeout(resolve, PROMPT_DELAY_MS));
@@ -64,7 +65,9 @@ export async function maybeRequestStoreReview() {
       level: "info",
     });
     await StoreReview.requestReview();
+    return true;
   } catch (error) {
     Sentry.captureException(error);
+    return false;
   }
 }

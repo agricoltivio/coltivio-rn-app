@@ -77,6 +77,8 @@ type LocalSettingsData = {
   firstLaunchDate: string | null;
   // Whether the AgriColtivio membership promo modal has been shown and dismissed.
   agriColtivioPromoShown: boolean;
+  // Local "YYYY-MM-DD" day the support reminder (membership or donation) was last shown
+  supportReminderLastShownDay: string | null;
   // Ids of newly created farms whose "farm set up" modal hasn't been dismissed yet.
   // A pending list (not a "seen" list) so existing farms never get the modal.
   farmCreatedModalPendingFarmIds: string[];
@@ -150,6 +152,7 @@ export const defaultLocalSettings: LocalSettingsData = {
   lastSeenAppVersion: null,
   firstLaunchDate: null,
   agriColtivioPromoShown: false,
+  supportReminderLastShownDay: null,
   farmCreatedModalPendingFarmIds: [],
   defaultMapLayer: "satellite",
   mapVisibleLayers: { plots: true, meadows: false },

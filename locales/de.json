@@ -1871,5 +1871,11 @@
     "export_period_too_long": "Der Zeitraum darf höchstens {{years}} Jahre umfassen.",
     "image_count": "{{count}} Bild",
     "image_count_other": "{{count}} Bilder"
+  },
+  "support_reminder": {
+    "title": "Coltivio unterstützen",
+    "text": "Coltivio ist kostenlos und wird vom gemeinnützigen Verein AgriColtivio entwickelt, ohne Investoren und ohne Geschäft mit deinen Daten. Finanziert wird es von Mitgliedern und Spenden.",
+    "donate": "Spenden",
+    "not_now": "Jetzt nicht"
   }
 }

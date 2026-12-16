@@ -1871,5 +1871,11 @@
     "export_period_too_long": "The period can span at most {{years}} years.",
     "image_count": "{{count}} image",
     "image_count_other": "{{count}} images"
+  },
+  "support_reminder": {
+    "title": "Support Coltivio",
+    "text": "Coltivio is free and developed by the non-profit association AgriColtivio, without investors and without making money from your data. It is funded by members and donations.",
+    "donate": "Donate",
+    "not_now": "Not now"
   }
 }
