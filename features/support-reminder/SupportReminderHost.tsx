@@ -10,11 +10,7 @@ import { useLocalSettings } from "@/features/user/LocalSettingsContext";
 import { RootStackParamList } from "@/navigation/rootStackTypes";
 import { Body } from "@/theme/Typography";
 import { toLocalDateString } from "@/utils/date";
-import {
-  canLinkToMembership,
-  canUndoResignation,
-  goToMembershipScreen,
-} from "@/utils/membership";
+import { canLinkToMembership, canUndoResignation } from "@/utils/membership";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useEffect, useRef, useState } from "react";
@@ -66,7 +62,7 @@ export function SupportReminderHost() {
 function SupportReminderCheck({ onShow }: { onShow: () => void }) {
   const clearMoment = useSupportReminderStore((state) => state.clearMoment);
   const { localSettings, updateLocalSettings } = useLocalSettings();
-  const { isFetched: farmFetched } = useFarmQuery();
+  const { farm, isFetched: farmFetched } = useFarmQuery();
   const { membershipStatus, isFetched: statusFetched } =
     useMembershipStatusQuery();
   const { isActive } = useMembership();
@@ -74,6 +70,12 @@ function SupportReminderCheck({ onShow }: { onShow: () => void }) {
   useEffect(() => {
     // the membership must be known, otherwise a member could get the reminder
     if (!farmFetched || !statusFetched) return;
+    // isFetched is also true after an error (offline): without the data a paying member would
+    // look like a non-member, so this moment is dropped
+    if (!farm || !membershipStatus) {
+      clearMoment();
+      return;
+    }
     const today = toLocalDateString(new Date());
     const show = shouldShowSupportReminder({
       today,
@@ -127,7 +129,8 @@ function SupportReminderSheet({
           title={t("agri_coltivio.become_member")}
           onPress={() => {
             onClose();
-            goToMembershipScreen(navigation);
+            // pushed on top, so back returns to where the entry was saved
+            navigation.navigate("UserMembership", {});
           }}
         />
         <Button
