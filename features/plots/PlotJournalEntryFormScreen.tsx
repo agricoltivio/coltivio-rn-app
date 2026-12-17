@@ -1,5 +1,5 @@
 import { toLocalDateString } from "@/utils/date";
-import { maybeRequestStoreReview } from "@/features/store-review/store-review";
+import { onEntrySaved } from "@/features/support-reminder/entry-saved";
 import { Button } from "@/components/buttons/Button";
 import { BottomActionContainer } from "@/components/containers/BottomActionContainer";
 import { ContentView } from "@/components/containers/ContentView";
@@ -213,7 +213,7 @@ export function PlotJournalEntryFormScreen({
           );
         } else {
           // Only after the whole save, not on top of the busy form or the upload alert
-          void maybeRequestStoreReview();
+          void onEntrySaved();
         }
       }
       navigation.goBack();

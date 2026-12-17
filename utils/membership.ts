@@ -33,6 +33,18 @@ export function isMembershipActive(status?: MembershipStatus) {
   );
 }
 
+// Resigned (Austritt), but the paid-through date hasn't passed yet: they can still undo it, so a
+// "become a member" promotion would wrongly send them into a brand new payment flow.
+export function canUndoResignation(status?: MembershipStatus) {
+  const periodEnd =
+    typeof status?.lastPeriodEnd === "string" && status.lastPeriodEnd.length > 0
+      ? new Date(status.lastPeriodEnd)
+      : null;
+  return (
+    !!status?.cancelledByUser && periodEnd !== null && periodEnd > new Date()
+  );
+}
+
 // Navigating to the membership screen from a promotional surface (AgriColtivio info screen,
 // home promo popup) shouldn't leave that surface on the back stack — pressing back from the
 // membership screen should behave the same as reaching it the normal way (Home -> Account),

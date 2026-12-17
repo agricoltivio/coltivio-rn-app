@@ -38,10 +38,9 @@ import { LocalSettingsProvider } from "./features/user/LocalSettingsContext";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import * as Sentry from "@sentry/react-native";
 import { handleURLCallback, StripeProvider } from "@stripe/stripe-react-native";
-import {
-  maybeRequestStoreReview,
-  recordAppUsage,
-} from "@/features/store-review/store-review";
+import { recordAppUsage } from "@/features/store-review/store-review";
+import { onEntrySaved } from "@/features/support-reminder/entry-saved";
+import { SupportReminderHost } from "@/features/support-reminder/SupportReminderHost";
 
 Sentry.init({
   dsn: "https://9c83469da59d07c1442766ef1f55abd0@o4509156353638400.ingest.de.sentry.io/4509156358488144",
@@ -82,7 +81,7 @@ declare module "@tanstack/react-query" {
       // Unset: a mutation with an onError handles the error, one without gets the alert.
       handlesError?: boolean;
       // A new entry was saved (journal, field calendar, treatment): a good moment to ask for a
-      // store rating, see maybeRequestStoreReview
+      // store rating or support reminder, see onEntrySaved
       storeReviewMoment?: boolean;
     };
   }
@@ -93,7 +92,7 @@ const queryClient = new QueryClient({
   // handles the error itself (see handlesError above)
   mutationCache: new MutationCache({
     onSuccess: (_data, _variables, _context, mutation) => {
-      if (mutation.meta?.storeReviewMoment) void maybeRequestStoreReview();
+      if (mutation.meta?.storeReviewMoment) void onEntrySaved();
     },
     onError: (error, _variables, _context, mutation) => {
       const handledByScreen =
@@ -202,6 +201,8 @@ export default Sentry.wrap(function App() {
                                   <RootStack />
                                   {/* After RootStack so its navigator is mounted before a notification tap navigates */}
                                   <PushNotificationsHandler />
+                                  {/* Inside the NavigationContainer: its buttons navigate */}
+                                  <SupportReminderHost />
                                 </NavigationContainer>
                               </KeyboardProvider>
                             </GestureHandlerRootView>

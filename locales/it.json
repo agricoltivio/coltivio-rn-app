@@ -1898,5 +1898,11 @@
     "image_count": "{{count}} immagine",
     "image_count_other": "{{count}} immagini",
     "image_count_many": "{{count}} immagini"
+  },
+  "support_reminder": {
+    "title": "Sostieni Coltivio",
+    "text": "Coltivio è gratuito ed è sviluppato dall'associazione senza scopo di lucro AgriColtivio, senza investitori e senza fare affari con i tuoi dati. È finanziato dai membri e dalle donazioni.",
+    "donate": "Fai una donazione",
+    "not_now": "Non ora"
   }
 }

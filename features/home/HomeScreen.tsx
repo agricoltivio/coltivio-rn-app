@@ -7,7 +7,11 @@ import { ListItem } from "@/components/list/ListItem";
 import { ScrollView } from "@/components/views/ScrollView";
 import { MapTile } from "@/features/map/MapTile";
 import { Body, H2, H1 } from "@/theme/Typography";
-import { canLinkToMembership, goToMembershipScreen } from "@/utils/membership";
+import {
+  canLinkToMembership,
+  canUndoResignation,
+  goToMembershipScreen,
+} from "@/utils/membership";
 import { Image } from "expo-image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -149,22 +153,13 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     ? (Date.now() - new Date(localSettings.firstLaunchDate).getTime()) /
       (1000 * 60 * 60 * 24)
     : 0;
-  const periodEndDate =
-    typeof membershipStatus?.lastPeriodEnd === "string" &&
-    membershipStatus.lastPeriodEnd.length > 0
-      ? new Date(membershipStatus.lastPeriodEnd)
-      : null;
-  // Resigned (Austritt), but the paid-through date hasn't passed yet — they can still undo it,
-  // so the "become a member" promo would wrongly send them into a brand new payment flow.
-  const canUndoResignation =
-    !!membershipStatus?.cancelledByUser &&
-    periodEndDate !== null &&
-    periodEndDate > new Date();
+  // Resigned, but can still undo it: no "become a member" promo
+  const resignationUndoable = canUndoResignation(membershipStatus);
   // Show the promo modal once after 30 days, only to non-members
   const shouldShowPromo =
     canLinkToMembership &&
     !isActive &&
-    !canUndoResignation &&
+    !resignationUndoable &&
     !localSettings.agriColtivioPromoShown &&
     daysSinceLaunch >= 30;
   const [promoVisible, setPromoVisible] = useState(shouldShowPromo);
