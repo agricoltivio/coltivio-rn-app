@@ -3,7 +3,18 @@ import { StackScreenProps } from "@/navigation/rootStackTypes";
 export type CropRotationsStackParamList = {
   CropRotations: undefined;
 
-  PlanCropRotations: { plotIds?: string[]; previousScreen?: "PlotDetails" };
+  PlanCropRotations: {
+    plotIds?: string[];
+    // "PlotDetails", "Sowing": back to where it was opened from after saving
+    previousScreen?: "PlotDetails" | "Sowing";
+    // opened after a sowing: the plan starts with the sown crop from the sowing date on
+    fromSowing?: {
+      cropId: string;
+      // "YYYY-MM-DD"
+      date: string;
+      usage: number | null;
+    };
+  };
   SelectPlotsForPlan: { draftPlanId?: string };
 
   DraftPlans: undefined;

@@ -33,6 +33,8 @@ type PlanCropRotationsStore = {
     existingRotations: PlotCropRotation[],
   ) => void;
   addRotation: (plotId: string, rotation: RotationEntry) => void;
+  // replaces all rotations of the plot, e.g. with the adjustments for a sowing
+  setPlotRotations: (plotId: string, rotations: RotationEntry[]) => void;
   updateRotation: (
     plotId: string,
     entryId: string,
@@ -101,6 +103,14 @@ export const usePlanCropRotationsStore = create<PlanCropRotationsStore>(
         return { plotId, rotations };
       });
       set({ plotPlans });
+    },
+
+    setPlotRotations: (plotId: string, rotations: RotationEntry[]) => {
+      set((state) => ({
+        plotPlans: state.plotPlans.map((plan) =>
+          plan.plotId === plotId ? { ...plan, rotations } : plan,
+        ),
+      }));
     },
 
     addRotation: (plotId: string, rotation: RotationEntry) => {
