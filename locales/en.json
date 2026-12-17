@@ -78,7 +78,6 @@
       "usage": "Usage",
       "usagecode": "Usage code",
       "cutting_date": "Cutting date",
-      "permanent": "Permanent",
       "sex": "Sex",
       "registration_number": "Registration number"
     },
@@ -404,6 +403,13 @@
       },
       "summary": {
         "heading": "Add plot"
+      },
+      "rotation": {
+        "title": "Crop rotation",
+        "hint": "Optional: add a crop rotation for the new plot right away. It also sets the usage code.",
+        "suggested": "Suggested from the cantonal usage code {{code}}.",
+        "create": "Add crop rotation",
+        "repeat_yearly": "Repeat every year"
       }
     },
     "delete": {
@@ -661,7 +667,7 @@
       "save_failed": "The plot could not be saved."
     },
     "usage_from_crop_rotation": "Derived from the current crop rotation.",
-    "usage_creates_rotation": "Adds a crop rotation for this year with the matching crop."
+    "usage_none": "No usage code yet. It comes from the crop of the current crop rotation."
   },
   "field_calendar": {
     "field_calendar": "Field calendar",

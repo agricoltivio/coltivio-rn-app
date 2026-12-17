@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import { RHDatePicker } from "@/components/inputs/RHDatePicker";
 import { RHTextAreaInput } from "@/components/inputs/RHTextAreaInput";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
+import { PlotUsageField } from "./PlotUsageField";
 
 type EditPlotFormValues = {
   name: string;
@@ -161,6 +162,17 @@ export function EditPlotScreen({
         keyboardAware
       >
         <H2>{t("plots.plot_name", { name: plot?.name })}</H2>
+        {/* Usage code right below the title: not a form field, it comes from the crop rotation */}
+        <View style={{ marginTop: theme.spacing.m }}>
+          <PlotUsageField
+            usage={plot.usage}
+            hint={
+              plot.usage != null
+                ? t("plots.usage_from_crop_rotation")
+                : t("plots.usage_none")
+            }
+          />
+        </View>
 
         <View
           style={{ gap: theme.spacing.xs, flex: 1, marginTop: theme.spacing.m }}

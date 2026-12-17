@@ -37,6 +37,18 @@ export function usePlotByIdQuery(plotId: string) {
   return { plot: data, ...rest };
 }
 
+// The farm's existing crop for a usage code, to preselect it when a plot is created from a parcel.
+// Disabled without a code.
+export function useCropForUsageCodeQuery(usage: number | undefined) {
+  const api = useApi();
+  const { data, ...rest } = useQuery({
+    queryKey: queryKeys.plots.cropForUsageCode(usage ?? -1).queryKey,
+    queryFn: () => api.plots.getCropIdForUsageCode(usage!),
+    enabled: usage !== undefined,
+  });
+  return { cropId: data, ...rest };
+}
+
 export function useCreatePlotMutation(
   onSuccess?: (plot: Plot) => void,
   onError?: (error: Error) => void,

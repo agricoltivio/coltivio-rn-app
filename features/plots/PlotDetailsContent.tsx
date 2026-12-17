@@ -97,13 +97,12 @@ export function PlotDetailsContent({
           label={t("forms.labels.local_id")}
           value={plot.localId ?? t("common.unknown")}
         />
-        {plot.usage && (
-          <SummaryItem
-            label={t("forms.labels.usagecode")}
-            value={plot.usage}
-            onInfoPress={() => setUsageInfoVisible(true)}
-          />
-        )}
+        {/* Always shown: without a code the info explains where it comes from */}
+        <SummaryItem
+          label={t("forms.labels.usagecode")}
+          value={plot.usage ?? "–"}
+          onInfoPress={() => setUsageInfoVisible(true)}
+        />
         {plot.cuttingDate ? (
           <SummaryItem
             label={t("forms.labels.cutting_date")}
@@ -303,7 +302,7 @@ export function PlotDetailsContent({
             onPress={(e) => e.stopPropagation()}
           >
             <H3>
-              {t("forms.labels.usagecode")} {plot.usage}
+              {t("forms.labels.usagecode")} {plot.usage ?? ""}
             </H3>
             {usageName && (
               <Body style={{ marginTop: theme.spacing.s }}>{usageName}</Body>
@@ -311,7 +310,9 @@ export function PlotDetailsContent({
             <Caption1
               style={{ marginTop: theme.spacing.s, color: theme.colors.gray2 }}
             >
-              {t("plots.usage_from_crop_rotation")}
+              {plot.usage
+                ? t("plots.usage_from_crop_rotation")
+                : t("plots.usage_none")}
             </Caption1>
             <Button
               style={{ marginTop: theme.spacing.l }}

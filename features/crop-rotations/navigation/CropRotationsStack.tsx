@@ -1,7 +1,5 @@
 import { Stack } from "@/navigation/stack";
-import { CropRotationsOfYearListScreen } from "../CropRotationsOfYearListScreen";
 import { CropRotationsScreen } from "../CropRotationsScreen";
-import { EditCropRotationScreen } from "../EditCropRotationScreen";
 import { PlanCropRotationsScreen } from "../plan/PlanCropRotationsScreen";
 import { SelectPlotsForPlanScreen } from "../plan/SelectPlotsForPlanScreen";
 import { DraftPlansScreen } from "../drafts/DraftPlansScreen";
@@ -20,22 +18,6 @@ export function renderCropsRotationStack() {
         title: "",
       }}
       component={CropRotationsScreen}
-    />,
-    <Stack.Screen
-      key="crop-rotations-of-year-list"
-      name="CropRotationsOfYearList"
-      options={{
-        title: "",
-      }}
-      component={CropRotationsOfYearListScreen}
-    />,
-    <Stack.Screen
-      key="edit-plot-crop-rotation"
-      name="EditPlotCropRotation"
-      options={{
-        title: "",
-      }}
-      component={EditCropRotationScreen}
     />,
     <Stack.Screen
       key="plan-crop-rotations"
