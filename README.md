@@ -108,4 +108,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-This project is licensed under the [Commons Clause + AGPL-3.0](LICENSE). See the LICENSE file for details.
+Licensed under the [GNU Affero General Public License v3.0](LICENSE-AGPL) with an additional app-store distribution permission and a trademark term. The licensor is Verein AgriColtivio. See [LICENSE](LICENSE) for the full terms and [CLA.md](CLA.md) for contributions.
