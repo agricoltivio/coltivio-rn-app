@@ -173,6 +173,50 @@ export function CreateModeControls() {
     );
   }
 
+  // Picked parcel shown as a preview: it's taken over unchanged, ✓ goes to the summary
+  if (drawingAction === "select") {
+    return (
+      <MapControls>
+        <MaterialCommunityIconButton
+          type="accent"
+          color="black"
+          iconSize={30}
+          icon="close-circle-outline"
+          onPress={() => {
+            addPlotStore.reset();
+            dispatch({ type: "EXIT_MODE" });
+          }}
+        />
+        <MaterialCommunityIconButton
+          type="accent"
+          color={newPolygon ? "green" : "gray"}
+          iconSize={30}
+          icon="check-circle-outline"
+          disabled={!newPolygon}
+          onPress={() => {
+            if (!newPolygon) return;
+            if (isSelfIntersecting(newPolygon.geometry)) {
+              Alert.alert(t("plots.errors.self_intersecting"));
+              return;
+            }
+            addPlotStore.setData(newPolygon);
+            navigation.navigate("AddPlotSummary", {});
+          }}
+        />
+        <MaterialCommunityIconButton
+          style={{ backgroundColor: theme.colors.surface }}
+          type="accent"
+          color="black"
+          iconSize={30}
+          icon="information-outline"
+          onPress={() =>
+            navigation.navigate("MapDrawOnboarding", { variant: "parcel" })
+          }
+        />
+      </MapControls>
+    );
+  }
+
   // Drawing/edit mode — show undo, cancel, and confirm controls
   if (drawingAction === "draw" || drawingAction === "edit") {
     return (
