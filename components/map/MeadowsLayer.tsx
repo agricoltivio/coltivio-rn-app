@@ -6,7 +6,7 @@ import {
   Layer,
   type LngLat,
 } from "@maplibre/maplibre-react-native";
-import * as turf from "@turf/turf";
+import { areaLabelPlacement } from "@/utils/geo-spatials";
 import React, { useMemo, useRef } from "react";
 import { useSelectedFeatureState } from "./useSelectedFeatureState";
 import { useTheme } from "styled-components/native";
@@ -59,13 +59,14 @@ export function MeadowsLayer({
   const labelCollection = useMemo(
     (): GeoJSON.FeatureCollection => ({
       type: "FeatureCollection",
-      features: visibleMeadows.map((meadow) => ({
-        type: "Feature",
-        properties: { name: meadow.name },
-        geometry: turf.centerOfMass(
-          turf.multiPolygon(meadow.geometry.coordinates),
-        ).geometry,
-      })),
+      features: visibleMeadows.map((meadow) => {
+        const { point, area } = areaLabelPlacement(meadow.geometry);
+        return {
+          type: "Feature",
+          properties: { name: meadow.name, area },
+          geometry: point,
+        };
+      }),
     }),
     [visibleMeadows],
   );
@@ -125,6 +126,8 @@ export function MeadowsLayer({
             "text-size": 14,
             "text-anchor": "center",
             "text-allow-overlap": false,
+            // Larger areas win when labels collide (lower keys are placed first)
+            "symbol-sort-key": ["*", -1, ["get", "area"]],
           }}
           paint={{
             "text-color": "#FFFFFF",

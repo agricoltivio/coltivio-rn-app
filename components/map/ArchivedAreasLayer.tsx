@@ -6,7 +6,7 @@ import {
   Layer,
   type LngLat,
 } from "@maplibre/maplibre-react-native";
-import * as turf from "@turf/turf";
+import { areaLabelPlacement } from "@/utils/geo-spatials";
 import React, { useMemo, useRef } from "react";
 import { useSelectedFeatureState } from "./useSelectedFeatureState";
 import { useTheme } from "styled-components/native";
@@ -64,13 +64,14 @@ export function ArchivedAreasLayer({
   const labelCollection = useMemo(
     (): GeoJSON.FeatureCollection => ({
       type: "FeatureCollection",
-      features: [...plots, ...meadows].map((area) => ({
-        type: "Feature",
-        properties: { name: area.name },
-        geometry: turf.centerOfMass(
-          turf.multiPolygon(area.geometry.coordinates),
-        ).geometry,
-      })),
+      features: [...plots, ...meadows].map((area) => {
+        const { point, area: totalArea } = areaLabelPlacement(area.geometry);
+        return {
+          type: "Feature",
+          properties: { name: area.name, area: totalArea },
+          geometry: point,
+        };
+      }),
     }),
     [plots, meadows],
   );
@@ -148,6 +149,8 @@ export function ArchivedAreasLayer({
             "text-size": 13,
             "text-anchor": "center",
             "text-allow-overlap": false,
+            // Larger areas win when labels collide (lower keys are placed first)
+            "symbol-sort-key": ["*", -1, ["get", "area"]],
           }}
           paint={{
             "text-color": "#FFFFFF",

@@ -3,6 +3,7 @@ import {
   GeoSpatials,
   splitMultiPolygonByLine,
   cutPolygonFromMultiPolygon,
+  areaLabelPlacement,
 } from "./geo-spatials";
 import * as turf from "@turf/turf";
 
@@ -381,5 +382,49 @@ describe("splitMultiPolygonByLine robustness", () => {
       ],
     };
     expect(() => splitMultiPolygonByLine(FIELD, line)).not.toThrow();
+  });
+});
+
+describe("areaLabelPlacement", () => {
+  // Big square [0,0]→[10,10] and a far-away small square [100,0]→[101,1]
+  const bigAndSmall: GeoJSON.MultiPolygon = {
+    type: "MultiPolygon",
+    coordinates: [
+      [
+        [
+          [0, 0],
+          [10, 0],
+          [10, 10],
+          [0, 10],
+          [0, 0],
+        ],
+      ],
+      [
+        [
+          [100, 0],
+          [101, 0],
+          [101, 1],
+          [100, 1],
+          [100, 0],
+        ],
+      ],
+    ],
+  };
+
+  test("places the label in the largest part, not between the parts", () => {
+    const { point } = areaLabelPlacement(bigAndSmall);
+    expect(point.coordinates[0]).toBeCloseTo(5, 0);
+    expect(point.coordinates[1]).toBeCloseTo(5, 0);
+  });
+
+  test("returns the area of all parts", () => {
+    const { area } = areaLabelPlacement(bigAndSmall);
+    expect(area).toBeCloseTo(turf.area(bigAndSmall), 0);
+  });
+
+  test("handles a single part", () => {
+    const { point } = areaLabelPlacement(UNIT_SQUARE);
+    expect(point.coordinates[0]).toBeCloseTo(0.5, 2);
+    expect(point.coordinates[1]).toBeCloseTo(0.5, 2);
   });
 });

@@ -6,7 +6,7 @@ import {
   Layer,
   type LngLat,
 } from "@maplibre/maplibre-react-native";
-import * as turf from "@turf/turf";
+import { areaLabelPlacement } from "@/utils/geo-spatials";
 import React, { useMemo, useRef } from "react";
 import { useSelectedFeatureState } from "./useSelectedFeatureState";
 import { useTheme } from "styled-components/native";
@@ -86,20 +86,18 @@ export function PlotsLayer({
   const sourceRef = useRef<GeoJSONSourceRef>(null);
   useSelectedFeatureState(sourceRef, selectedPlotIds, featureCollection);
 
-  // One label per plot at the centroid of the full MultiPolygon geometry.
+  // One label per plot, in its largest part.
   // Built from the original plots array (not the flattened sub-polygons).
   const labelCollection = useMemo((): GeoJSON.FeatureCollection => {
     if (!showZoomLabels) return { type: "FeatureCollection", features: [] };
     return {
       type: "FeatureCollection",
       features: plots.map((plot) => {
-        const centroid = turf.centerOfMass(
-          turf.multiPolygon(plot.geometry.coordinates),
-        );
+        const { point, area } = areaLabelPlacement(plot.geometry);
         return {
           type: "Feature" as const,
-          properties: { name: plot.name },
-          geometry: centroid.geometry,
+          properties: { name: plot.name, area },
+          geometry: point,
         };
       }),
     };
@@ -164,6 +162,8 @@ export function PlotsLayer({
               "text-anchor": "center",
               "text-allow-overlap": false,
               "text-ignore-placement": false,
+              // Larger areas win when labels collide (lower keys are placed first)
+              "symbol-sort-key": ["*", -1, ["get", "area"]],
             }}
             paint={{
               "text-color": "#FFFFFF",

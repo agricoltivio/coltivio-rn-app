@@ -500,3 +500,27 @@ export function cutPolygonFromMultiPolygon(
     plots: turf.multiPolygon(cleanedCut).geometry,
   };
 }
+
+// Where an area's name label goes and how much it counts when labels collide. The label sits in the largest part:
+// the centre of all parts together can land outside the area, e.g. in a neighbouring plot when an area is left
+// with slivers or parts far apart. The total area is returned so larger areas can win label collisions.
+export function areaLabelPlacement(geometry: GeoJSON.MultiPolygon): {
+  point: GeoJSON.Point;
+  area: number;
+} {
+  let largestPart: GeoJSON.Position[][] | null = null;
+  let largestPartArea = -1;
+  let totalArea = 0;
+  for (const partCoordinates of geometry.coordinates) {
+    const partArea = turf.area(turf.polygon(partCoordinates));
+    totalArea += partArea;
+    if (partArea > largestPartArea) {
+      largestPartArea = partArea;
+      largestPart = partCoordinates;
+    }
+  }
+  const labelGeometry = largestPart
+    ? turf.polygon(largestPart)
+    : turf.multiPolygon(geometry.coordinates);
+  return { point: turf.centerOfMass(labelGeometry).geometry, area: totalArea };
+}
