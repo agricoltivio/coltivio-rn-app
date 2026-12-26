@@ -45,27 +45,68 @@ export function useSelectedFeatureState(
       (id) => !nextIds.includes(id),
     );
     markedIdsRef.current = nextIds;
-    const updates = [
-      ...unmarkIds.map((id) =>
-        source.setFeatureState({ id }, { selected: false }),
-      ),
-      ...nextIds.map((id) =>
-        source.setFeatureState({ id }, { selected: true }),
-      ),
-    ];
-    Promise.all(updates).catch((error: unknown) => {
-      // The source is already gone when the screen closes right after a selection change:
-      // nothing left to mark
-      if (isSourceNotMountedError(error)) return;
-      Sentry.captureException(error);
-    });
+
+    // Set to true by the cleanup: a newer selection, new data or an unmount replaces
+    // this attempt, so a pending retry must not run any more
+    let cancelled = false;
+    let retryTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    const applySelection = (attempt: number) => {
+      const updates = [
+        ...unmarkIds.map((id) =>
+          source.setFeatureState({ id }, { selected: false }),
+        ),
+        ...nextIds.map((id) =>
+          source.setFeatureState({ id }, { selected: true }),
+        ),
+      ];
+      Promise.all(updates).catch((error: unknown) => {
+        if (cancelled) return;
+        // The source is already gone when the screen closes right after a selection change:
+        // nothing left to mark
+        if (isSourceNotMountedError(error)) return;
+        // On Android this effect can run before the native side has added a just mounted
+        // source (e.g. after toggling a layer) to the map: maplibre-react-native has no
+        // event for that, and nothing reruns the effect afterwards, so try again shortly
+        // instead of leaving the selection unmarked.
+        const retryDelay = SOURCE_NOT_ATTACHED_RETRY_DELAYS_MS[attempt];
+        if (isSourceNotAttachedError(error) && retryDelay !== undefined) {
+          retryTimeout = setTimeout(
+            () => applySelection(attempt + 1),
+            retryDelay,
+          );
+          return;
+        }
+        Sentry.captureException(error);
+      });
+    };
+    applySelection(0);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(retryTimeout);
+    };
   }, [mapReady, sourceRef, selectedKey, data]);
 }
 
+// Waits between the attempts to mark the selection on a source that isn't attached yet.
+// The gap is usually a few milliseconds, the later attempts cover slow devices.
+const SOURCE_NOT_ATTACHED_RETRY_DELAYS_MS = [50, 250, 1000];
+
 function isSourceNotMountedError(error: unknown): boolean {
+  if (!(error instanceof Error) || !error.message.includes("reactTag")) {
+    return false;
+  }
+  // iOS: "could not find", Android: "resolved to `view` null"
+  return (
+    error.message.includes("could not find") ||
+    error.message.includes("resolved to")
+  );
+}
+
+function isSourceNotAttachedError(error: unknown): boolean {
   return (
     error instanceof Error &&
-    error.message.includes("reactTag") &&
-    error.message.includes("could not find")
+    error.message.includes("Source is not attached to a map")
   );
 }
