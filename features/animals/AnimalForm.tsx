@@ -275,6 +275,9 @@ export function AnimalForm({
         control={control}
         label={t("animals.date_of_birth")}
         mode="date"
+        rules={{
+          required: { value: true, message: t("forms.validation.required") },
+        }}
         error={errors.dateOfBirth?.message}
       />
       {/* Weight, TVD registration and usage don't apply to an animal of another farm */}
