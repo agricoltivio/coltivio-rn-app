@@ -195,10 +195,9 @@ export function CreateModeControls() {
           disabled={!newPolygon}
           onPress={() => {
             if (!newPolygon) return;
-            if (isSelfIntersecting(newPolygon.geometry)) {
-              Alert.alert(t("plots.errors.self_intersecting"));
-              return;
-            }
+            // No self-intersection check: the parcel is taken over unchanged and can't be edited here.
+            // kinks() also flags valid parcels whose holes touch the outer ring or each other, which would block
+            // them for good; real crossings are repaired by the API.
             addPlotStore.setData(newPolygon);
             navigation.navigate("AddPlotSummary", {});
           }}
