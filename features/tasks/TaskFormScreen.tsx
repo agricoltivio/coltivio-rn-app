@@ -258,6 +258,7 @@ function ChecklistGenerationModal({
     donkey: t("animals.animal_types.donkey"),
     pig: t("animals.animal_types.pig"),
     deer: t("animals.animal_types.deer"),
+    chicken: t("animals.animal_types.chicken"),
   };
 
   const entityTypeIcons: Record<EntityType, keyof typeof Ionicons.glyphMap> = {

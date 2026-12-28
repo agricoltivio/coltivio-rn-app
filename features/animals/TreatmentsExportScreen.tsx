@@ -34,6 +34,7 @@ interface FormValues {
   donkey: boolean;
   pig: boolean;
   deer: boolean;
+  chicken: boolean;
 }
 
 export function TreatmentsExportScreen({
@@ -62,6 +63,7 @@ export function TreatmentsExportScreen({
     donkey: true,
     pig: true,
     deer: true,
+    chicken: true,
   };
 
   const {

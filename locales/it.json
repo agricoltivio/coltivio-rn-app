@@ -1099,7 +1099,8 @@
       "horse": "Cavallo",
       "donkey": "Asino",
       "pig": "Maiale",
-      "deer": "Cervo"
+      "deer": "Cervo",
+      "chicken": "Gallina"
     },
     "animal_types_plural": {
       "goat": "Capre",
@@ -1108,7 +1109,8 @@
       "horse": "Cavalli",
       "donkey": "Asini",
       "pig": "Maiali",
-      "deer": "Cervi"
+      "deer": "Cervi",
+      "chicken": "Galline"
     },
     "sex": {
       "male": "Maschio",
@@ -1828,7 +1830,8 @@
       "horse": "In calore",
       "donkey": "In calore",
       "pig": "In calore",
-      "deer": "In calore"
+      "deer": "In calore",
+      "chicken": "Chioccia"
     },
     "amount": "Quantità",
     "conception_failed": "Non rimasta gravida",

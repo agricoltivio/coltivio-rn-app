@@ -81,6 +81,7 @@ export function MeadowUsageCharts({
     donkey: t("animals.animal_types.donkey"),
     pig: t("animals.animal_types.pig"),
     deer: t("animals.animal_types.deer"),
+    chicken: t("animals.animal_types.chicken"),
   };
 
   // Only types that were on the meadow this year get a series
@@ -107,6 +108,7 @@ export function MeadowUsageCharts({
       donkey: average("donkey", month),
       pig: average("pig", month),
       deer: average("deer", month),
+      chicken: average("chicken", month),
     }));
   }, [usage]);
   const occupiedDaysRows = useMemo(

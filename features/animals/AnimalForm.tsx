@@ -137,6 +137,7 @@ export function AnimalForm({
     { label: t("animals.animal_types.donkey"), value: "donkey" },
     { label: t("animals.animal_types.pig"), value: "pig" },
     { label: t("animals.animal_types.deer"), value: "deer" },
+    { label: t("animals.animal_types.chicken"), value: "chicken" },
   ];
 
   const sexData = [

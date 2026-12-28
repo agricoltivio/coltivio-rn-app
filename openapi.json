@@ -20467,7 +20467,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "count": { "type": "number" }
@@ -20785,7 +20786,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "count": { "type": "number" }
@@ -21284,6 +21286,7 @@
             "enum": ["owner", "member"]
           },
           "permissions": {
+            "maxItems": 20,
             "type": "array",
             "items": {
               "type": "object",
@@ -22160,7 +22163,8 @@
                           "horse",
                           "donkey",
                           "pig",
-                          "deer"
+                          "deer",
+                          "chicken"
                         ]
                       },
                       "additionalProperties": { "type": "number" }
@@ -22853,65 +22857,6 @@
                   "type": "integer",
                   "minimum": -9007199254740991,
                   "maximum": 9007199254740991
-                },
-                "cropRotation": {
-                  "type": "object",
-                  "properties": {
-                    "cropId": { "type": "string" },
-                    "fromDate": {
-                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
-                      "type": "string",
-                      "format": "date-time",
-                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
-                      "externalDocs": {
-                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
-                      }
-                    },
-                    "toDate": {
-                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
-                      "type": "string",
-                      "format": "date-time",
-                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
-                      "externalDocs": {
-                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
-                      }
-                    },
-                    "usage": {
-                      "type": ["integer", "null"],
-                      "minimum": -9007199254740991,
-                      "maximum": 9007199254740991
-                    },
-                    "sowingDate": {
-                      "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
-                      "type": "string",
-                      "format": "date-time",
-                      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
-                      "externalDocs": {
-                        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
-                      }
-                    },
-                    "recurrence": {
-                      "type": "object",
-                      "properties": {
-                        "interval": {
-                          "default": 1,
-                          "type": "integer",
-                          "minimum": 1,
-                          "maximum": 9007199254740991
-                        },
-                        "until": {
-                          "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
-                          "type": "string",
-                          "format": "date-time",
-                          "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?)?Z?$",
-                          "externalDocs": {
-                            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString"
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "required": ["cropId", "fromDate", "toDate"]
                 },
                 "additionalUsages": { "type": "string" },
                 "cuttingDate": {
@@ -24645,6 +24590,7 @@
                   "archiveReference": { "type": "boolean" },
                   "subPlots": {
                     "minItems": 1,
+                    "maxItems": 100,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -24695,6 +24641,7 @@
                   },
                   "subPlots": {
                     "minItems": 1,
+                    "maxItems": 100,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -25298,6 +25245,7 @@
                   "archiveReference": { "type": "boolean" },
                   "plotIds": {
                     "minItems": 2,
+                    "maxItems": 100,
                     "type": "array",
                     "items": { "type": "string" }
                   },
@@ -25332,6 +25280,7 @@
                   },
                   "plotIds": {
                     "minItems": 2,
+                    "maxItems": 100,
                     "type": "array",
                     "items": { "type": "string" }
                   },
@@ -34578,7 +34527,16 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+              "enum": [
+                "goat",
+                "sheep",
+                "cow",
+                "horse",
+                "donkey",
+                "pig",
+                "deer",
+                "chicken"
+              ]
             }
           }
         },
@@ -34713,7 +34671,16 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+              "enum": [
+                "goat",
+                "sheep",
+                "cow",
+                "horse",
+                "donkey",
+                "pig",
+                "deer",
+                "chicken"
+              ]
             }
           }
         },
@@ -34727,7 +34694,16 @@
       "GetV1AnimalsParameterAnimalTypes": {
         "items": {
           "type": "string",
-          "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+          "enum": [
+            "goat",
+            "sheep",
+            "cow",
+            "horse",
+            "donkey",
+            "pig",
+            "deer",
+            "chicken"
+          ]
         },
         "format": "array (preprocessed)"
       },
@@ -34754,7 +34730,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -34869,7 +34846,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "sex": { "type": "string", "enum": ["male", "female"] },
@@ -34947,7 +34925,16 @@
           "name": { "type": "string" },
           "type": {
             "type": "string",
-            "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+            "enum": [
+              "goat",
+              "sheep",
+              "cow",
+              "horse",
+              "donkey",
+              "pig",
+              "deer",
+              "chicken"
+            ]
           },
           "sex": { "type": "string", "enum": ["male", "female"] },
           "dateOfBirth": {
@@ -35040,7 +35027,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -35134,7 +35122,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "usage": { "type": "string", "enum": ["milk", "other"] },
@@ -35161,7 +35150,16 @@
       },
       "GetV1AnimalsFamilyTreeParameterType": {
         "type": "string",
-        "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+        "enum": [
+          "goat",
+          "sheep",
+          "cow",
+          "horse",
+          "donkey",
+          "pig",
+          "deer",
+          "chicken"
+        ]
       },
       "GetV1AnimalsFamilyTreePositiveResponse": {
         "type": "object",
@@ -35276,7 +35274,16 @@
           "file": { "type": "string", "format": "binary" },
           "type": {
             "type": "string",
-            "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+            "enum": [
+              "goat",
+              "sheep",
+              "cow",
+              "horse",
+              "donkey",
+              "pig",
+              "deer",
+              "chicken"
+            ]
           },
           "skipHeaderRow": { "type": "string" }
         },
@@ -35404,7 +35411,16 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+            "enum": [
+              "goat",
+              "sheep",
+              "cow",
+              "horse",
+              "donkey",
+              "pig",
+              "deer",
+              "chicken"
+            ]
           },
           "rows": {
             "type": "array",
@@ -35466,7 +35482,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "sex": { "type": "string", "enum": ["male", "female"] },
@@ -35544,7 +35561,8 @@
                           "horse",
                           "donkey",
                           "pig",
-                          "deer"
+                          "deer",
+                          "chicken"
                         ]
                       },
                       "sex": { "type": "string", "enum": ["male", "female"] },
@@ -35632,7 +35650,8 @@
                           "horse",
                           "donkey",
                           "pig",
-                          "deer"
+                          "deer",
+                          "chicken"
                         ]
                       },
                       "sex": { "type": "string", "enum": ["male", "female"] },
@@ -35720,7 +35739,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -35806,7 +35826,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -36108,7 +36129,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "sex": { "type": "string", "enum": ["male", "female"] },
@@ -36186,7 +36208,16 @@
           "name": { "type": "string" },
           "type": {
             "type": "string",
-            "enum": ["goat", "sheep", "cow", "horse", "donkey", "pig", "deer"]
+            "enum": [
+              "goat",
+              "sheep",
+              "cow",
+              "horse",
+              "donkey",
+              "pig",
+              "deer",
+              "chicken"
+            ]
           },
           "sex": { "type": "string", "enum": ["male", "female"] },
           "dateOfBirth": {
@@ -36268,7 +36299,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -37550,7 +37582,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "earTagNumber": { "type": ["string", "null"] }
@@ -37615,7 +37648,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "gestationDays": { "type": "number" },
@@ -37653,7 +37687,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "gestationDays": { "type": "number" },
@@ -37688,7 +37723,8 @@
                     "horse",
                     "donkey",
                     "pig",
-                    "deer"
+                    "deer",
+                    "chicken"
                   ]
                 },
                 "gestationDays": {
@@ -38028,7 +38064,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -38139,7 +38176,8 @@
                           "horse",
                           "donkey",
                           "pig",
-                          "deer"
+                          "deer",
+                          "chicken"
                         ]
                       },
                       "additionalProperties": { "type": "number" }
@@ -38199,7 +38237,8 @@
                               "horse",
                               "donkey",
                               "pig",
-                              "deer"
+                              "deer",
+                              "chicken"
                             ]
                           },
                           "sex": {
@@ -38593,7 +38632,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -39739,7 +39779,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "sex": { "type": "string", "enum": ["male", "female"] },
@@ -39980,7 +40021,8 @@
                               "horse",
                               "donkey",
                               "pig",
-                              "deer"
+                              "deer",
+                              "chicken"
                             ]
                           },
                           "doseUnit": {
@@ -40087,7 +40129,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "doseUnit": {
@@ -40178,7 +40221,8 @@
                     "horse",
                     "donkey",
                     "pig",
-                    "deer"
+                    "deer",
+                    "chicken"
                   ]
                 },
                 "doseValue": { "type": "number", "exclusiveMinimum": 0 },
@@ -40264,7 +40308,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "doseUnit": {
@@ -40362,7 +40407,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "doseUnit": {
@@ -40452,7 +40498,8 @@
                     "horse",
                     "donkey",
                     "pig",
-                    "deer"
+                    "deer",
+                    "chicken"
                   ]
                 },
                 "doseValue": { "type": "number", "exclusiveMinimum": 0 },
@@ -40585,7 +40632,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "treatment": {
@@ -41070,7 +41118,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "treatment": {
@@ -41498,6 +41547,7 @@
           },
           "animals": {
             "minItems": 1,
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -41513,6 +41563,7 @@
             }
           },
           "fecSamples": {
+            "maxItems": 200,
             "type": "array",
             "items": {
               "type": "object",
@@ -41520,10 +41571,12 @@
                 "label": { "type": ["string", "null"] },
                 "animalIds": {
                   "minItems": 1,
+                  "maxItems": 10000,
                   "type": "array",
                   "items": { "type": "string" }
                 },
                 "results": {
+                  "maxItems": 50,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -41636,7 +41689,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "treatment": {
@@ -42096,7 +42150,8 @@
                   "horse",
                   "donkey",
                   "pig",
-                  "deer"
+                  "deer",
+                  "chicken"
                 ]
               },
               "treatment": {
@@ -42524,6 +42579,7 @@
           },
           "animals": {
             "minItems": 1,
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -42539,6 +42595,7 @@
             }
           },
           "fecSamples": {
+            "maxItems": 200,
             "type": "array",
             "items": {
               "type": "object",
@@ -42546,10 +42603,12 @@
                 "label": { "type": ["string", "null"] },
                 "animalIds": {
                   "minItems": 1,
+                  "maxItems": 10000,
                   "type": "array",
                   "items": { "type": "string" }
                 },
                 "results": {
+                  "maxItems": 50,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -42728,7 +42787,8 @@
                               "horse",
                               "donkey",
                               "pig",
-                              "deer"
+                              "deer",
+                              "chicken"
                             ]
                           },
                           "sex": {
@@ -42829,7 +42889,8 @@
                                   "horse",
                                   "donkey",
                                   "pig",
-                                  "deer"
+                                  "deer",
+                                  "chicken"
                                 ]
                               },
                               "doseUnit": {
@@ -43049,6 +43110,7 @@
         "properties": {
           "animalIds": {
             "minItems": 1,
+            "maxItems": 10000,
             "type": "array",
             "items": { "type": "string" }
           },
@@ -43124,6 +43186,7 @@
           "criticalAntibiotic": { "type": "boolean" },
           "antibiogramAvailable": { "type": "boolean" },
           "animalWeights": {
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -43138,6 +43201,7 @@
             }
           },
           "effectiveDoseOverrides": {
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -43278,7 +43342,8 @@
                         "horse",
                         "donkey",
                         "pig",
-                        "deer"
+                        "deer",
+                        "chicken"
                       ]
                     },
                     "sex": { "type": "string", "enum": ["male", "female"] },
@@ -43373,7 +43438,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "doseUnit": {
@@ -43587,6 +43653,7 @@
         "properties": {
           "animalIds": {
             "minItems": 1,
+            "maxItems": 10000,
             "type": "array",
             "items": { "type": "string" }
           },
@@ -43662,6 +43729,7 @@
           "criticalAntibiotic": { "type": "boolean" },
           "antibiogramAvailable": { "type": "boolean" },
           "animalWeights": {
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -43676,6 +43744,7 @@
             }
           },
           "effectiveDoseOverrides": {
+            "maxItems": 10000,
             "type": "array",
             "items": {
               "type": "object",
@@ -43811,6 +43880,7 @@
           },
           "labels": {
             "default": [],
+            "maxItems": 50,
             "type": "array",
             "items": { "type": "string" }
           }
@@ -43939,7 +44009,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "sex": { "type": "string", "enum": ["male", "female"] },
@@ -44155,6 +44226,7 @@
           },
           "labels": {
             "default": [],
+            "maxItems": 50,
             "type": "array",
             "items": { "type": "string" }
           }
@@ -44225,7 +44297,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "sex": { "type": "string", "enum": ["male", "female"] },
@@ -46555,7 +46628,8 @@
                             "horse",
                             "donkey",
                             "pig",
-                            "deer"
+                            "deer",
+                            "chicken"
                           ]
                         },
                         "sex": { "type": "string", "enum": ["male", "female"] },
@@ -46953,7 +47027,8 @@
                       "horse",
                       "donkey",
                       "pig",
-                      "deer"
+                      "deer",
+                      "chicken"
                     ]
                   },
                   "sex": { "type": "string", "enum": ["male", "female"] },
@@ -48109,6 +48184,7 @@
           },
           "translations": {
             "minItems": 1,
+            "maxItems": 10,
             "type": "array",
             "items": {
               "type": "object",
@@ -48123,7 +48199,11 @@
               "required": ["locale", "title", "body"]
             }
           },
-          "tagIds": { "type": "array", "items": { "type": "string" } }
+          "tagIds": {
+            "maxItems": 50,
+            "type": "array",
+            "items": { "type": "string" }
+          }
         },
         "required": ["categoryId", "translations"]
       },
@@ -48550,6 +48630,7 @@
         "type": "object",
         "properties": {
           "translations": {
+            "maxItems": 10,
             "type": "array",
             "items": {
               "type": "object",
@@ -49231,6 +49312,7 @@
             "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
           },
           "translations": {
+            "maxItems": 10,
             "type": "array",
             "items": {
               "type": "object",
@@ -49245,7 +49327,11 @@
               "required": ["locale", "title", "body"]
             }
           },
-          "tagIds": { "type": "array", "items": { "type": "string" } }
+          "tagIds": {
+            "maxItems": 50,
+            "type": "array",
+            "items": { "type": "string" }
+          }
         },
         "required": []
       },
@@ -49411,6 +49497,7 @@
         "properties": {
           "translations": {
             "minItems": 1,
+            "maxItems": 10,
             "type": "array",
             "items": {
               "type": "object",
@@ -50620,6 +50707,7 @@
           },
           "translations": {
             "minItems": 1,
+            "maxItems": 10,
             "type": "array",
             "items": {
               "type": "object",
@@ -50928,6 +51016,7 @@
           "description": { "type": "string" },
           "labels": {
             "default": [],
+            "maxItems": 50,
             "type": "array",
             "items": { "type": "string" }
           },
@@ -50955,6 +51044,7 @@
                 "maximum": 9007199254740991
               },
               "byWeekday": {
+                "maxItems": 7,
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -50985,6 +51075,7 @@
           },
           "links": {
             "default": [],
+            "maxItems": 50,
             "type": "array",
             "items": {
               "type": "object",
@@ -51008,6 +51099,7 @@
             }
           },
           "checklistItems": {
+            "maxItems": 200,
             "type": "array",
             "items": {
               "type": "object",
@@ -51320,7 +51412,11 @@
         "properties": {
           "name": { "type": "string", "minLength": 1 },
           "description": { "type": "string" },
-          "labels": { "type": "array", "items": { "type": "string" } },
+          "labels": {
+            "maxItems": 50,
+            "type": "array",
+            "items": { "type": "string" }
+          },
           "assigneeId": { "type": ["string", "null"] },
           "dueDate": {
             "description": "YYYY-MM-DDTHH:mm:ss.sssZ",
@@ -51346,6 +51442,7 @@
                 "maximum": 9007199254740991
               },
               "byWeekday": {
+                "maxItems": 7,
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -51375,6 +51472,7 @@
             "required": ["frequency"]
           },
           "links": {
+            "maxItems": 50,
             "type": "array",
             "items": {
               "type": "object",
@@ -51398,6 +51496,7 @@
             }
           },
           "checklistItems": {
+            "maxItems": 200,
             "type": "array",
             "items": {
               "type": "object",

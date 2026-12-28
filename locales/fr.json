@@ -1099,7 +1099,8 @@
       "horse": "Cheval",
       "donkey": "Âne",
       "pig": "Cochon",
-      "deer": "Cerf"
+      "deer": "Cerf",
+      "chicken": "Poule"
     },
     "animal_types_plural": {
       "goat": "Chèvres",
@@ -1108,7 +1109,8 @@
       "horse": "Chevaux",
       "donkey": "Ânes",
       "pig": "Cochons",
-      "deer": "Cerfs"
+      "deer": "Cerfs",
+      "chicken": "Poules"
     },
     "sex": {
       "male": "Mâle",
@@ -1828,7 +1830,8 @@
       "horse": "En chaleur",
       "donkey": "En chaleur",
       "pig": "En chaleur",
-      "deer": "En chaleur"
+      "deer": "En chaleur",
+      "chicken": "Couveuse"
     },
     "amount": "Quantité",
     "conception_failed": "Non fécondée",

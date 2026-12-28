@@ -4487,7 +4487,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             count: number;
           }[];
           bySex: {
@@ -4601,7 +4602,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             count: number;
           }[];
         };
@@ -5402,34 +5404,6 @@ export interface components {
         name: string;
         localId?: string;
         usage?: number;
-        cropRotation?: {
-          cropId: string;
-          /**
-           * Format: date-time
-           * @description YYYY-MM-DDTHH:mm:ss.sssZ
-           */
-          fromDate: string;
-          /**
-           * Format: date-time
-           * @description YYYY-MM-DDTHH:mm:ss.sssZ
-           */
-          toDate: string;
-          usage?: number | null;
-          /**
-           * Format: date-time
-           * @description YYYY-MM-DDTHH:mm:ss.sssZ
-           */
-          sowingDate?: string;
-          recurrence?: {
-            /** @default 1 */
-            interval: number;
-            /**
-             * Format: date-time
-             * @description YYYY-MM-DDTHH:mm:ss.sssZ
-             */
-            until?: string;
-          };
-        };
         additionalUsages?: string;
         /**
          * Format: date-time
@@ -10489,6 +10463,7 @@ export interface components {
         | "donkey"
         | "pig"
         | "deer"
+        | "chicken"
       )[];
     };
     PostV1ReportsOutdoorjournalDownloadPositiveResponse: {
@@ -10559,6 +10534,7 @@ export interface components {
         | "donkey"
         | "pig"
         | "deer"
+        | "chicken"
       )[];
     };
     /** Format: array (preprocessed) */
@@ -10570,7 +10546,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -10621,7 +10605,15 @@ export interface components {
         farmId: string;
         name: string;
         /** @enum {string} */
-        type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+        type:
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | "chicken";
         /** @enum {string} */
         sex: "male" | "female";
         /**
@@ -10657,7 +10649,15 @@ export interface components {
     PostV1AnimalsRequestBody: {
       name: string;
       /** @enum {string} */
-      type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+      type:
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
+        | "chicken";
       /** @enum {string} */
       sex: "male" | "female";
       /**
@@ -10700,7 +10700,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -10739,7 +10747,15 @@ export interface components {
       animalIds: string[];
       data: {
         /** @enum {string} */
-        type?: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+        type?:
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | "chicken";
         /** @enum {string} */
         usage?: "milk" | "other";
         registered?: boolean;
@@ -10762,7 +10778,8 @@ export interface components {
       | "horse"
       | "donkey"
       | "pig"
-      | "deer";
+      | "deer"
+      | "chicken";
     GetV1AnimalsFamilyTreePositiveResponse: {
       data: {
         nodes: {
@@ -10810,7 +10827,15 @@ export interface components {
       /** Format: binary */
       file: string;
       /** @enum {string} */
-      type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+      type:
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
+        | "chicken";
       skipHeaderRow?: string;
     };
     PostV1AnimalsImportPreviewPositiveResponse: {
@@ -10862,7 +10887,15 @@ export interface components {
     };
     PostV1AnimalsImportCommitRequestBody: {
       /** @enum {string} */
-      type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+      type:
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
+        | "chicken";
       rows: {
         earTagNumber?: string | null;
         earTagId?: string | null;
@@ -10894,7 +10927,15 @@ export interface components {
         farmId: string;
         name: string;
         /** @enum {string} */
-        type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+        type:
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | "chicken";
         /** @enum {string} */
         sex: "male" | "female";
         /**
@@ -10939,7 +10980,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -10976,7 +11025,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -11013,7 +11070,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -11050,7 +11115,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -11192,7 +11265,15 @@ export interface components {
         farmId: string;
         name: string;
         /** @enum {string} */
-        type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+        type:
+          | "goat"
+          | "sheep"
+          | "cow"
+          | "horse"
+          | "donkey"
+          | "pig"
+          | "deer"
+          | "chicken";
         /** @enum {string} */
         sex: "male" | "female";
         /**
@@ -11228,7 +11309,15 @@ export interface components {
     PatchV1AnimalsByIdAnimalIdRequestBody: {
       name?: string;
       /** @enum {string} */
-      type?: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+      type?:
+        | "goat"
+        | "sheep"
+        | "cow"
+        | "horse"
+        | "donkey"
+        | "pig"
+        | "deer"
+        | "chicken";
       /** @enum {string} */
       sex?: "male" | "female";
       /**
@@ -11270,7 +11359,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -11867,7 +11964,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             earTagNumber: string | null;
           };
           sire: {
@@ -11888,7 +11986,8 @@ export interface components {
             | "horse"
             | "donkey"
             | "pig"
-            | "deer";
+            | "deer"
+            | "chicken";
           gestationDays: number;
           isDefault: boolean;
         }[];
@@ -11905,7 +12004,8 @@ export interface components {
             | "horse"
             | "donkey"
             | "pig"
-            | "deer";
+            | "deer"
+            | "chicken";
           gestationDays: number;
           isDefault: boolean;
         }[];
@@ -11921,7 +12021,8 @@ export interface components {
           | "horse"
           | "donkey"
           | "pig"
-          | "deer";
+          | "deer"
+          | "chicken";
         gestationDays: number | null;
       }[];
     };
@@ -12073,7 +12174,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -12148,7 +12257,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -12309,7 +12419,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -12809,7 +12927,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -12911,7 +13030,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             doseUnit:
               | "tablet"
@@ -12954,7 +13074,8 @@ export interface components {
             | "horse"
             | "donkey"
             | "pig"
-            | "deer";
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -12991,7 +13112,8 @@ export interface components {
           | "horse"
           | "donkey"
           | "pig"
-          | "deer";
+          | "deer"
+          | "chicken";
         doseValue: number;
         /** @enum {string} */
         doseUnit:
@@ -13031,7 +13153,8 @@ export interface components {
             | "horse"
             | "donkey"
             | "pig"
-            | "deer";
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -13072,7 +13195,8 @@ export interface components {
             | "horse"
             | "donkey"
             | "pig"
-            | "deer";
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           doseUnit:
             | "tablet"
@@ -13107,7 +13231,8 @@ export interface components {
           | "horse"
           | "donkey"
           | "pig"
-          | "deer";
+          | "deer"
+          | "chicken";
         doseValue: number;
         /** @enum {string} */
         doseUnit:
@@ -13172,6 +13297,7 @@ export interface components {
             | "donkey"
             | "pig"
             | "deer"
+            | "chicken"
             | null;
           treatment: {
             id: string;
@@ -13391,6 +13517,7 @@ export interface components {
           | "donkey"
           | "pig"
           | "deer"
+          | "chicken"
           | null;
         treatment: {
           id: string;
@@ -13658,6 +13785,7 @@ export interface components {
           | "donkey"
           | "pig"
           | "deer"
+          | "chicken"
           | null;
         treatment: {
           id: string;
@@ -13875,6 +14003,7 @@ export interface components {
           | "donkey"
           | "pig"
           | "deer"
+          | "chicken"
           | null;
         treatment: {
           id: string;
@@ -14175,7 +14304,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -14226,7 +14356,8 @@ export interface components {
                 | "horse"
                 | "donkey"
                 | "pig"
-                | "deer";
+                | "deer"
+                | "chicken";
               /** @enum {string|null} */
               doseUnit:
                 | "tablet"
@@ -14436,7 +14567,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**
@@ -14487,7 +14626,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string|null} */
             doseUnit:
               | "tablet"
@@ -14745,7 +14885,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -14865,7 +15006,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -15839,7 +15981,8 @@ export interface components {
               | "horse"
               | "donkey"
               | "pig"
-              | "deer";
+              | "deer"
+              | "chicken";
             /** @enum {string} */
             sex: "male" | "female";
             /**
@@ -16010,7 +16153,15 @@ export interface components {
           farmId: string;
           name: string;
           /** @enum {string} */
-          type: "goat" | "sheep" | "cow" | "horse" | "donkey" | "pig" | "deer";
+          type:
+            | "goat"
+            | "sheep"
+            | "cow"
+            | "horse"
+            | "donkey"
+            | "pig"
+            | "deer"
+            | "chicken";
           /** @enum {string} */
           sex: "male" | "female";
           /**

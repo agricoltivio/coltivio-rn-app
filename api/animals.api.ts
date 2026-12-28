@@ -20,6 +20,7 @@ export const ANIMAL_TYPES = [
   "donkey",
   "pig",
   "deer",
+  "chicken",
 ] as const satisfies readonly AnimalType[];
 
 // Fails to compile when the API adds an animal type that is missing above, so no list
