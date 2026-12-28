@@ -161,7 +161,17 @@ export default ({ config }) => {
           },
         },
       ],
-      "@maplibre/maplibre-react-native",
+      [
+        "@maplibre/maplibre-react-native",
+        {
+          // MapLibre Android 13.7.1+ closes the renderer's mailbox when the map view is detached
+          // (maplibre-native #4686). With 13.6.1 (the default of maplibre-react-native 11.5),
+          // a feature state change while another screen covers the map got lost and the next
+          // tap on the map froze the app (rn-app #239). Remove once maplibre-react-native
+          // ships 13.7.1 or newer by default.
+          android: { nativeVersion: "13.8.1" },
+        },
+      ],
       "./plugins/withOptionalPortraitFeature",
     ],
     extra: {
