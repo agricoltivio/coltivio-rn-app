@@ -3,6 +3,7 @@ import {
   GeoSpatials,
   splitMultiPolygonByLine,
   cutPolygonFromMultiPolygon,
+  areaLabelPlacement,
 } from "./geo-spatials";
 import * as turf from "@turf/turf";
 
@@ -381,5 +382,119 @@ describe("splitMultiPolygonByLine robustness", () => {
       ],
     };
     expect(() => splitMultiPolygonByLine(FIELD, line)).not.toThrow();
+  });
+});
+
+describe("areaLabelPlacement", () => {
+  // Big square [0,0]→[10,10] and a far-away small square [100,0]→[101,1]
+  const bigAndSmall: GeoJSON.MultiPolygon = {
+    type: "MultiPolygon",
+    coordinates: [
+      [
+        [
+          [0, 0],
+          [10, 0],
+          [10, 10],
+          [0, 10],
+          [0, 0],
+        ],
+      ],
+      [
+        [
+          [100, 0],
+          [101, 0],
+          [101, 1],
+          [100, 1],
+          [100, 0],
+        ],
+      ],
+    ],
+  };
+
+  function placementOf(geometry: GeoJSON.MultiPolygon) {
+    const placement = areaLabelPlacement(geometry);
+    if (!placement) throw new Error("expected a label placement");
+    return placement;
+  }
+
+  test("places the label in the largest part, not between the parts", () => {
+    const { point } = placementOf(bigAndSmall);
+    expect(point.coordinates[0]).toBeCloseTo(5, 0);
+    expect(point.coordinates[1]).toBeCloseTo(5, 0);
+  });
+
+  test("returns the area of all parts", () => {
+    const { area } = placementOf(bigAndSmall);
+    expect(area).toBeCloseTo(turf.area(bigAndSmall), 0);
+  });
+
+  test("handles a single part", () => {
+    const { point } = placementOf(UNIT_SQUARE);
+    expect(point.coordinates[0]).toBeCloseTo(0.5, 2);
+    expect(point.coordinates[1]).toBeCloseTo(0.5, 2);
+  });
+
+  test("returns null for an area without parts", () => {
+    expect(
+      areaLabelPlacement({ type: "MultiPolygon", coordinates: [] }),
+    ).toBeNull();
+  });
+
+  test("keeps the label out of a hole in the middle", () => {
+    // Square [0,0]→[10,10] with a hole [2,2]→[8,8]: the centre (5,5) lies in the hole
+    const withHole: GeoJSON.MultiPolygon = {
+      type: "MultiPolygon",
+      coordinates: [
+        [
+          [
+            [0, 0],
+            [10, 0],
+            [10, 10],
+            [0, 10],
+            [0, 0],
+          ],
+          [
+            [2, 2],
+            [2, 8],
+            [8, 8],
+            [8, 2],
+            [2, 2],
+          ],
+        ],
+      ],
+    };
+    const { point } = placementOf(withHole);
+    expect(
+      turf.booleanPointInPolygon(
+        point,
+        turf.multiPolygon(withHole.coordinates),
+      ),
+    ).toBe(true);
+  });
+
+  test("keeps the label inside a U-shape", () => {
+    // U open to the north: the centre of mass falls in the gap between the arms
+    const uShape: GeoJSON.MultiPolygon = {
+      type: "MultiPolygon",
+      coordinates: [
+        [
+          [
+            [0, 0],
+            [10, 0],
+            [10, 10],
+            [9, 10],
+            [9, 1],
+            [1, 1],
+            [1, 10],
+            [0, 10],
+            [0, 0],
+          ],
+        ],
+      ],
+    };
+    const { point } = placementOf(uShape);
+    expect(
+      turf.booleanPointInPolygon(point, turf.multiPolygon(uShape.coordinates)),
+    ).toBe(true);
   });
 });
