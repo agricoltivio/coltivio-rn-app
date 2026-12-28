@@ -92,13 +92,16 @@ export function PlotsLayer({
     if (!showZoomLabels) return { type: "FeatureCollection", features: [] };
     return {
       type: "FeatureCollection",
-      features: plots.map((plot) => {
-        const { point, area } = areaLabelPlacement(plot.geometry);
-        return {
-          type: "Feature" as const,
-          properties: { name: plot.name, area },
-          geometry: point,
-        };
+      features: plots.flatMap((plot): GeoJSON.Feature[] => {
+        const placement = areaLabelPlacement(plot.geometry);
+        if (!placement) return [];
+        return [
+          {
+            type: "Feature",
+            properties: { name: plot.name, area: placement.area },
+            geometry: placement.point,
+          },
+        ];
       }),
     };
   }, [plots, showZoomLabels]);

@@ -59,13 +59,16 @@ export function MeadowsLayer({
   const labelCollection = useMemo(
     (): GeoJSON.FeatureCollection => ({
       type: "FeatureCollection",
-      features: visibleMeadows.map((meadow) => {
-        const { point, area } = areaLabelPlacement(meadow.geometry);
-        return {
-          type: "Feature",
-          properties: { name: meadow.name, area },
-          geometry: point,
-        };
+      features: visibleMeadows.flatMap((meadow): GeoJSON.Feature[] => {
+        const placement = areaLabelPlacement(meadow.geometry);
+        if (!placement) return [];
+        return [
+          {
+            type: "Feature",
+            properties: { name: meadow.name, area: placement.area },
+            geometry: placement.point,
+          },
+        ];
       }),
     }),
     [visibleMeadows],

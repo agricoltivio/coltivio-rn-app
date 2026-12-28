@@ -64,13 +64,16 @@ export function ArchivedAreasLayer({
   const labelCollection = useMemo(
     (): GeoJSON.FeatureCollection => ({
       type: "FeatureCollection",
-      features: [...plots, ...meadows].map((area) => {
-        const { point, area: totalArea } = areaLabelPlacement(area.geometry);
-        return {
-          type: "Feature",
-          properties: { name: area.name, area: totalArea },
-          geometry: point,
-        };
+      features: [...plots, ...meadows].flatMap((area): GeoJSON.Feature[] => {
+        const placement = areaLabelPlacement(area.geometry);
+        if (!placement) return [];
+        return [
+          {
+            type: "Feature",
+            properties: { name: area.name, area: placement.area },
+            geometry: placement.point,
+          },
+        ];
       }),
     }),
     [plots, meadows],
