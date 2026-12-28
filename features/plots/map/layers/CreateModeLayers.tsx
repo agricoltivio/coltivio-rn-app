@@ -109,13 +109,20 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
 
     function handleParcelPress(event: {
       stopPropagation(): void;
-      nativeEvent: { features: GeoJSON.Feature[] };
+      nativeEvent: { features: GeoJSON.Feature[]; lngLat: LngLat };
     }) {
       event.stopPropagation();
-      const feature = event.nativeEvent.features[0];
-      const parcelId = feature?.properties?.id;
-      if (typeof parcelId !== "number") return;
-      const parcel = nearbyParcels.find((p) => p.id === parcelId);
+      // The native hit test has a few pixels of tolerance, so near a border it can report the
+      // neighbouring parcel: the parcel that contains the tap point wins. The native hit only
+      // counts when the tap is just outside every parcel.
+      const tapPoint = turf.point(event.nativeEvent.lngLat);
+      const nativeHitId = event.nativeEvent.features[0]?.properties?.id;
+      const parcel =
+        nearbyParcels.find(
+          (candidate) =>
+            candidate.geometry.coordinates.length > 0 &&
+            turf.booleanPointInPolygon(tapPoint, candidate.geometry),
+        ) ?? nearbyParcels.find((candidate) => candidate.id === nativeHitId);
       if (!parcel) return;
 
       const geometry = parcel.geometry;
