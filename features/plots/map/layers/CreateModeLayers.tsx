@@ -109,28 +109,28 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
 
     function handleParcelPress(event: {
       stopPropagation(): void;
-      nativeEvent: { features: GeoJSON.Feature[] };
+      nativeEvent: { features: GeoJSON.Feature[]; lngLat: LngLat };
     }) {
       event.stopPropagation();
-      const feature = event.nativeEvent.features[0];
-      const parcelId = feature?.properties?.id;
-      if (typeof parcelId !== "number") return;
-      const parcel = nearbyParcels.find((p) => p.id === parcelId);
+      // The native hit test has a few pixels of tolerance, so near a border it can report the
+      // neighbouring parcel: the parcel that contains the tap point wins. The native hit only
+      // counts when the tap is just outside every parcel.
+      const tapPoint = turf.point(event.nativeEvent.lngLat);
+      const nativeHitId = event.nativeEvent.features[0]?.properties?.id;
+      const parcel =
+        nearbyParcels.find(
+          (candidate) =>
+            candidate.geometry.coordinates.length > 0 &&
+            turf.booleanPointInPolygon(tapPoint, candidate.geometry),
+        ) ?? nearbyParcels.find((candidate) => candidate.id === nativeHitId);
       if (!parcel) return;
 
       const geometry = parcel.geometry;
 
-      // loadCoordinates synchronously triggers onDrawingComplete below, which dispatches its
-      // own (bare) SET_CREATE_POLYGON + SET_CREATE_ACTION. Dispatch our richer polygon (with
-      // usage/localId/cuttingDate from the registry) afterwards so it applies last and wins.
-      const outerRing = geometry.coordinates[0]?.[0];
-      if (outerRing && outerRing.length >= 4) {
-        const coords: LngLat[] = outerRing
-          .slice(0, -1)
-          .map((c) => [c[0], c[1]] as LngLat);
-        drawingRef.current?.loadCoordinates(coords);
-      }
-
+      // The parcel is taken over unchanged, with all its parts and holes: it's shown as a
+      // preview and confirmed as is. Vertex editing only handles one outline, so editing here
+      // would drop the other parts of multi-part parcels; changes are made afterwards with
+      // "Adjust", which edits multi-part plots part by part.
       const centroid = turf.centroid(geometry);
       dispatch({
         type: "SET_CREATE_POLYGON",
@@ -143,7 +143,7 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
           cuttingDate: parcel.cuttingDate ?? undefined,
         },
       });
-      dispatch({ type: "SET_CREATE_ACTION", action: "edit" });
+      dispatch({ type: "SET_CREATE_ACTION", action: "select" });
     }
 
     // Info card for new polygon — shown in select and edit modes
@@ -255,19 +255,6 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
       dispatch({ type: "SET_CREATE_ACTION", action: "edit" });
     }
 
-    function onSelectPolygon() {
-      if (drawingAction === "select" && newPolygon) {
-        // Load the polygon back for editing
-        const outerRing = newPolygon.geometry.coordinates[0]?.[0];
-        if (!outerRing || outerRing.length < 4) return;
-        const coords: LngLat[] = outerRing
-          .slice(0, -1)
-          .map((c) => [c[0], c[1]] as LngLat);
-        drawingRef.current?.loadCoordinates(coords);
-        dispatch({ type: "SET_CREATE_ACTION", action: "edit" });
-      }
-    }
-
     return (
       <>
         {/* Background: existing plots; tappable when building a meadow from plots */}
@@ -351,14 +338,10 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
           </GeoJSONSource>
         )}
 
-        {/* New polygon preview in select mode */}
+        {/* Preview of the picked parcel, confirmed as is */}
         {newPolygon && drawingAction === "select" ? (
           <>
-            <GeoJSONSource
-              id="create-preview"
-              data={newPolygonData}
-              onPress={onSelectPolygon}
-            >
+            <GeoJSONSource id="create-preview" data={newPolygonData}>
               <Layer
                 type="fill"
                 id="create-preview-fill"
@@ -370,9 +353,10 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
               <Layer
                 type="line"
                 id="create-preview-stroke"
+                // Same outline as a selected plot, so the picked parcel stands out from the plots
                 paint={{
-                  "line-color": "white",
-                  "line-width": theme.map.defaultStrokeWidth,
+                  "line-color": theme.colors.warning,
+                  "line-width": 3,
                 }}
               />
             </GeoJSONSource>
@@ -419,11 +403,8 @@ export const CreateModeLayers = forwardRef<CreateModeLayersHandle>(
           </GeoJSONSource>
         )}
 
-        {/* Drawing overlay for draw/edit modes. Also mounted (inert) during "parcel" browsing
-            so drawingRef is already live when a parcel is tapped and loadCoordinates is called. */}
-        {(drawingAction === "draw" ||
-          drawingAction === "edit" ||
-          drawingAction === "parcel") && (
+        {/* Drawing overlay for draw/edit modes */}
+        {(drawingAction === "draw" || drawingAction === "edit") && (
           <DrawingOverlay
             ref={drawingRef}
             mode={drawingAction === "edit" ? "edit" : "draw-polygon"}
