@@ -1282,6 +1282,7 @@
       "select_action_title": "Sélectionner l'action",
       "action_set_type": "Définir le type d'animal",
       "action_set_death": "Enregistrer le décès",
+      "action_set_death_reason": "Définir la cause du décès",
       "action_set_registered": "Marquer comme déclaré",
       "action_set_usage": "Définir l'utilisation",
       "action_delete": "Supprimer",
