@@ -19,7 +19,13 @@ import { BatchEditActionScreenProps } from "./navigation/animals-routes";
 import { confirmDelete } from "@/utils/confirmDelete";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
 
-type ActionType = "type" | "death" | "registered" | "usage" | "delete";
+type ActionType =
+  | "type"
+  | "death"
+  | "deathReason"
+  | "registered"
+  | "usage"
+  | "delete";
 
 type FormValues = {
   action: ActionType;
@@ -95,6 +101,12 @@ export function BatchEditActionScreen({
           deathReason: values.deathReason as "died" | "slaughtered",
         },
       });
+    } else if (values.action === "deathReason") {
+      // Only the reason, so each animal keeps its own date of death (e.g. from a TVD import)
+      batchUpdate.mutate({
+        animalIds,
+        data: { deathReason: values.deathReason as "died" | "slaughtered" },
+      });
     } else if (values.action === "registered") {
       batchUpdate.mutate({
         animalIds,
@@ -111,6 +123,10 @@ export function BatchEditActionScreen({
   const actionData = [
     { label: t("animals.batch_edit.action_set_type"), value: "type" },
     { label: t("animals.batch_edit.action_set_death"), value: "death" },
+    {
+      label: t("animals.batch_edit.action_set_death_reason"),
+      value: "deathReason",
+    },
     {
       label: t("animals.batch_edit.action_set_registered"),
       value: "registered",
@@ -228,6 +244,22 @@ export function BatchEditActionScreen({
                 error={errors.deathReason?.message}
               />
             </>
+          )}
+
+          {selectedAction === "deathReason" && (
+            <RHSelect
+              name="deathReason"
+              control={control}
+              label={t("animals.death_reason")}
+              data={deathReasonData}
+              rules={{
+                required: {
+                  value: true,
+                  message: t("forms.validation.required"),
+                },
+              }}
+              error={errors.deathReason?.message}
+            />
           )}
 
           {selectedAction === "registered" && (

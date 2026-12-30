@@ -1282,6 +1282,7 @@
       "select_action_title": "Seleziona l'azione",
       "action_set_type": "Imposta tipo di animale",
       "action_set_death": "Registra decesso",
+      "action_set_death_reason": "Imposta causa del decesso",
       "action_set_registered": "Segna come registrato",
       "action_set_usage": "Imposta l'utilizzo",
       "action_delete": "Elimina",

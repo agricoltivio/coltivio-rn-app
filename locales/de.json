@@ -1232,6 +1232,7 @@
       "select_action_title": "Bearbeitung auswählen",
       "action_set_type": "Tierart setzen",
       "action_set_death": "Tod erfassen",
+      "action_set_death_reason": "Todesursache setzen",
       "action_set_registered": "Als gemeldet markieren",
       "action_set_usage": "Nutzung setzen",
       "action_delete": "Löschen",

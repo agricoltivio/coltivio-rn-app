@@ -1275,6 +1275,7 @@
       "select_action_title": "Select action",
       "action_set_type": "Set animal type",
       "action_set_death": "Record death",
+      "action_set_death_reason": "Set cause of death",
       "action_set_registered": "Mark as registered",
       "action_set_usage": "Set usage",
       "action_delete": "Delete",
