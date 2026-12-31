@@ -25,7 +25,13 @@ type DoseUnit =
   | "g"
   | "ml"
   | "drop";
-type DosePerUnit = "kg" | "animal" | "day" | "total_amount";
+type DosePerUnit =
+  | "kg"
+  | "ten_kg"
+  | "hundred_kg"
+  | "animal"
+  | "day"
+  | "total_amount";
 
 interface DefinitionFormValues {
   animalType: AnimalType;
@@ -49,7 +55,14 @@ const DOSE_UNITS: DoseUnit[] = [
   "drop",
 ];
 
-const DOSE_PER_UNITS: DosePerUnit[] = ["animal", "kg", "day", "total_amount"];
+const DOSE_PER_UNITS: DosePerUnit[] = [
+  "animal",
+  "kg",
+  "ten_kg",
+  "hundred_kg",
+  "day",
+  "total_amount",
+];
 
 // Adds a treatment definition to a drug (no animalType param) or edits the one for animalType.
 // The animal type is chosen when adding and fixed afterwards.

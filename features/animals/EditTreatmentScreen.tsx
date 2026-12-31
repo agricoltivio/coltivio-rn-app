@@ -28,6 +28,7 @@ import {
   TreatmentDoseAnimal,
   TreatmentEffectiveDoseInputs,
   treatmentAnimalDosePayload,
+  isWeightDosePerUnit,
 } from "./TreatmentAnimalDoses";
 import { DrugProposalInputs, proposeDrugValues } from "./treatmentDrugProposal";
 import { EditTreatmentScreenProps } from "./navigation/animals-routes";
@@ -48,7 +49,13 @@ type DoseUnit =
   | "g"
   | "ml"
   | "drop";
-type DosePerUnit = "kg" | "animal" | "day" | "total_amount";
+type DosePerUnit =
+  | "kg"
+  | "ten_kg"
+  | "hundred_kg"
+  | "animal"
+  | "day"
+  | "total_amount";
 
 const DOSE_UNITS: DoseUnit[] = [
   "ml",
@@ -62,7 +69,14 @@ const DOSE_UNITS: DoseUnit[] = [
   "drop",
 ];
 
-const DOSE_PER_UNITS: DosePerUnit[] = ["animal", "kg", "day", "total_amount"];
+const DOSE_PER_UNITS: DosePerUnit[] = [
+  "animal",
+  "kg",
+  "ten_kg",
+  "hundred_kg",
+  "day",
+  "total_amount",
+];
 
 interface TreatmentFormValues {
   withDrug: boolean;
@@ -320,7 +334,7 @@ export function EditTreatmentScreen({
   } = useAnimalWeightsOnDay(
     selectedAnimalIds,
     startDay,
-    drugDosePerUnit === "kg",
+    isWeightDosePerUnit(drugDosePerUnit),
   );
 
   // Asks before leaving with unsaved changes (also changed animals and doses)
@@ -369,10 +383,13 @@ export function EditTreatmentScreen({
     const isManual =
       storedEffectiveDoseValue != null &&
       storedEffectiveDoseValue !==
-        computeEffectiveDoseValue(
-          storedDose?.animalWeightKg ?? null,
-          treatment?.drugDoseValue,
-        );
+        (isWeightDosePerUnit(treatment?.drugDosePerUnit)
+          ? computeEffectiveDoseValue(
+              storedDose?.animalWeightKg ?? null,
+              treatment?.drugDoseValue,
+              treatment.drugDosePerUnit,
+            )
+          : null);
     return {
       id: animal.id,
       name: animal.name,
@@ -417,12 +434,13 @@ export function EditTreatmentScreen({
       isAntibiotic: data.withDrug && data.isAntibiotic,
       criticalAntibiotic: data.withDrug && data.criticalAntibiotic,
       antibiogramAvailable: data.withDrug && data.antibiogramAvailable,
-      // Weight and amount per animal only for per-kg doses, the API stores them as sent
-      ...(data.withDrug && data.drugDosePerUnit === "kg"
+      // Weight and amount per animal only for doses per kg or 100 kg, the API stores them as sent
+      ...(data.withDrug && isWeightDosePerUnit(data.drugDosePerUnit)
         ? treatmentAnimalDosePayload(
             doseAnimals,
             effectiveDoseInputs,
             data.drugDoseValue,
+            data.drugDosePerUnit,
           )
         : { animalWeights: [], effectiveDoseOverrides: [] }),
     });
@@ -478,7 +496,7 @@ export function EditTreatmentScreen({
   // The same goes for selected animals not known yet (newly added ones before the animal list loaded).
   const weightsMissing =
     withDrug &&
-    drugDosePerUnit === "kg" &&
+    isWeightDosePerUnit(drugDosePerUnit) &&
     (doseAnimals.length !== selectedAnimalIds.length ||
       doseAnimals.some((animal) => animal.weightStatus !== "ready"));
   // One treatment covers one animal type. Older treatments with mixed types stay editable as long as
@@ -765,10 +783,11 @@ export function EditTreatmentScreen({
                   </View>
                 )}
 
-                {selectedDrug && drugDosePerUnit === "kg" && (
+                {selectedDrug && isWeightDosePerUnit(drugDosePerUnit) && (
                   <TreatmentAnimalDoses
                     animals={doseAnimals}
                     doseValue={drugDoseValue}
+                    dosePerUnit={drugDosePerUnit}
                     doseUnitLabel={
                       drugDoseUnit ? t(`drugs.dose_units.${drugDoseUnit}`) : ""
                     }

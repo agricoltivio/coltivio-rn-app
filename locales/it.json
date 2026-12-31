@@ -1387,6 +1387,8 @@
     },
     "dose_per_units": {
       "kg": "kg di peso corporeo",
+      "ten_kg": "10 kg di peso corporeo",
+      "hundred_kg": "100 kg di peso corporeo",
       "animal": "Animale",
       "day": "Giorno",
       "total_amount": "Quantità totale"
