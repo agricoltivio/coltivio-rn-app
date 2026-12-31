@@ -87,8 +87,8 @@ export function DrugTreatmentDefinitionScreen({
       }
     >
       <ScrollView showHeaderOnScroll headerTitleOnScroll={title}>
-        <Subtitle>{drug.name}</Subtitle>
         <H2>{title}</H2>
+        <Subtitle style={{ marginTop: theme.spacing.xs }}>{drug.name}</Subtitle>
 
         <View
           style={{
