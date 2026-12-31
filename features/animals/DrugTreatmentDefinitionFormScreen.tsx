@@ -188,8 +188,8 @@ export function DrugTreatmentDefinitionFormScreen({
       }
     >
       <ScrollView showHeaderOnScroll headerTitleOnScroll={title} keyboardAware>
-        <Subtitle>{drug.name}</Subtitle>
         <H2>{title}</H2>
+        <Subtitle style={{ marginTop: theme.spacing.xs }}>{drug.name}</Subtitle>
 
         <View style={{ marginTop: theme.spacing.m, gap: theme.spacing.xs }}>
           {isEdit ? (
