@@ -183,12 +183,15 @@ export function DrugTreatmentDefinitionFormScreen({
     >
       <ScrollView showHeaderOnScroll headerTitleOnScroll={title} keyboardAware>
         <H2>{title}</H2>
-        <Subtitle style={{ marginTop: theme.spacing.xs }}>{drug.name}</Subtitle>
+        <Subtitle style={{ marginTop: theme.spacing.xs }}>
+          {/* When editing, the animal type is fixed and shown next to the drug name */}
+          {isEdit
+            ? `${drug.name} · ${t(`animals.animal_types.${editedAnimalType}`)}`
+            : drug.name}
+        </Subtitle>
 
         <View style={{ marginTop: theme.spacing.m, gap: theme.spacing.xs }}>
-          {isEdit ? (
-            <Subtitle>{t(`animals.animal_types.${editedAnimalType}`)}</Subtitle>
-          ) : (
+          {!isEdit && (
             <RHSelect
               name="animalType"
               control={control}
