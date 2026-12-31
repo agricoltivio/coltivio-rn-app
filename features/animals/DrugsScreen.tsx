@@ -40,7 +40,7 @@ export function DrugsScreen({ navigation }: DrugsScreenProps) {
       <ListItem
         key={drug.id}
         style={{ paddingVertical: 5 }}
-        onPress={() => navigation.navigate("EditDrug", { drugId: drug.id })}
+        onPress={() => navigation.navigate("Drug", { drugId: drug.id })}
       >
         <ListItem.Content>
           <ListItem.Title>{drug.name}</ListItem.Title>

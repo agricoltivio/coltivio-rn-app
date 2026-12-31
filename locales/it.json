@@ -26,7 +26,8 @@
     "retry": "Riprova",
     "remove": "Rimuovi",
     "show_more": "Altro",
-    "show_less": "Meno"
+    "show_less": "Meno",
+    "later": "Più tardi"
   },
   "forms": {
     "optional": "facoltativo",
@@ -122,7 +123,9 @@
     "view_stats": "Cifre",
     "per_unit_amount": "da {{amount}}",
     "average_per_hectare": "Ø per ha",
-    "last_value": "ultimo: {{value}}"
+    "last_value": "ultimo: {{value}}",
+    "yes": "Sì",
+    "no": "No"
   },
   "splash": {
     "tagline": "Da contadini. Per contadini.",
@@ -1393,7 +1396,14 @@
     "organs_waiting_days": "Periodo di attesa organi (giorni)",
     "drug_in_use": "Medicinale in uso",
     "drug_in_use_warning": "Questo medicinale è in uso e non può essere eliminato.",
-    "no_drugs": "Nessun medicinale registrato"
+    "no_drugs": "Nessun medicinale registrato",
+    "edit_drug": "Modifica medicinale",
+    "new_treatment_definition": "Nuova definizione di trattamento",
+    "edit_treatment_definition": "Modifica definizione di trattamento",
+    "dose_summary": "{{value}} {{unit}} per {{per}}",
+    "waiting_days_summary": "Tempi di attesa: latte {{milk}}, carne {{meat}}, organi {{organs}} giorni",
+    "add_definitions_prompt_title": "Aggiungere una definizione di trattamento?",
+    "add_definitions_prompt_message": "Con dosaggio e tempi di attesa per specie, i trattamenti con questo medicinale vengono compilati automaticamente."
   },
   "treatments": {
     "treatments": "Trattamenti",
