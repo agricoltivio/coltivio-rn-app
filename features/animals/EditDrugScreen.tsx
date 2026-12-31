@@ -56,6 +56,7 @@ export function EditDrugScreen({ route, navigation }: EditDrugScreenProps) {
     updateDrugMutation.mutate({
       id: drugId,
       name: data.name,
+      receivedFrom: data.receivedFrom,
       notes: data.notes,
       isAntibiotic: data.isAntibiotic,
       criticalAntibiotic: data.criticalAntibiotic,
