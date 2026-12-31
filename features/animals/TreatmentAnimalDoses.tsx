@@ -24,13 +24,23 @@ export type TreatmentDoseAnimal = {
 // Amounts the user typed, keyed by animal id
 export type TreatmentEffectiveDoseInputs = Record<string, string>;
 
-// Doses given per body weight: per kg or per 100 kg (common for cattle)
-export type WeightDosePerUnit = "kg" | "hundred_kg";
+// Doses given per body weight: per kg, 10 kg or 100 kg (common for cattle)
+export type WeightDosePerUnit = "kg" | "ten_kg" | "hundred_kg";
+
+const WEIGHT_DIVISOR: Record<WeightDosePerUnit, number> = {
+  kg: 1,
+  ten_kg: 10,
+  hundred_kg: 100,
+};
 
 export function isWeightDosePerUnit(
   dosePerUnit: string | null | undefined,
 ): dosePerUnit is WeightDosePerUnit {
-  return dosePerUnit === "kg" || dosePerUnit === "hundred_kg";
+  return (
+    dosePerUnit === "kg" ||
+    dosePerUnit === "ten_kg" ||
+    dosePerUnit === "hundred_kg"
+  );
 }
 
 export function computeEffectiveDoseValue(
@@ -41,9 +51,10 @@ export function computeEffectiveDoseValue(
   const parsedDoseValue =
     typeof doseValue === "number" ? doseValue : parseFloat(doseValue ?? "");
   if (weightKg == null || !Number.isFinite(parsedDoseValue)) return null;
-  const weightDivisor = dosePerUnit === "hundred_kg" ? 100 : 1;
   return (
-    Math.round(((weightKg * parsedDoseValue) / weightDivisor) * 1000) / 1000
+    Math.round(
+      ((weightKg * parsedDoseValue) / WEIGHT_DIVISOR[dosePerUnit]) * 1000,
+    ) / 1000
   );
 }
 

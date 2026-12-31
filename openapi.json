@@ -35901,6 +35901,7 @@
                       "type": ["string", "null"],
                       "enum": [
                         "kg",
+                        "ten_kg",
                         "hundred_kg",
                         "animal",
                         "day",
@@ -40007,6 +40008,7 @@
                             "type": "string",
                             "enum": [
                               "kg",
+                              "ten_kg",
                               "hundred_kg",
                               "animal",
                               "day",
@@ -40120,6 +40122,7 @@
                       "type": "string",
                       "enum": [
                         "kg",
+                        "ten_kg",
                         "hundred_kg",
                         "animal",
                         "day",
@@ -40216,7 +40219,14 @@
                 },
                 "dosePerUnit": {
                   "type": "string",
-                  "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+                  "enum": [
+                    "kg",
+                    "ten_kg",
+                    "hundred_kg",
+                    "animal",
+                    "day",
+                    "total_amount"
+                  ]
                 },
                 "milkWaitingDays": {
                   "type": "integer",
@@ -40303,6 +40313,7 @@
                       "type": "string",
                       "enum": [
                         "kg",
+                        "ten_kg",
                         "hundred_kg",
                         "animal",
                         "day",
@@ -40407,6 +40418,7 @@
                       "type": "string",
                       "enum": [
                         "kg",
+                        "ten_kg",
                         "hundred_kg",
                         "animal",
                         "day",
@@ -40502,7 +40514,14 @@
                 },
                 "dosePerUnit": {
                   "type": "string",
-                  "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+                  "enum": [
+                    "kg",
+                    "ten_kg",
+                    "hundred_kg",
+                    "animal",
+                    "day",
+                    "total_amount"
+                  ]
                 },
                 "milkWaitingDays": {
                   "type": "integer",
@@ -42668,6 +42687,7 @@
                       "type": ["string", "null"],
                       "enum": [
                         "kg",
+                        "ten_kg",
                         "hundred_kg",
                         "animal",
                         "day",
@@ -42886,6 +42906,7 @@
                                 "type": ["string", "null"],
                                 "enum": [
                                   "kg",
+                                  "ten_kg",
                                   "hundred_kg",
                                   "animal",
                                   "day",
@@ -43000,7 +43021,14 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+                "enum": [
+                  "kg",
+                  "ten_kg",
+                  "hundred_kg",
+                  "animal",
+                  "day",
+                  "total_amount"
+                ]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43158,7 +43186,14 @@
           },
           "drugDosePerUnit": {
             "type": ["string", "null"],
-            "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+            "enum": [
+              "kg",
+              "ten_kg",
+              "hundred_kg",
+              "animal",
+              "day",
+              "total_amount"
+            ]
           },
           "drugDoseValue": { "type": ["number", "null"] },
           "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43228,7 +43263,14 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+                "enum": [
+                  "kg",
+                  "ten_kg",
+                  "hundred_kg",
+                  "animal",
+                  "day",
+                  "total_amount"
+                ]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43436,6 +43478,7 @@
                           "type": ["string", "null"],
                           "enum": [
                             "kg",
+                            "ten_kg",
                             "hundred_kg",
                             "animal",
                             "day",
@@ -43544,7 +43587,14 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+                "enum": [
+                  "kg",
+                  "ten_kg",
+                  "hundred_kg",
+                  "animal",
+                  "day",
+                  "total_amount"
+                ]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43702,7 +43752,14 @@
           },
           "drugDosePerUnit": {
             "type": ["string", "null"],
-            "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
+            "enum": [
+              "kg",
+              "ten_kg",
+              "hundred_kg",
+              "animal",
+              "day",
+              "total_amount"
+            ]
           },
           "drugDoseValue": { "type": ["number", "null"] },
           "drugReceivedFrom": { "type": ["string", "null"] },

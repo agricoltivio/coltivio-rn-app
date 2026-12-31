@@ -43,7 +43,13 @@ type DoseUnit =
   | "g"
   | "ml"
   | "drop";
-type DosePerUnit = "kg" | "hundred_kg" | "animal" | "day" | "total_amount";
+type DosePerUnit =
+  | "kg"
+  | "ten_kg"
+  | "hundred_kg"
+  | "animal"
+  | "day"
+  | "total_amount";
 
 const DOSE_UNITS: DoseUnit[] = [
   "ml",
@@ -60,6 +66,7 @@ const DOSE_UNITS: DoseUnit[] = [
 const DOSE_PER_UNITS: DosePerUnit[] = [
   "animal",
   "kg",
+  "ten_kg",
   "hundred_kg",
   "day",
   "total_amount",

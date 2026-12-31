@@ -97,10 +97,11 @@ describe("treatmentAnimalDosePayload", () => {
   });
 });
 
-describe("per 100 kg doses", () => {
-  it("divides dose × weight by 100", () => {
+describe("per 10 kg and 100 kg doses", () => {
+  it("divides dose × weight by 10 or 100", () => {
     expect(computeEffectiveDoseValue(650, "4", "hundred_kg")).toBe(26);
     expect(computeEffectiveDoseValue(650, 4, "kg")).toBe(2600);
+    expect(computeEffectiveDoseValue(65, "1.5", "ten_kg")).toBe(9.75);
   });
 
   it("sends the per-100-kg amount in the payload", () => {
