@@ -35899,7 +35899,13 @@
                     },
                     "drugDosePerUnit": {
                       "type": ["string", "null"],
-                      "enum": ["kg", "animal", "day", "total_amount"]
+                      "enum": [
+                        "kg",
+                        "hundred_kg",
+                        "animal",
+                        "day",
+                        "total_amount"
+                      ]
                     },
                     "drugDoseValue": { "type": ["number", "null"] },
                     "drugReceivedFrom": { "type": ["string", "null"] },
@@ -39999,7 +40005,13 @@
                           },
                           "dosePerUnit": {
                             "type": "string",
-                            "enum": ["kg", "animal", "day", "total_amount"]
+                            "enum": [
+                              "kg",
+                              "hundred_kg",
+                              "animal",
+                              "day",
+                              "total_amount"
+                            ]
                           },
                           "doseValue": {
                             "type": "number",
@@ -40106,7 +40118,13 @@
                     },
                     "dosePerUnit": {
                       "type": "string",
-                      "enum": ["kg", "animal", "day", "total_amount"]
+                      "enum": [
+                        "kg",
+                        "hundred_kg",
+                        "animal",
+                        "day",
+                        "total_amount"
+                      ]
                     },
                     "doseValue": { "type": "number", "exclusiveMinimum": 0 },
                     "milkWaitingDays": {
@@ -40198,7 +40216,7 @@
                 },
                 "dosePerUnit": {
                   "type": "string",
-                  "enum": ["kg", "animal", "day", "total_amount"]
+                  "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
                 },
                 "milkWaitingDays": {
                   "type": "integer",
@@ -40283,7 +40301,13 @@
                     },
                     "dosePerUnit": {
                       "type": "string",
-                      "enum": ["kg", "animal", "day", "total_amount"]
+                      "enum": [
+                        "kg",
+                        "hundred_kg",
+                        "animal",
+                        "day",
+                        "total_amount"
+                      ]
                     },
                     "doseValue": { "type": "number", "exclusiveMinimum": 0 },
                     "milkWaitingDays": {
@@ -40381,7 +40405,13 @@
                     },
                     "dosePerUnit": {
                       "type": "string",
-                      "enum": ["kg", "animal", "day", "total_amount"]
+                      "enum": [
+                        "kg",
+                        "hundred_kg",
+                        "animal",
+                        "day",
+                        "total_amount"
+                      ]
                     },
                     "doseValue": { "type": "number", "exclusiveMinimum": 0 },
                     "milkWaitingDays": {
@@ -40472,7 +40502,7 @@
                 },
                 "dosePerUnit": {
                   "type": "string",
-                  "enum": ["kg", "animal", "day", "total_amount"]
+                  "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
                 },
                 "milkWaitingDays": {
                   "type": "integer",
@@ -42636,7 +42666,13 @@
                     },
                     "drugDosePerUnit": {
                       "type": ["string", "null"],
-                      "enum": ["kg", "animal", "day", "total_amount"]
+                      "enum": [
+                        "kg",
+                        "hundred_kg",
+                        "animal",
+                        "day",
+                        "total_amount"
+                      ]
                     },
                     "drugDoseValue": { "type": ["number", "null"] },
                     "drugReceivedFrom": { "type": ["string", "null"] },
@@ -42848,7 +42884,13 @@
                               },
                               "dosePerUnit": {
                                 "type": ["string", "null"],
-                                "enum": ["kg", "animal", "day", "total_amount"]
+                                "enum": [
+                                  "kg",
+                                  "hundred_kg",
+                                  "animal",
+                                  "day",
+                                  "total_amount"
+                                ]
                               },
                               "doseValue": {
                                 "type": "number",
@@ -42958,7 +43000,7 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "animal", "day", "total_amount"]
+                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43116,7 +43158,7 @@
           },
           "drugDosePerUnit": {
             "type": ["string", "null"],
-            "enum": ["kg", "animal", "day", "total_amount"]
+            "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
           },
           "drugDoseValue": { "type": ["number", "null"] },
           "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43186,7 +43228,7 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "animal", "day", "total_amount"]
+                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43392,7 +43434,13 @@
                         },
                         "dosePerUnit": {
                           "type": ["string", "null"],
-                          "enum": ["kg", "animal", "day", "total_amount"]
+                          "enum": [
+                            "kg",
+                            "hundred_kg",
+                            "animal",
+                            "day",
+                            "total_amount"
+                          ]
                         },
                         "doseValue": {
                           "type": "number",
@@ -43496,7 +43544,7 @@
               },
               "drugDosePerUnit": {
                 "type": ["string", "null"],
-                "enum": ["kg", "animal", "day", "total_amount"]
+                "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
               },
               "drugDoseValue": { "type": ["number", "null"] },
               "drugReceivedFrom": { "type": ["string", "null"] },
@@ -43654,7 +43702,7 @@
           },
           "drugDosePerUnit": {
             "type": ["string", "null"],
-            "enum": ["kg", "animal", "day", "total_amount"]
+            "enum": ["kg", "hundred_kg", "animal", "day", "total_amount"]
           },
           "drugDoseValue": { "type": ["number", "null"] },
           "drugReceivedFrom": { "type": ["string", "null"] },

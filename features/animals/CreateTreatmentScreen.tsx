@@ -28,6 +28,7 @@ import {
   TreatmentDoseAnimal,
   TreatmentEffectiveDoseInputs,
   treatmentAnimalDosePayload,
+  isWeightDosePerUnit,
 } from "./TreatmentAnimalDoses";
 import { DrugProposalInputs, proposeDrugValues } from "./treatmentDrugProposal";
 import { useDiscardChangesPrompt } from "@/navigation/useDiscardChangesPrompt";
@@ -42,7 +43,7 @@ type DoseUnit =
   | "g"
   | "ml"
   | "drop";
-type DosePerUnit = "kg" | "animal" | "day" | "total_amount";
+type DosePerUnit = "kg" | "hundred_kg" | "animal" | "day" | "total_amount";
 
 const DOSE_UNITS: DoseUnit[] = [
   "ml",
@@ -56,7 +57,13 @@ const DOSE_UNITS: DoseUnit[] = [
   "drop",
 ];
 
-const DOSE_PER_UNITS: DosePerUnit[] = ["animal", "kg", "day", "total_amount"];
+const DOSE_PER_UNITS: DosePerUnit[] = [
+  "animal",
+  "kg",
+  "hundred_kg",
+  "day",
+  "total_amount",
+];
 
 interface TreatmentFormValues {
   withDrug: boolean;
@@ -243,7 +250,7 @@ export function CreateTreatmentScreen({
   } = useAnimalWeightsOnDay(
     selectedAnimalIds,
     toLocalDateString(treatmentDate),
-    drugDosePerUnit === "kg",
+    isWeightDosePerUnit(drugDosePerUnit),
   );
   const doseAnimals: TreatmentDoseAnimal[] = selectedAnimals.map((animal) => {
     const weightOnDay = weightOnDayByAnimalId.get(animal.id) ?? null;
@@ -294,12 +301,13 @@ export function CreateTreatmentScreen({
       isAntibiotic: data.withDrug && data.isAntibiotic,
       criticalAntibiotic: data.withDrug && data.criticalAntibiotic,
       antibiogramAvailable: data.withDrug && data.antibiogramAvailable,
-      // Weight and amount per animal only for per-kg doses, the API stores them as sent
-      ...(data.withDrug && data.drugDosePerUnit === "kg"
+      // Weight and amount per animal only for doses per kg or 100 kg, the API stores them as sent
+      ...(data.withDrug && isWeightDosePerUnit(data.drugDosePerUnit)
         ? treatmentAnimalDosePayload(
             doseAnimals,
             effectiveDoseInputs,
             data.drugDoseValue,
+            data.drugDosePerUnit,
           )
         : { animalWeights: [], effectiveDoseOverrides: [] }),
     });
@@ -346,7 +354,7 @@ export function CreateTreatmentScreen({
   // The same goes for selected animals not known yet (animal list still loading).
   const weightsMissing =
     withDrug &&
-    drugDosePerUnit === "kg" &&
+    isWeightDosePerUnit(drugDosePerUnit) &&
     (doseAnimals.length !== selectedAnimalIds.length ||
       doseAnimals.some((animal) => animal.weightStatus !== "ready"));
   // One treatment covers one animal type, so the drug's dose and waiting times apply to all of them
@@ -594,10 +602,11 @@ export function CreateTreatmentScreen({
                   </View>
                 )}
 
-                {selectedDrug && drugDosePerUnit === "kg" && (
+                {selectedDrug && isWeightDosePerUnit(drugDosePerUnit) && (
                   <TreatmentAnimalDoses
                     animals={doseAnimals}
                     doseValue={drugDoseValue}
+                    dosePerUnit={drugDosePerUnit}
                     doseUnitLabel={
                       drugDoseUnit ? t(`drugs.dose_units.${drugDoseUnit}`) : ""
                     }

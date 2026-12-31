@@ -24,23 +24,38 @@ export type TreatmentDoseAnimal = {
 // Amounts the user typed, keyed by animal id
 export type TreatmentEffectiveDoseInputs = Record<string, string>;
 
+// Doses given per body weight: per kg or per 100 kg (common for cattle)
+export type WeightDosePerUnit = "kg" | "hundred_kg";
+
+export function isWeightDosePerUnit(
+  dosePerUnit: string | null | undefined,
+): dosePerUnit is WeightDosePerUnit {
+  return dosePerUnit === "kg" || dosePerUnit === "hundred_kg";
+}
+
 export function computeEffectiveDoseValue(
   weightKg: number | null,
   doseValue: number | string | null | undefined,
+  dosePerUnit: WeightDosePerUnit,
 ): number | null {
   const parsedDoseValue =
     typeof doseValue === "number" ? doseValue : parseFloat(doseValue ?? "");
   if (weightKg == null || !Number.isFinite(parsedDoseValue)) return null;
-  return Math.round(weightKg * parsedDoseValue * 1000) / 1000;
+  const weightDivisor = dosePerUnit === "hundred_kg" ? 100 : 1;
+  return (
+    Math.round(((weightKg * parsedDoseValue) / weightDivisor) * 1000) / 1000
+  );
 }
 
-// Weight and amount of every animal for a per-kg dose, stored by the API exactly as sent (it derives nothing).
+// Weight and amount of every animal for a per-kg or per-100-kg dose, stored by the API exactly as sent (it
+// derives nothing).
 // The amount is the typed one, else one entered by hand earlier, else dose × weight; a cleared input falls
 // back to dose × weight. Amounts that aren't a number of at least 0 are sent as none.
 export function treatmentAnimalDosePayload(
   animals: TreatmentDoseAnimal[],
   effectiveDoseInputs: TreatmentEffectiveDoseInputs,
   doseValue: number | string | null | undefined,
+  dosePerUnit: WeightDosePerUnit,
 ) {
   return {
     animalWeights: animals.map((animal) => ({
@@ -70,16 +85,18 @@ export function treatmentAnimalDosePayload(
         effectiveDoseValue: computeEffectiveDoseValue(
           animal.weightKg,
           doseValue,
+          dosePerUnit,
         ),
       };
     }),
   };
 }
 
-// Per-animal weight (from the animal) and editable effective amount for doses given per kg body weight
+// Per-animal weight (from the animal) and editable effective amount for doses given per kg or 100 kg body weight
 export function TreatmentAnimalDoses({
   animals,
   doseValue,
+  dosePerUnit,
   doseUnitLabel,
   effectiveDoseInputs,
   onEffectiveDoseInputsChange,
@@ -87,6 +104,7 @@ export function TreatmentAnimalDoses({
 }: {
   animals: TreatmentDoseAnimal[];
   doseValue: string | undefined;
+  dosePerUnit: WeightDosePerUnit;
   doseUnitLabel: string;
   effectiveDoseInputs: TreatmentEffectiveDoseInputs;
   onEffectiveDoseInputsChange: (inputs: TreatmentEffectiveDoseInputs) => void;
@@ -113,6 +131,7 @@ export function TreatmentAnimalDoses({
         const computedEffectiveDoseValue = computeEffectiveDoseValue(
           animal.weightKg,
           doseValue,
+          dosePerUnit,
         );
         const shownEffectiveDoseValue =
           animal.manualEffectiveDoseValue ?? computedEffectiveDoseValue;

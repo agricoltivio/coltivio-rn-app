@@ -1,4 +1,5 @@
 import {
+  computeEffectiveDoseValue,
   treatmentAnimalDosePayload,
   type TreatmentDoseAnimal,
 } from "./TreatmentAnimalDoses";
@@ -26,6 +27,7 @@ describe("treatmentAnimalDosePayload", () => {
       ],
       {},
       "2",
+      "kg",
     );
     expect(payload).toEqual({
       animalWeights: [
@@ -44,6 +46,7 @@ describe("treatmentAnimalDosePayload", () => {
       [animal({ weightKg: 60 })],
       { akazia: "100" },
       "2",
+      "kg",
     );
     expect(payload.effectiveDoseOverrides).toEqual([
       { animalId: "akazia", effectiveDoseValue: 100 },
@@ -61,6 +64,7 @@ describe("treatmentAnimalDosePayload", () => {
       ],
       {},
       "2",
+      "kg",
     );
     expect(payload).toEqual({
       animalWeights: [{ animalId: "akazia", weightKg: 65 }],
@@ -73,6 +77,7 @@ describe("treatmentAnimalDosePayload", () => {
       [animal({ weightKg: 65, manualEffectiveDoseValue: 100 })],
       { akazia: "" },
       "2",
+      "kg",
     );
     expect(payload.effectiveDoseOverrides).toEqual([
       { animalId: "akazia", effectiveDoseValue: 130 },
@@ -84,9 +89,29 @@ describe("treatmentAnimalDosePayload", () => {
       [animal({ weightKg: 60 })],
       { akazia: "-5" },
       "2",
+      "kg",
     );
     expect(payload.effectiveDoseOverrides).toEqual([
       { animalId: "akazia", effectiveDoseValue: null },
+    ]);
+  });
+});
+
+describe("per 100 kg doses", () => {
+  it("divides dose × weight by 100", () => {
+    expect(computeEffectiveDoseValue(650, "4", "hundred_kg")).toBe(26);
+    expect(computeEffectiveDoseValue(650, 4, "kg")).toBe(2600);
+  });
+
+  it("sends the per-100-kg amount in the payload", () => {
+    const payload = treatmentAnimalDosePayload(
+      [animal({ weightKg: 650 })],
+      {},
+      "4",
+      "hundred_kg",
+    );
+    expect(payload.effectiveDoseOverrides).toEqual([
+      { animalId: "akazia", effectiveDoseValue: 26 },
     ]);
   });
 });

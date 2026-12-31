@@ -1375,6 +1375,7 @@
     },
     "dose_per_units": {
       "kg": "kg Körpergewicht",
+      "hundred_kg": "100 kg Körpergewicht",
       "animal": "Tier",
       "day": "Tag",
       "total_amount": "Gesamtmenge"
