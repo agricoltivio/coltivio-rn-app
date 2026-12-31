@@ -26,7 +26,8 @@
     "retry": "Try again",
     "remove": "Remove",
     "show_more": "More",
-    "show_less": "Less"
+    "show_less": "Less",
+    "later": "Later"
   },
   "forms": {
     "optional": "optional",
@@ -122,7 +123,9 @@
     "view_stats": "Numbers",
     "per_unit_amount": "of {{amount}}",
     "average_per_hectare": "Ø per ha",
-    "last_value": "last: {{value}}"
+    "last_value": "last: {{value}}",
+    "yes": "Yes",
+    "no": "No"
   },
   "splash": {
     "tagline": "By Farmers. For Farmers.",
@@ -1381,7 +1384,14 @@
     "organs_waiting_days": "Organs withdrawal (days)",
     "drug_in_use": "Drug in use",
     "drug_in_use_warning": "This drug is in use and cannot be deleted.",
-    "no_drugs": "No drugs recorded yet"
+    "no_drugs": "No drugs recorded yet",
+    "edit_drug": "Edit drug",
+    "new_treatment_definition": "New treatment definition",
+    "edit_treatment_definition": "Edit treatment definition",
+    "dose_summary": "{{value}} {{unit}} per {{per}}",
+    "waiting_days_summary": "Waiting times: milk {{milk}}, meat {{meat}}, organs {{organs}} days",
+    "add_definitions_prompt_title": "Add a treatment definition?",
+    "add_definitions_prompt_message": "With dose and waiting times per animal type, treatments with this drug are filled in automatically."
   },
   "treatments": {
     "treatments": "Treatments",

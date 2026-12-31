@@ -52,6 +52,10 @@ export type AnimalsStackParamList = {
   };
   Drugs: undefined;
   CreateDrug: { previousScreen?: "CreateTreatment" | "EditTreatment" };
+  Drug: { drugId: string; askToAddDefinitions?: boolean };
+  DrugTreatmentDefinition: { drugId: string; animalType: AnimalType };
+  // Without animalType a new definition is added
+  DrugTreatmentDefinitionForm: { drugId: string; animalType?: AnimalType };
   EditDrug: {
     drugId?: string;
     previousScreen?: "CreateTreatment" | "EditTreatment";
@@ -167,6 +171,11 @@ export type SelectAnimalsScreenProps = StackScreenProps<"SelectAnimals">;
 export type DrugsScreenProps = StackScreenProps<"Drugs">;
 export type CreateDrugScreenProps = StackScreenProps<"CreateDrug">;
 export type EditDrugScreenProps = StackScreenProps<"EditDrug">;
+export type DrugScreenProps = StackScreenProps<"Drug">;
+export type DrugTreatmentDefinitionScreenProps =
+  StackScreenProps<"DrugTreatmentDefinition">;
+export type DrugTreatmentDefinitionFormScreenProps =
+  StackScreenProps<"DrugTreatmentDefinitionForm">;
 export type TreatmentsScreenProps = StackScreenProps<"Treatments">;
 export type CreateTreatmentScreenProps = StackScreenProps<"CreateTreatment">;
 export type EditTreatmentScreenProps = StackScreenProps<"EditTreatment">;

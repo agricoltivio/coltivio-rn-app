@@ -16,6 +16,9 @@ import { SelectAnimalsModal } from "../SelectAnimalsModal";
 import { DrugsScreen } from "../DrugsScreen";
 import { CreateDrugScreen } from "../CreateDrugScreen";
 import { EditDrugScreen } from "../EditDrugScreen";
+import { DrugScreen } from "../DrugScreen";
+import { DrugTreatmentDefinitionScreen } from "../DrugTreatmentDefinitionScreen";
+import { DrugTreatmentDefinitionFormScreen } from "../DrugTreatmentDefinitionFormScreen";
 import { TreatmentsScreen } from "../TreatmentsScreen";
 
 import { CreateTreatmentScreen } from "../CreateTreatmentScreen";
@@ -219,6 +222,24 @@ export function renderAnimalsStack(
       name="EditDrug"
       options={{ title: "" }}
       component={EditDrugScreen}
+    />,
+    <Stack.Screen
+      key="drug"
+      name="Drug"
+      options={{ title: "" }}
+      component={DrugScreen}
+    />,
+    <Stack.Screen
+      key="drug-treatment-definition"
+      name="DrugTreatmentDefinition"
+      options={{ title: "" }}
+      component={DrugTreatmentDefinitionScreen}
+    />,
+    <Stack.Screen
+      key="drug-treatment-definition-form"
+      name="DrugTreatmentDefinitionForm"
+      options={{ title: "" }}
+      component={DrugTreatmentDefinitionFormScreen}
     />,
     <Stack.Screen
       key="treatments"

@@ -26,7 +26,8 @@
     "retry": "Erneut versuchen",
     "remove": "Entfernen",
     "show_more": "Mehr",
-    "show_less": "Weniger"
+    "show_less": "Weniger",
+    "later": "Später"
   },
   "forms": {
     "optional": "optional",
@@ -122,7 +123,9 @@
     "view_stats": "Zahlen",
     "per_unit_amount": "à {{amount}}",
     "average_per_hectare": "Ø pro ha",
-    "last_value": "zuletzt: {{value}}"
+    "last_value": "zuletzt: {{value}}",
+    "yes": "Ja",
+    "no": "Nein"
   },
   "splash": {
     "tagline": "Von Bauern. Für Bauern.",
@@ -1381,7 +1384,14 @@
     "organs_waiting_days": "Absetzfrist Organe (Tage)",
     "drug_in_use": "Medikament in Verwendung",
     "drug_in_use_warning": "Dieses Medikament wird verwendet und kann nicht gelöscht werden.",
-    "no_drugs": "Noch keine Medikamente erfasst"
+    "no_drugs": "Noch keine Medikamente erfasst",
+    "edit_drug": "Medikament bearbeiten",
+    "new_treatment_definition": "Neue Behandlungsdefinition",
+    "edit_treatment_definition": "Behandlungsdefinition bearbeiten",
+    "dose_summary": "{{value}} {{unit}} pro {{per}}",
+    "waiting_days_summary": "Absetzfristen: Milch {{milk}}, Fleisch {{meat}}, Organe {{organs}} Tage",
+    "add_definitions_prompt_title": "Behandlungsdefinition hinzufügen?",
+    "add_definitions_prompt_message": "Mit Dosierung und Absetzfristen pro Tierart werden Behandlungen mit diesem Medikament automatisch ausgefüllt."
   },
   "treatments": {
     "treatments": "Behandlungen",
